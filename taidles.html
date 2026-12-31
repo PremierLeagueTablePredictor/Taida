@@ -1609,7 +1609,7 @@ function scoreBox(m,big){const st=mstate(m),res=m.res();let mid;
 // matches from this season keep a highlights list (goals, cards, post/bar, added time, VAR); earlier seasons keep the score only.
 let WIT={id:null,iv:[],last:null,saved:0};
 function loadWit(){WIT=S.wit&&S.wit.id?{id:S.wit.id,iv:S.wit.iv.map(x=>x.slice()),last:null,saved:0}:{id:null,iv:[],last:null,saved:0}}
-function liveMine(){const l=[];try{const a=activeLeague(),c=activeCups(),t=trainFor(dKey(NOW()));[a,...c,t].forEach(m=>{if(m&&isMe(m)&&mstate(m).live)l.push(m)})}catch(e){}return l[0]||null}
+function liveMine(){const l=[];try{const a=activeLeague(),c=activeCups(),t=trainFor(dKey(NOW()));[a,...c,t&&trainOK(t)?t:null].forEach(m=>{if(m&&isMe(m)&&mstate(m).live)l.push(m)})}catch(e){}return l[0]||null}
 function witBeat(){const m=liveMine();if(!m||document.visibilityState!=='visible'){WIT.last=null;return}
  const e=elapsed(m);if(WIT.id!==m.id)WIT={id:m.id,iv:[],last:null,saved:0};
  const lv=WIT.iv[WIT.iv.length-1];if(lv&&WIT.last!==null&&e>=WIT.last&&e-WIT.last<=.25)lv[1]=e;else WIT.iv.push([e,e]);WIT.last=e;
@@ -1877,7 +1877,7 @@ function viewPacks(){const bd=dKey(NOW()),X=xpNow();
 // ---- training: every day without a game there is a 9am match, your XI v your spare cards (best unpicked XI). Counts for nothing. Only today's can be opened. ----
 const TRN={};
 function dayEvents(dk){return calEvents(CW()).filter(e=>dKey(e.ts)===dk)}
-const trainOK=t=>!S.t0||t.kick>=S.t0;   // training games before you joined are not played
+const trainOK=t=>(!S.t0||t.kick>=S.t0)&&dKey(t.kick).slice(5)!=='12-25';   // training is at 8am local time every day except Christmas Day   // training games before you joined are not played
 function trainFor(dk){const id='T-'+dk;if(TRN[id])return TRN[id];
  const kick=new Date(dk+'T08:00:00').getTime(),e=luEntryAt(kick)||S.luh[0],lu=e.lu,used=new Set([lu.gk,...lu.def,...lu.mid,...lu.att]),spare={};
  Object.values(S.inv).forEach(c=>{if(!used.has(c.iid))spare[c.iid]=c});
@@ -2089,7 +2089,7 @@ function viewCal(){const nd=new Date(NOW());if(!S.cal)S.cal={y:nd.getFullYear(),
  return h+'</div>'}
 // ===== TEST CONTROLS (come out when the app is signed off; the app then runs from the phone clock only) =====
 function featured(dk){const ev=dayEvents(dk),g=ev.find(e=>!e.tbc);if(g){reg(g.m);return{m:g.m,kick:g.m.kick,end:g.m.kick+g.m.res().end*60000,lab:compName(g.m)}}
- const t=ev.find(e=>e.tbc);if(t)return{m:null,kick:t.ts,end:t.ts+11e6,lab:'Cup'};const m=trainFor(dk);reg(m);return{m,kick:m.kick,end:m.kick+m.res().end*60000,lab:'Training'}}
+ const t=ev.find(e=>e.tbc);if(t)return{m:null,kick:t.ts,end:t.ts+11e6,lab:'Cup'};const m=trainFor(dk);if(!trainOK(m))return{m:null,kick:m.kick,end:m.kick+6e4,lab:'Christmas'};reg(m);return{m,kick:m.kick,end:m.kick+m.res().end*60000,lab:'Training'}}
 const nextDK=dk=>{const x=new Date(dk+'T12:00:00');x.setDate(x.getDate()+1);return dKey(x.getTime())};
 function streakSim(){const R=Math.random;if(R()<.85){const h=1+Math.floor(R()*5),r=0,j=R()<.6?1:0,nmz=jobPick(h+r+j);let q=0;for(let i=0;i<h;i++)ecoEvent('habit',1,undefined,nmz[q++]);for(let i=0;i<r;i++)ecoEvent('recipe',1,undefined,nmz[q++]);if(j)ecoEvent('journal',1,undefined,nmz[q++]);return`${h+r+j} club jobs done`}return'no club jobs done, streak lost'}
 // the one dev control left. One press moves a step along the day: midnight > training kick-off > (15x) > training full time > match kick-off > (15x) > full time > end of day.
@@ -2179,7 +2179,7 @@ const ACT={
  cm:d=>{let{y,m}=S.cal,n=y*12+m+(+d.d);if(n<MINYM)n=MINYM;S.cal={y:Math.floor(n/12),m:n%12};save();render()},
  exit:()=>{try{parent.postMessage({td:'exit'},'*')}catch(e){}},
  advance:()=>devAdvance(),
- train:()=>{const m=trainFor(dKey(NOW()));if(!m)return toast('You have a game today');reg(m);fullMatch(m.id)},
+ train:()=>{const m=trainFor(dKey(NOW()));if(!m||!trainOK(m))return toast(m?'No training on Christmas Day':'You have a game today');reg(m);fullMatch(m.id)},
  trainx:()=>toast('Training games can only be opened on the day'),
  swap:d=>{if(lockedNow())return toast('Lineup locked');const l=S.lu;if(d.g==='gk')l.gk=d.iid;else l[d.g][d.i]=d.iid;pushLineup();render();toast('Swapped');playerModal(d.g,d.i,{replace:true})},
  ctab:d=>{S.ct=d.k;save();render()},
@@ -2310,6 +2310,7 @@ function tdSummary(){const o=tdSummary0();if(o&&o.team)window.__lastSum=o;return
 function tdSummary0(){try{processPayments();const m=nextMatch(),r=recentResults(1)[0],nm0=n=>Core.clubName(n,ctx());let last='No games played yet';
  if(r){const o=outcome(r),st=mstate(r),opp=r.h===0?r.a:r.h,me=r.h===0?st.ga:st.gb,th=r.h===0?st.gb:st.ga;last=`${o.l} ${me}-${th} v ${nm0(opp)}`+(r.res().pens?' (pens)':'')}
  let next='New season in',kick=0,live=false,lv=null;try{kick=Core.seasonStart({s:CW().s+1})}catch(e){}if(m){const st=mstate(m),opp=m.h===0?m.a:m.h;live=!!st.live;kick=m.kick;next=(live?`LIVE ${st.ga}-${st.gb} v `:`${fmtDT(m.kick)} v `)+nm0(opp);if(live){const me=m.h===0?st.ga:st.gb,th=m.h===0?st.gb:st.ga;lv={ven:m.h===0?'h':'a',k:me>th?'w':me<th?'l':'d',sc:st.ga+'-'+st.gb,opp:nm0(opp),lab:st.phase==='HT'?'HT':st.phase==='PEN'?'Pens':(st.label||'')}}}
+ let tr=null;try{const t=trainFor(dKey(NOW()));if(t&&trainOK(t)){const ts=mstate(t);if(ts.live)tr={k:ts.ga>ts.gb?'w':ts.ga<ts.gb?'l':'d',sc:ts.ga+'-'+ts.gb,opp:'Reserves',lab:ts.phase==='HT'?'HT':ts.phase==='PEN'?'Pens':(ts.label||'')}}}catch(e){}
  let rr=null;try{const R=Core.ratings(teamOf(S.lu,S.inv));rr={ovr:R.ovr,att:R.attack,mid:R.mid,def:R.defence}}catch(e){}
  let cp=null;try{const W=CW(),c=ctx(),now=NOW(),tabs=Core.allTables(W,now,c),t=tabs[W.ud-1],pl=t.reduce((n,x)=>n+(x.p||0),0),h=S.hist[S.hist.length-1],useH=pl===0&&h&&h.s===W.s-1;
   const lgk='d'+(useH?h.ud:W.ud),pos=useH?h.pos:pl===0?0:t.findIndex(x=>x.id===0)+1,fin=useH||now>=Core.seasonEnd(W,c);
@@ -2317,7 +2318,7 @@ function tdSummary0(){try{processPayments();const m=nextMatch(),r=recentResults(
   if(useH){const pc=parseCups(h);if(h.cup&&h.cup!=='not in'){pc.forEach(p=>cups.push({svg:logo(p.k,24),c:THEMES[p.k].c2,st:p.won?'won':'out',n:THEMES[p.k].n}))}}
   else{const ks=['A',W.cupSets&&W.cupSets.T&&W.cupSets.T.includes(0)?'T':'S'];ks.forEach(k=>{const q=Core.cupState(W,now,c,k);if(!q.inCup)return;cups.push({svg:logo(k,24),c:THEMES[k].c2,st:q.champion===0?'won':q.eliminated!==null?'out':'in',n:THEMES[k].n})})}
   cp={lg:{svg:logo(lgk,24),c:THEMES[lgk].c2,pos,won:fin&&pos===1,n:THEMES[lgk].n},cups}}catch(e){cp=null}
- return{team:S.name,last,lastK:r?outcome(r).k:'',next,kick,live,lv,xp:xpNow(),r:rr,cp,packs:waitingN()+((S.packs&&S.packs.base===dKey(NOW()))?0:1)}}catch(e){return window.__lastSum||{team:'',last:'',next:'',kick:0,xp:0}}}
+ return{team:S.name,last,lastK:r?outcome(r).k:'',next,kick,live,lv,tr,xp:xpNow(),r:rr,cp,packs:waitingN()+((S.packs&&S.packs.base===dKey(NOW()))?0:1)}}catch(e){return window.__lastSum||{team:'',last:'',next:'',kick:0,xp:0}}}
 window.__TD={setTeam:n=>{n=String(n||'').trim().slice(0,22);if(!n)return false;S.name=n;save();try{render()}catch(x){}return true},setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
  xp:(kind,y,m)=>{try{processPayments()}catch(e){}const h=S.xph||{};if(kind==='month')return h[y+'-'+pad(m+1)]||0;let t=0;for(const k in h)if(k.slice(0,4)===String(y))t+=h[k];return t},ready:true};
 if(EMBED){window.__tdHidden=true;addEventListener('message',e=>{const d=e.data||{};if(d.td==='show'){window.__tdHidden=false;try{render()}catch(x){}}else if(d.td==='hide'){window.__tdHidden=true;WIT.last=null}})}
