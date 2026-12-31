@@ -416,6 +416,23 @@ html .wd.w-ht{background:linear-gradient(135deg,#171b3b,#0d1024)!important;color
 .tdr i.h{background:#fff;color:#14161f}.tdr i.h::before{content:"";position:absolute;inset:0;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .tdr small{font-size:8px;font-weight:800;letter-spacing:.4px;color:#cdd3ff}
 @media(max-width:380px){.tdr{gap:3px}.tdr i{width:28px;height:28px;font-size:12px}}
+
+.top{flex-wrap:wrap}.top .sp{flex:1}
+.top .ttlr{flex:1 0 100%;display:flex;align-items:center;gap:10px;margin-top:4px;min-width:0}
+.top .ttlr .logo{width:40px;height:40px;flex:none}
+.top .ttlr h1{margin:0}
+.mod.stg{max-height:92vh;overflow:auto}
+.stg label.stl{position:static;display:block;width:auto;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+.stg input[type=text]{width:100%;box-sizing:border-box;border:2px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--on);padding:12px 14px;font:600 16px inherit;font-family:inherit;outline:none}
+.stg input[type=text]:focus{border-color:var(--pri)}
+.stg .auto{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:2px 0 10px}
+.stg .auto input{width:22px;height:22px;accent-color:var(--pri)}
+.stg .ths{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stg .ths button{display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid transparent;border-radius:14px;background:var(--sf);padding:8px 2px;font-size:11px;font-weight:700;color:var(--on)}
+.stg .ths button i{width:28px;height:28px;border-radius:50%;display:block}
+.stg .ths button.on{border-color:var(--pri)}
+.stg .ths.off{opacity:.4;pointer-events:none}
+.stg .acts{margin-top:16px;gap:8px}
 </style></head><body>
 <div id="app"><div class="top" id="top"></div><div id="main"></div></div>
 <div id="tdl" hidden><iframe id="tdf" title="Taidles" src="taidles.html"></iframe></div>
@@ -570,10 +587,10 @@ W.HTC=function(o){
 
 
 const K='taida.v1',$=s=>document.querySelector(s);
-const TK=['hb','mc','wd','holY','season','dp','pn','pc'];const pickT=o=>{const r={};TK.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});return r};
+const TK=['hb','mc','wd','holY','season','dp','pn','pc','th'];const pickT=o=>{const r={};TK.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});return r};
 const isT=d=>d&&(d.hb||d.wd||d.mc);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function fixS(d){d=pickT(d);d.hb=d.hb||[];d.wd=d.wd||{};d.holY=d.holY||[];d.mc=d.mc||[];d.season=d.season||'';return d}
+function fixS(d){d=pickT(d);d.hb=d.hb||[];d.wd=d.wd||{};d.holY=d.holY||[];d.mc=d.mc||[];d.season=d.season||'';d.th=d.th||'';return d}
 function fixS_old(d){d.adds=d.adds||[];d.lib=d.lib||[];d.tags=d.tags||[];d.hb=d.hb||[];d.wd=d.wd||{};d.bought=d.bought||[];d.holY=d.holY||[];d.mc=d.mc||[];d.season=d.season||'';d.qt=!!d.qt;d.order=d.order||[];(d.menu||[]).forEach(e=>{e.mid=e.mid||'m'+Math.random().toString(36).slice(2,8)});for(const k in d.ticks)d.ticks[k]=+d.ticks[k]||0;return d}
 let S=load();
 function load(){try{const d=JSON.parse(localStorage.getItem(K));if(isT(d))return fixS(d)}catch(e){}
@@ -591,6 +608,23 @@ const tdRc=v=>{v=+v||0;const L=(h,s,l)=>`hsl(${Math.round(h)},${Math.round(s)}%,
 const tdCirc=(v,l,f)=>`<span class="c"><i class="${f?'f':'h'}" style="--g1:${tdRc(Math.min(100,v+9))};--g2:${tdRc(Math.max(0,v-9))}">${Math.round(v)}</i><small>${l}</small></span>`;
 function tdClub(){try{const a=tdApi();if(a&&a.setClub&&S.pc)a.setClub(S.pc)}catch(e){}}
 window.taidaClub=()=>S.pc||'';
+
+const THM=[['winter','Winter','#0a7d57'],['spring','Spring','#c2336a'],['summer','Summer','#0a3d91'],['autumn','Autumn','#a03a1a'],['xmas','Christmas','#b3202a']];
+const themeNow=()=>S.th||seasonOf(new Date());
+function tdRename(){try{const a=tdApi();a&&a.setTeam&&a.setTeam(S.pc)}catch(e){}}
+window.taidaName=()=>S.pn||'';
+window.taidaSet=o=>{if(o.pn!=null&&String(o.pn).trim())S.pn=String(o.pn).trim().slice(0,24);if(o.pc!=null&&String(o.pc).trim())S.pc=String(o.pc).trim().slice(0,22);save();render()};
+function settingsOpen(){const d=$('#dlg');
+ const chips=()=>THM.map(t=>`<button type="button" data-th="${t[0]}" class="${themeNow()===t[0]?'on':''}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('');
+ d.innerHTML=`<div class="mod stg"><p><b>Settings</b></p><label class="stl" for="stn">Your name</label><input type="text" id="stn" maxlength="24" value="${esc(S.pn||'')}" placeholder="Your name" autocomplete="off"><label class="stl" for="stc">Club name</label><input type="text" id="stc" maxlength="22" value="${esc(S.pc||'')}" placeholder="Club name" autocomplete="off"><label class="stl">Theme</label><label class="auto"><input type="checkbox" id="sta" ${S.th?'':'checked'}>Automatic, by season</label><div class="ths ${S.th?'':'off'}" id="sth">${chips()}</div><div class="acts"><button class="btn e" data-r="b">Backup and restore</button><button class="btn" data-r="s">Done</button></div></div>`;
+ d.className='on';
+ const save2=()=>{const n=$('#stn').value.trim(),c=$('#stc').value.trim();let ch=false;if(n&&n!==S.pn){S.pn=n.slice(0,24);ch=true}if(c&&c!==S.pc){S.pc=c.slice(0,22);ch=true;tdRename()}if(ch){save();render()}};
+ const th=()=>{$('#sth').innerHTML=chips();$('#sth').classList.toggle('off',!S.th);save();render()};
+ d.onchange=e=>{if(e.target.id==='sta'){if(e.target.checked)S.th='';else S.th=themeNow();th()}};
+ d.onclick=e=>{const t=e.target.closest('[data-th]');if(t){S.th=t.dataset.th;$('#sta').checked=false;th();return}
+  const b=e.target.closest('[data-r]');if(b&&b.dataset.r==='b'){save2();return bk_()}
+  if(b||e.target===d){save2();d.className=''}}}
+function bk_(){A._bk()}
 function welcome(edit){
  if(!edit&&S.pn)return;if($('#wel'))return;
  const d=document.createElement('div');d.id='wel';d.setAttribute('role','dialog');
@@ -694,7 +728,7 @@ dash:()=>[
  {sel:'.w-well',g:'tap',t:'Wellbeing Diary',b:'Your last five days of mood. Tap to write today\'s entry.'},
  {sel:'.w-td',g:'tap',t:'Taidles',b:'Your football club. Habits and diary entries earn it XP. Tap to play.'},
  {sel:'.htp',g:'tap',t:'How To',b:'Tap this on any screen for tips on that screen.'},
- {sel:'[data-a=bk]',g:'tap',t:'Settings',b:'Back up or restore everything.'},
+ {sel:'[data-a=setg]',g:'tap',t:'Settings',b:'Change your name, club or theme. Back up and restore.'},
  {sel:'.drc',g:'tap',t:'Recap',b:'Appears at the end of each month and year.'}],
 hab:()=>[
  {sel:'.hhd',t:'Today or yesterday',b:'See which day you are on and how much is done.'},
@@ -749,7 +783,7 @@ const mk=(c,l)=>`<div class="htm-w"><div class="htm-h"><span class="htm-ic" styl
 const hrow=(n,s,cl)=>`<div class="htm-row ${cl||''}"><div class="in"><span class="n">${n}</span><span class="s">${s}</span><button class="htm-k" aria-label="Tick">&#10003;</button></div><span class="sl">N/A</span></div>`;
 function HTSLIDES(){const days=['#7bd88f','#f6d365','#ff9a6b','#7bd88f','#5ec8ff'];return[
  {t:'Welcome to Taida',b:'Habits, things to look forward to, a mood diary and a football club that grows as you look after yourself. Two minutes.',art:`<div class="htm htm-g">${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}${mk('#8affc1','Wellbeing Diary')}${mk('#b9a6ff','Taidles')}</div>`},
- {t:'Your dashboard',art:`<div class="htm"><div class="htm-w" style="background:#222752"><b>Thursday</b><small>31 December 2026</small></div>${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}</div>`,ul:['<b>Tap a card</b> to open it.','The <b>cog</b> is settings and backup.','A <b>recap</b> button appears at month and year end.']},
+ {t:'Your dashboard',art:`<div class="htm"><div class="htm-w" style="background:#222752"><b>Thursday</b><small>31 December 2026</small></div>${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}</div>`,ul:['<b>Tap a card</b> to open it.','The <b>cog</b> is name, theme and backup.','A <b>recap</b> button appears at month and year end.']},
  {t:'Habito: tick off your day',art:`<div class="htm" id="htA">${hrow('Walk for 20 minutes','12','')}${hrow('Read 10 pages','4','')}${hrow('Drink 2 litres of water','7','')}<div class="htm-cap">Try it: tap a tick, or swipe a row left</div></div>`,bind:a=>{a.querySelectorAll('.htm-row').forEach(r=>{r.querySelector('.htm-k').onclick=e=>{e.stopPropagation();r.classList.toggle('dn')};let x0=null;r.onpointerdown=e=>{x0=e.clientX};r.onpointerup=e=>{if(x0!=null&&e.clientX-x0<-30){r.classList.toggle('na');r.classList.remove('dn')}x0=null};r.querySelector('.sl').onclick=()=>r.classList.toggle('na')})},ul:['<b>Tap the circle</b> when a habit is done.','<b>Swipe left</b> for N/A. Your streak stays safe.','Missed yesterday? Catch up until midnight.']},
  {t:'The Habito Library',art:`<div class="htm" id="htL">${[['Drink a glass of water first thing','Food and drink'],['Stretch for 10 minutes','Fitness'],['Write down three things I\'m grateful for','Mind']].map(x=>`<div class="htm-row"><div class="in"><span class="n">${x[0]}<br><small style="color:#a9afd9;font-weight:400">${x[1]}</small></span><button class="htm-k" aria-label="Add">+</button></div></div>`).join('')}<div class="htm-cap">Tap + to add</div></div>`,bind:a=>{a.querySelectorAll('.htm-k').forEach(b=>b.onclick=()=>{const r=b.closest('.htm-row');r.classList.toggle('dn');b.innerHTML=r.classList.contains('dn')?'&#10003;':'+'})},ul:['Open it from <b>Habito</b>.','50 daily habits, sorted by tag.','Tap <b>+</b> or <b>swipe left</b> to add.']},
  {t:'Mind Cast',art:`<div class="htm"><div class="htm-w"><div class="htm-h"><b style="flex:1">Weekend away</b><button class="htm-star on" id="htS" aria-label="Favourite">&#9733;</button></div><div class="htm-cd"><div>12<small>days</small></div><div>04<small>hrs</small></div><div>31<small>mins</small></div><div>09<small>secs</small></div></div></div><div class="htm-cap">Tap the star to favourite</div></div>`,bind:a=>{const s=a.querySelector('#htS');s.onclick=()=>s.classList.toggle('on')},ul:['Add things you are <b>looking forward to</b>.','Each one counts down <b>live</b>.','<b>Star</b> favourites to pin them.']},
@@ -1156,7 +1190,7 @@ dash(){const L=DLEV[Math.min(ui.dd||0,7)],dt=new Date(),wd=dt.toLocaleDateString
 const htw=htWeek()?`<div class="wd w-ht" data-a="httour" role="button" tabindex="0"><div class="wh"><i class="htl">?</i><div><b>How to Taida</b>${L.sub?`<small>Day ${htDay()} of your first week</small>`:''}</div></div>${L.th?'':`<div class="wnf">A two minute tour of everything Taida can do.</div><span class="htgo">Start the tour</span>`}</div>`:'';
  let tds={team:'',last:'',lastK:'',next:'',kick:0};try{const a=tdApi();if(a)tds=a.summary()}catch(e){}
  const tkc=tds.kick?(L.box?cdBoxes(tds.kick):`<span class="cdt" data-cd="${tds.kick}">${cdTxt(tds.kick-Date.now())}</span>`):'';
- const tdr=tds.r?`<div class="tdr" aria-label="Team ratings">${tdCirc(tds.r.ovr,'OVR',1)}${tdCirc(tds.r.att,'ATT')}${tdCirc(tds.r.mid,'MID')}${tdCirc(tds.r.def,'DEF')}</div>`:'';
+ const tdr=tds.r?`<div class="tdr" aria-label="Team ratings">${tdCirc(tds.r.att,'ATT')}${tdCirc(tds.r.mid,'MID')}${tdCirc(tds.r.def,'DEF')}${tdCirc(tds.r.ovr,'OVR',1)}</div>`:'';
  const pkb=tds.packs>0?`<span class="pkb" aria-label="${tds.packs} pack${tds.packs>1?'s':''} waiting">${tds.packs}</span>`:'';
  const td=`<div class="wd w-td" data-a="go" data-v="td" role="button" tabindex="0"><div class="wh"><span class="tdlg">${TDLOGO}${pkb}</span><div><b>${esc(tds.team||S.pc||'Taidles')}</b>${L.sub?`<small>Taidles</small>`:''}</div>${tdr}</div>${tds.team?`<div class="wnf">Last: <b class="lr ${tds.lastK}">${esc(tds.last)}</b></div><div class="wnx"><b>${esc(tds.next)}</b>${L.box?'':' '+tkc}</div>${L.box?tkc:''}`:'<div class="wnf">Tap to start your club.</div>'}</div>`;
  const rc=recapAvail(),rbtn=rc?`<button class="drc" data-a="rcopen" data-k="${rc.kind}" data-y="${rc.y}" data-m="${rc.m}">${ic('ai')}<b>${rc.label}</b></button>`:'';
@@ -1258,12 +1292,13 @@ const enter=()=>{const m=$('#main');m.classList.remove('enter');void m.offsetWid
 const out=(fn,cls,sel='.swc')=>new Promise(r=>{const el=[...document.querySelectorAll(sel)].find(fn);if(!el)return r();el.classList.add(cls);setTimeout(r,300)});
 function render(){const hm=V==='home',lb=V==='lib'||V==='hlib'||((V==='add'||V==='addopt'||V==='impv')&&ui.tg==='l');
  const pg=V+'|'+(V==='choose'&&ch?ch.st:'')+'|'+(V==='addshop'?ui.as:'');if(render.pg!==pg){ui.open={};ui.lgo={};ui.tray=false;ui.to={};render.pg=pg}
- if(typeof document!=='undefined'&&document.documentElement){const sc=V==='dash'?'dappa':V==='hab'?'habito':V==='mind'?'mind':V==='well'?'well':V==='recap'?'dappa':'kk',sn=seasonOf(new Date());document.documentElement.className=lb?`th lib s-${sn} sec-kk`:`th s-${sn} sec-${sc}${V==='dash'?' dash':''}`;const st=document.documentElement.style;if(st&&st.setProperty){st.setProperty('--pat-l',V==='dash'?patUrl(sn,false):'none');st.setProperty('--pat-d',V==='dash'?patUrl(sn,true):'none')}}
+ if(typeof document!=='undefined'&&document.documentElement){const sc=V==='dash'?'dappa':V==='hab'?'habito':V==='mind'?'mind':V==='well'?'well':V==='recap'?'dappa':'kk',sn=themeNow();document.documentElement.className=lb?`th lib s-${sn} sec-kk`:`th s-${sn} sec-${sc}${V==='dash'?' dash':''}`;const st=document.documentElement.style;if(st&&st.setProperty){st.setProperty('--pat-l',V==='dash'?patUrl(sn,false):'none');st.setProperty('--pat-d',V==='dash'?patUrl(sn,true):'none')}}
  const ttl=V==='add'?(ui.ed?'Edit recipe':'Add recipe'):TITLES[V];
  const addBtn=V==='shop'?`<button class="btn t s" data-a="go" data-v="addshop">${ic('add')}Add</button>`:(V==='recipes'||V==='lib')?`<button class="btn t s" data-a="add">${ic('add')}Add</button>`:'';
  const share=V==='add'&&ui.ed?`<button class="ic" style="background:#fff;color:#444;box-shadow:0 1px 5px #0003" data-a="share" aria-label="Share recipe">${ic('share')}</button>`:'';
  if(['dash','hab','mind','well','recap','hlib'].includes(V)){const lg={dash:DLOGO,hlib:HLOGO,hab:HLOGO,mind:MLOGO,well:WLOGO,recap:DLOGO}[V],can=V==='hab'?S.hb.length&&!ui.hEdit:V==='mind'?S.mc.length&&!ui.mEdit:false;
-  $('#top').innerHTML=(V==='dash'?'':DBTN)+`<div class="brand">${lg}${V==='dash'?'':`<h1 class="${V==='well'||V==='recap'?'sm':''}">${V==='recap'?(ui.rc.kind==='year'?ui.rc.y+' recap':mname(ui.rc.m)+' '+ui.rc.y+' recap'):TITLES[V]}</h1>`}</div>`+sciBtn()+htPill()+(V==='dash'?`<button class="ic" data-a="bk" aria-label="Settings and backup">${ic('cog')}</button>`:can?`<button class="btn t s" data-a="${V==='hab'?'hedit':'medit'}">Edit</button>`:'');
+  const cogB=`<button class="ic" data-a="setg" aria-label="Settings">${ic('cog')}</button>`;
+  $('#top').innerHTML=V==='dash'?`<div class="brand">${lg}</div>`+sciBtn()+htPill()+cogB:DBTN+`<div class="sp"></div>`+sciBtn()+htPill()+cogB+`<div class="ttlr">${lg}<h1>${V==='recap'?(ui.rc.kind==='year'?ui.rc.y+' recap':mname(ui.rc.m)+' '+ui.rc.y+' recap'):TITLES[V]}</h1>${can?`<button class="btn t s" data-a="${V==='hab'?'hedit':'medit'}">Edit</button>`:''}</div>`;
   if(V==='dash')ui.dd=0;$('#main').innerHTML=VIEWS[V]();if(V==='dash')fitDash();post();save();ui.pk=ui.pe=ui.pp=ui.pf=ui.px=ui.pa=ui.pi=ui.landed=ui.pb=ui.nb=ui.hp=ui.pm=ui.wa=null;htScreen();return}
  $('#top').innerHTML=(hm?DBTN+`<div class="brand">${LOGO}<h1 class="sm">Keep<span>Kitchen</span></h1></div>`:V==='lib'?`<div class="brand">${LIBLOGO}<h1>Kitchen <span>Library</span></h1></div>`:`<button class="ic f" data-a="back">${ic('back')}</button><h1>${ttl}</h1>`)+addBtn+share
  +(hm?`<button class="ic" style="background:var(--t5);color:var(--tx)" data-a="go" data-v="hist" aria-label="History">${ic('history')}</button><button class="ic" style="background:var(--t4);color:var(--tx)" data-a="go" data-v="bin" aria-label="Archive">${ic('archive')}</button>`:V==='lib'?'':`<button class="ic f" data-a="home">${ic('home')}</button>`);
@@ -1400,7 +1435,7 @@ chg:e=>{ch={st:'pick',n:1,sel:[],swap:+e.i,lock:[],slot:[],f:''};ui.q='';V='choo
 cross:async e=>{const r=R(S.menu[e.i].rid);if(await ask('Cross off "'+esc(r.title)+'" for this week?<br><small>Its ingredients leave the shopping list.</small>','Cross off')){await out(y=>y.dataset.i===e.i,'cross');S.menu.splice(e.i,1);ui.lgo={};save();render()}},
 rs:e=>{const r=R(e.id),p=r.count;r.count=0;save();render();toast('Stat reset',()=>{r.count=p;save();render()})},
 dl:e=>{const i=S.log.findIndex(l=>l.id===e.id),x=S.log.splice(i,1)[0];save();render();toast('Meal log entry deleted',()=>{S.log.splice(i,0,x);save();render()})},
-bk:()=>{const d=$('#dlg');d.innerHTML=`<div class="mod"><p>Backup and restore</p><p style="font-size:14px;color:var(--mut)">Export saves everything (habits, Mind Cast, Wellbeing Diary and your Taidles club) to a file. Import loads a saved file back in.</p><div class="acts"><button class="btn t" data-r="x">Export</button><button class="btn t" data-r="i">Import</button></div><div class="acts" style="margin-top:8px"><button class="btn e" data-r="0">Close</button></div></div>`;d.className='on';
+setg:()=>settingsOpen(),bk:()=>bk_(),_bk:()=>{const d=$('#dlg');d.innerHTML=`<div class="mod"><p>Backup and restore</p><p style="font-size:14px;color:var(--mut)">Export saves everything (habits, Mind Cast, Wellbeing Diary and your Taidles club) to a file. Import loads a saved file back in.</p><div class="acts"><button class="btn t" data-r="x">Export</button><button class="btn t" data-r="i">Import</button></div><div class="acts" style="margin-top:8px"><button class="btn e" data-r="0">Close</button></div></div>`;d.className='on';
  d.onclick=e=>{const b=e.target.closest('[data-r]');if(b&&b.dataset.r==='x')return bkExport();if(b&&b.dataset.r==='i')return $('#bkf').click();if(b||e.target===d)d.className=''}},
 rsopen:e=>{V='recipes';A.edit(e)},
 rsres:e=>{mv(e.id,'k');save();V=ui.ret;ui.d={};render();toast('Restored from the archive')},

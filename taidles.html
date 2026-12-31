@@ -2162,8 +2162,8 @@ const ACT={
  view:d=>{const c0=S.inv[d.i],ms=myNextMatches(),bo=ms.length&&c0&&c0.st?pBoost(c0,ms[0]):null;modal(`<div class="big">${flipCard(c0,bo,S.lu.gk===d.i?'GK':S.lu.def.includes(d.i)?'DEF':S.lu.mid.includes(d.i)?'MID':S.lu.att.includes(d.i)?'ATT':undefined)}</div><button class="btn" data-a="close">Close</button>`)},
  allres:()=>allResultsModal(),
  spdone:()=>closeAllModals(),
- setopen:()=>modal(`<div class="mh">Settings</div><div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save name</button><button class="btn s ghost" data-a="spdone">Cancel</button>`),
- rnsave:()=>{const v=($('#rnin').value||'').trim().slice(0,22);if(!v)return;S.name=v;save();closeAllModals();render()},
+ setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button>`),
+ rnsave:()=>{const v=($('#rnin').value||'').trim().slice(0,22);if(!v)return;S.name=v;save();if(EMBED){try{const pn=$('#pnin');parent.taidaSet({pn:pn&&pn.value,pc:v})}catch(e){}}closeAllModals();render()},
  xpreport:()=>xpReport(),
  pack:d=>{const kind=d.k,free=!!d.f;if(free){const key=dKey(NOW());if(S.packs.base===key)return toast('Already opened today');S.packs.base=key}open(kind,free)},
  flipcard:()=>{const f=$('.flip');if(f.classList.contains('chf')){f.style.display='none'}else f.classList.add('open');$('#rmsg').classList.add('show');['#rchoice','#rbtns'].forEach(s=>{const e=$(s);if(e)e.classList.add('show')})},
@@ -2312,7 +2312,7 @@ function tdSummary(){try{processPayments();const m=nextMatch(),r=recentResults(1
  let next='Between seasons',kick=0,live=false;if(m){const st=mstate(m),opp=m.h===0?m.a:m.h;live=!!st.live;kick=m.kick;next=(live?`LIVE ${st.ga}-${st.gb} v `:`${fmtDT(m.kick)} v `)+nm0(opp)}
  let rr=null;try{const R=Core.ratings(teamOf(S.lu,S.inv));rr={ovr:R.ovr,att:R.attack,mid:R.mid,def:R.defence}}catch(e){}
  return{team:S.name,last,lastK:r?outcome(r).k:'',next,kick,live,xp:xpNow(),r:rr,packs:waitingN()+((S.packs&&S.packs.base===dKey(NOW()))?0:1)}}catch(e){return{team:'',last:'',next:'',kick:0,xp:0}}}
-window.__TD={setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
+window.__TD={setTeam:n=>{n=String(n||'').trim().slice(0,22);if(!n)return false;S.name=n;save();try{render()}catch(x){}return true},setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
  xp:(kind,y,m)=>{try{processPayments()}catch(e){}const h=S.xph||{};if(kind==='month')return h[y+'-'+pad(m+1)]||0;let t=0;for(const k in h)if(k.slice(0,4)===String(y))t+=h[k];return t},ready:true};
 if(EMBED){window.__tdHidden=true;addEventListener('message',e=>{const d=e.data||{};if(d.td==='show'){window.__tdHidden=false;try{render()}catch(x){}}else if(d.td==='hide'){window.__tdHidden=true;WIT.last=null}})}
 if(!EMBED)window.__T={celebrate,celebCheck,ico,flipCard,seasonStats,packIcon,regionCard,logo,aiSeasonStats,dynPull,devAdvance,featured,trainFor,liveMine,witBeat,feedOf,mstate,WIT:()=>WIT,xpReport,stockN,earnPacks,ecoEvent,settleEco,open,packState,pruneLuh,userKicks,snap,gainTD,ensureMonth,placeCard,addCard,reveal,cardHTML,rewardIcon,rollReward,RWP,S:()=>S,ACT,NOW,render,Core,ctx,pBoost,MCACHE};
@@ -2333,7 +2333,7 @@ today:[
  {sel:'[data-a=gopacks]',g:'tap',t:'Players Store',b:'Open packs for new players. A free pack every day.'},
  {sel:'.sbar [data-t=cal]',g:'tap',t:'Calendar',b:'Every game, day by day. Tap the Taidles logo to come back here.'},
  {sel:'.tb .advb',g:'tap',t:'History',b:'Past seasons and results.'},
- {sel:'.tb .gear',g:'tap',t:'Settings',b:'Settings and the how-to-play guide.'}],
+ {sel:'.tb .gear',g:'tap',t:'Settings',b:'Your name, club name and the how-to-play guide.'}],
 squad:[
  {sel:'.sqtop',t:'Next opponent',b:'Who you play and how strong they are.'},
  {sel:'.pitch',t:'Your XI',b:'Your 4-4-2. Lineups lock at kick-off.'},
