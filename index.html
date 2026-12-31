@@ -367,7 +367,7 @@ html.lib .catbar,html.lib .qtbar{background:transparent;backdrop-filter:blur(8px
 @media(min-width:900px){html.dash .top,html.dash #main{padding-left:max(14px,calc((100vw - 1180px)/2));padding-right:max(14px,calc((100vw - 1180px)/2))}
  .dwrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--wp,14px);align-content:start}.dwrap .drow{grid-column:1/-1;margin-bottom:0}.dwrap .wd{margin-bottom:0}.dwrap .w-ht{grid-column:1/-1}}
 @media(max-width:370px){html:not(.dash) .top .brand .logo{display:none}}
-@media(max-width:420px){.htp.s .htx{display:none}.htp.s{padding:6px 10px 6px 6px}}
+@media(max-width:420px){.htp.s .htx{display:none}.htp.s:not(.c){padding:6px 10px 6px 6px}}
 .top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html .wd.w-ht{background:linear-gradient(135deg,#171b3b,#0d1024)!important;color:#f4f5ff!important;border:2px solid #ffd23f!important;position:relative;overflow:hidden;background-image:repeating-linear-gradient(135deg,rgba(255,210,63,.07) 0 14px,transparent 14px 28px),linear-gradient(135deg,#171b3b,#0d1024)!important}
 .w-ht .wh small,.w-ht .wnf{color:#a9afd9!important}.w-ht .wh b{color:#fff!important}
@@ -390,6 +390,32 @@ html .wd.w-ht{background:linear-gradient(135deg,#171b3b,#0d1024)!important;color
 .scb .scn{margin:10px 0;padding:10px 14px;border-radius:14px;background:var(--sf2);font-size:14px;line-height:1.5;color:var(--on)}
 .scb ol.scr{margin:0;padding-left:20px;font-size:13px;line-height:1.5;color:var(--mut)}.scb ol.scr li{margin:0 0 8px;overflow-wrap:anywhere}.scb ol.scr a{color:var(--pri);text-decoration:underline}
 .scb .sct{font-size:12.5px;color:var(--mut);margin-top:14px}
+
+#wel{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:18px;background:var(--bg);overflow:auto;animation:sciF .25s ease-out}
+#wel .wlc{width:min(100%,460px);background:var(--sf);border:2px solid var(--ln);border-radius:30px;padding:24px 20px 20px;box-shadow:0 10px 36px rgba(0,0,0,.14)}
+#wel .wll{width:58px;height:58px;border-radius:18px;background:var(--pri);color:var(--onp);display:grid;place-items:center;margin-bottom:12px}#wel .wll svg{width:32px;height:32px}
+#wel h2{margin:0 0 4px;font-size:clamp(24px,7vw,30px);line-height:1.1;font-family:inherit;color:var(--on)}
+#wel p{margin:0 0 16px;color:var(--mut);font-size:15px;line-height:1.45}
+#wel label{display:block;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+#wel input{width:100%;box-sizing:border-box;border:2px solid var(--ln);border-radius:16px;background:var(--bg);color:var(--on);padding:14px 16px;font:600 17px inherit;font-family:inherit;outline:none}
+#wel input:focus{border-color:var(--pri)}
+#wel .wlb{display:flex;gap:10px;margin-top:20px}
+#wel button{flex:1;border:0;border-radius:99px;padding:15px 18px;background:var(--pri);color:var(--onp);font:800 16px inherit;font-family:inherit}
+#wel button.g{background:var(--sf2);color:var(--on);flex:0 0 auto}
+#wel button:disabled{opacity:.45}
+.grt{grid-column:1/-1;margin:0 2px;font-size:clamp(21px,6vw,28px);font-weight:800;line-height:1.15;color:var(--on);overflow-wrap:anywhere;cursor:pointer}
+.dwrap>.grt{margin-bottom:2px}
+.w-td .wh{position:relative;gap:10px}.w-td .wh>div:not(.tdr):not(.tdlg){min-width:0;flex:1}.w-td .wh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.tdlg{position:relative;display:inline-flex;flex:none}.tdlg .pkb{position:absolute;right:-8px;top:-8px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#ffd23f;color:#14161f;font:900 13px/24px inherit;font-family:inherit;text-align:center;box-shadow:0 0 0 2px #1a1d44;animation:pkp 1.6s ease-in-out infinite}
+@keyframes pkp{0%{box-shadow:0 0 0 2px #1a1d44,0 0 0 2px rgba(255,210,63,.75)}70%{box-shadow:0 0 0 2px #1a1d44,0 0 0 11px rgba(255,210,63,0)}100%{box-shadow:0 0 0 2px #1a1d44,0 0 0 2px rgba(255,210,63,0)}}
+@media(prefers-reduced-motion:reduce){.tdlg .pkb{animation:none}}
+.tdr{display:flex;gap:4px;align-items:flex-start;margin-left:auto;flex:none}
+.tdr .c{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tdr i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;position:relative;font:800 13px/1 inherit;font-family:inherit}
+.tdr i.f{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.tdr i.h{background:#fff;color:#14161f}.tdr i.h::before{content:"";position:absolute;inset:0;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tdr small{font-size:8px;font-weight:800;letter-spacing:.4px;color:#cdd3ff}
+@media(max-width:380px){.tdr{gap:3px}.tdr i{width:28px;height:28px;font-size:12px}}
 </style></head><body>
 <div id="app"><div class="top" id="top"></div><div id="main"></div></div>
 <div id="tdl" hidden><iframe id="tdf" title="Taidles" src="taidles.html"></iframe></div>
@@ -476,9 +502,10 @@ const CSS=`
 .htm-cap{text-align:center;font-size:12px;color:var(--hy);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 .htp{display:inline-flex;align-items:center;gap:7px;border:2px solid #14172f;background:#ffd23f;color:#14172f;border-radius:999px;padding:7px 13px 7px 8px;font:700 13px/1 Poppins,"Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 3px 0 #14172f}
 .htp i{width:22px;height:22px;border-radius:7px;background:#14172f;color:#ffd23f;display:grid;place-items:center;font:800 14px/1 Poppins,system-ui;font-style:normal;transform:rotate(-6deg)}
+.htp.c{padding:0;width:44px;height:44px;gap:0;justify-content:center;background:#c8323f;border-color:#14172f}.htp.c i{width:24px;height:24px;background:#ffd23f;color:#14172f;transform:rotate(-6deg)}.htp.c .htlb,.htp.c .htx{display:none}
 .htp:active{transform:translateY(2px);box-shadow:0 1px 0 #14172f}
-@media(max-width:420px){.htp.s .htx{display:none}.htp.s{padding:6px 10px 6px 6px}}
-@media(max-width:340px){.htp{padding:6px 10px 6px 6px;font-size:12px}.htp i{width:20px;height:20px}}
+@media(max-width:420px){.htp.s .htx{display:none}.htp.s:not(.c){padding:6px 10px 6px 6px}}
+@media(max-width:340px){.htp:not(.c){padding:6px 10px 6px 6px;font-size:12px}.htp:not(.c) i{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.htc *,.htt *{animation-duration:.01ms!important;transition:none!important}}
 @media(min-width:700px){.htc-card{max-width:420px}.htc-card p{font-size:15.5px}.htc-card h3{font-size:21px}}
 @media(max-height:560px){.htt-in{gap:8px}.htt-tx{font-size:14px}.htt-ul li{padding:7px 10px;font-size:13.5px}}
@@ -543,7 +570,7 @@ W.HTC=function(o){
 
 
 const K='taida.v1',$=s=>document.querySelector(s);
-const TK=['hb','mc','wd','holY','season','dp'];const pickT=o=>{const r={};TK.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});return r};
+const TK=['hb','mc','wd','holY','season','dp','pn','pc'];const pickT=o=>{const r={};TK.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});return r};
 const isT=d=>d&&(d.hb||d.wd||d.mc);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fixS(d){d=pickT(d);d.hb=d.hb||[];d.wd=d.wd||{};d.holY=d.holY||[];d.mc=d.mc||[];d.season=d.season||'';return d}
@@ -556,6 +583,25 @@ const idbSet=async d=>{try{const db=await idb();db.transaction('s','readwrite').
 const idbGet=async(n)=>{try{const db=await idb(n);return await new Promise(res=>{const q=db.transaction('s').objectStore('s').get('S');q.onsuccess=()=>{try{res(JSON.parse(q.result))}catch(e){res(null)}};q.onerror=()=>res(null)})}catch(e){return null}};
 function save(){if(S._fresh)return;S.v=V;S.ch=ch;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}clearTimeout(save.t);save.t=setTimeout(()=>idbSet(S),400)}
 let V='dash',ui={hl:{fs:[],v:false},q:'',xq:'',sq:'',rf:'',xu:[],as:'r',sort:'',open:{},bt:'r',ht:'s',d:{},undo:[],af:'',eo:false,ed:null,from:'recipes',lgo:{},tray:false,to:{},hd:'0',dd:0,rc:{kind:'month',y:2027,m:0},wd:null,wa:'',wsl:null,wcs:null,hEdit:false,hn:'',mEdit:false,mn:{w:'',t:''},tg:'k',ret:'recipes',ni:{n:'',u:'',q:'',open:false},tgo:{open:false,q:''},lib:{fs:[],v:false},edLoc:'k'},ch=null;
+
+/* ---------------- welcome (name + club), greeting ---------------- */
+const GRT=['Hey','Hello','Hi there','Good day','Welcome back','How\u2019s it going','Great to see you','Look who\u2019s here','Hiya','Good to see you','What\u2019s up','Nice to see you','Howdy','Alright','Ahoy','Greetings','Well hello','Back again','Ready when you are','Lovely to see you'];
+const GR=GRT[Math.floor(Math.random()*GRT.length)];
+const tdRc=v=>{v=+v||0;const L=(h,s,l)=>`hsl(${Math.round(h)},${Math.round(s)}%,${Math.round(l)}%)`,lp=(a,b,t)=>a+(b-a)*t;if(v>=90)return'hsl(140,72%,24%)';if(v>=80)return'hsl(138,56%,40%)';if(v<=50)return'hsl(2,72%,52%)';const t=(v-50)/30;return L(lp(2,136,t),lp(72,56,t),lp(52,42,t))};
+const tdCirc=(v,l,f)=>`<span class="c"><i class="${f?'f':'h'}" style="--g1:${tdRc(Math.min(100,v+9))};--g2:${tdRc(Math.max(0,v-9))}">${Math.round(v)}</i><small>${l}</small></span>`;
+function tdClub(){try{const a=tdApi();if(a&&a.setClub&&S.pc)a.setClub(S.pc)}catch(e){}}
+window.taidaClub=()=>S.pc||'';
+function welcome(edit){
+ if(!edit&&S.pn)return;if($('#wel'))return;
+ const d=document.createElement('div');d.id='wel';d.setAttribute('role','dialog');
+ d.innerHTML=`<div class="wlc"><div class="wll">${ic('check')}</div><h2>${edit?'Your name':'Welcome to Taida'}</h2><p>${edit?'This is the name Taida greets you with.':'Two quick things and you are set up.'}</p><label for="weln">What should we call you?</label><input id="weln" maxlength="24" autocomplete="given-name" value="${esc(S.pn||'')}" placeholder="Your name">${edit?'':`<label for="welc">Name your football club</label><input id="welc" maxlength="22" autocomplete="off" value="${esc(S.pc||'')}" placeholder="Club name">`}<div class="wlb">${edit?'<button class="g" id="welx" type="button">Cancel</button>':''}<button id="wels" type="button" disabled>${edit?'Save':'Let\u2019s go'}</button></div></div>`;
+ document.body.appendChild(d);
+ const n=d.querySelector('#weln'),c=d.querySelector('#welc'),b=d.querySelector('#wels');
+ const ok=()=>{b.disabled=!(n.value.trim()&&(edit||c.value.trim()))};
+ const go=()=>{ok();if(b.disabled)return;S.pn=n.value.trim().slice(0,24);if(!edit)S.pc=c.value.trim().slice(0,22);delete S._fresh;save();d.remove();tdClub();render()};
+ [n,c].forEach(x=>x&&x.addEventListener('input',ok));[n,c].forEach(x=>x&&x.addEventListener('keydown',e=>{if(e.key==='Enter'){if(x===n&&c&&!c.value.trim())c.focus();else go()}}));
+ b.onclick=go;const x=d.querySelector('#welx');if(x)x.onclick=()=>d.remove();ok();setTimeout(()=>n.focus(),80)}
+(function(){const f=document.getElementById('tdf');if(f)f.addEventListener('load',()=>setTimeout(tdClub,300))})();
 
 /* ---------------- the science behind each screen ---------------- */
 const SCI={
@@ -634,85 +680,85 @@ const htW=o=>{try{localStorage.setItem(HTK,JSON.stringify(o))}catch(e){}};
 const htWeek=()=>Date.now()-(htS().first||Date.now())<7*864e5;
 const htDay=()=>Math.min(7,Math.floor((Date.now()-(htS().first||Date.now()))/864e5)+1);
 const HT=HTC({name:'How to Taida',get:k=>!!(htS().seen||{})[k],set:k=>{const o=htS();o.seen=o.seen||{};o.seen[k]=1;htW(o)}});
-const htPill=()=>`<button class="htp${V==='dash'?'':' s'}" data-a="httour" aria-label="How to Taida"><i>?</i>How To<span class="htx"> Taida</span></button>`;
+const htPill=()=>`<button class="htp${V==='dash'?'':' s'}${htWeek()?'':' c'}" data-a="httour" aria-label="How to Taida"><i>?</i><span class="htlb">How To</span><span class="htx"> Taida</span></button>`;
 HT.css();
 const htQ=s=>()=>document.querySelector(s);
 const htToday=()=>document.querySelector('.wc[data-d="'+iso(new Date())+'"]');
 const HTT={
 dash:()=>[
- {t:'Welcome to Taida',b:'Your day in one place. This quick walk-through shows what each part does. Tap <b>Next</b> to step through, or the <b>X</b> to skip. Every screen shows its own tips the first time you open it.'},
- {sel:'.dt',t:'Today, live',b:'The date is always today and everything in Taida follows the real clock.'},
- {sel:'.w-ht',g:'tap',t:'How to Taida',b:'For your first week this panel is here. Tap it for the full tour of the app.'},
- {sel:'.w-hab',g:'tap',t:'Habito',b:'Your daily habits and the streaks you are building. <b>Tap the card</b> to open it and tick things off.'},
- {sel:'.w-mind',g:'tap',t:'Mind Cast',b:'Things you are looking forward to, counting down live. Tap to add your own. UK bank holidays are already in.'},
- {sel:'.w-well',g:'tap',t:'The Wellbeing Diary',b:'Your last five days of mood on a little chart. Tap to write today\'s entry.'},
- {sel:'.w-td',g:'tap',t:'Taidles',b:'Your football club. Ticking habits and writing diary entries earns it <b>XP</b> for new player packs. Tap to play.'},
- {sel:'.htp',g:'tap',t:'How To Taida',b:'The full tour lives up here. Open it any time to see how to get the most out of Taida.'},
- {sel:'[data-a=bk]',g:'tap',t:'Settings and backup',b:'Export everything to a file, or restore it on a new phone. Worth doing now and then.'},
- {sel:'.drc',g:'tap',t:'Your recap',b:'At the end of a month and a year this button appears with a recap of how it went.'}],
+ {t:'Welcome to Taida',b:'Your day in one place. Tap <b>Next</b> to look around, or <b>X</b> to skip.'},
+ {sel:'.dt',t:'Today',b:'The date and time are always live.'},
+ {sel:'.w-ht',g:'tap',t:'How to Taida',b:'Open the full tour any time.'},
+ {sel:'.w-hab',g:'tap',t:'Habito',b:'Your daily habits. Tap to tick them off.'},
+ {sel:'.w-mind',g:'tap',t:'Mind Cast',b:'Things to look forward to, counting down. Tap to add your own.'},
+ {sel:'.w-well',g:'tap',t:'Wellbeing Diary',b:'Your last five days of mood. Tap to write today\'s entry.'},
+ {sel:'.w-td',g:'tap',t:'Taidles',b:'Your football club. Habits and diary entries earn it XP. Tap to play.'},
+ {sel:'.htp',g:'tap',t:'How To',b:'Tap this on any screen for tips on that screen.'},
+ {sel:'[data-a=bk]',g:'tap',t:'Settings',b:'Back up or restore everything.'},
+ {sel:'.drc',g:'tap',t:'Recap',b:'Appears at the end of each month and year.'}],
 hab:()=>[
- {sel:'.hhd',t:'Today at a glance',b:'Shows whether you are on <b>Today</b> or <b>Yesterday</b>, and how much of it is done.'},
- {sel:'.hcal',g:'tap',t:'Forgot yesterday?',b:'Tap here to switch to yesterday. It stays open until midnight tonight. Only today and yesterday can be ticked.'},
- {sel:['.hr:not(.ed) .hk','.btn.w.lg'],g:'tap',t:'Tick it off',b:'Tap the round button on the right when a habit is done. Tap it again to undo. Each tick also earns Taidles XP.'},
- {sel:'.swc',g:'swl',t:'Swipe left for N/A',b:'Not relevant today (ill, travelling)? <b>Swipe a habit left</b> to mark it N/A. It will not break your streak or lower your percentage.'},
- {sel:'.hs',t:'Streaks',b:'The flame is your current streak of days in a row.'},
- {sel:'.hn small',t:'Your totals',b:'How many times you have done it this year. A full month of a habit earns a <b>pass</b>, which saves your streak if you miss a day.'},
- {sel:'[data-a=hedit]',g:'tap',t:'Edit your habits',b:'Add, rename, reorder or delete habits.'},
- {sel:'.libt',g:'tap',t:'Habito Library',b:'Not sure what to track? Browse 50 ready-made daily habits and add the ones you like.'}],
+ {sel:'.hhd',t:'Today or yesterday',b:'See which day you are on and how much is done.'},
+ {sel:'.hcal',g:'tap',t:'Missed yesterday?',b:'Tap to switch to it. You can catch up until midnight.'},
+ {sel:['.hr:not(.ed) .hk','.btn.w.lg'],g:'tap',t:'Tick it off',b:'Tap the circle when it is done. Tap again to undo.'},
+ {sel:'.swc',g:'swl',t:'Swipe left for N/A',b:'Not today? Swipe a habit left. Your streak is safe.'},
+ {sel:'.hs',t:'Streak',b:'Days in a row.'},
+ {sel:'.hn small',t:'Total',b:'Times done this year. A full month earns a pass that saves a streak.'},
+ {sel:'[data-a=hedit]',g:'tap',t:'Edit',b:'Add, rename, reorder or delete habits.'},
+ {sel:'.libt',g:'tap',t:'Habito Library',b:'50 ready-made daily habits to add.'}],
 'hab-edit':()=>[
- {sel:'.hr.ed .ibt.mn',g:'tap',t:'Delete',b:'Tap the minus to delete a habit and its history. You will be asked to confirm.'},
+ {sel:'.hr.ed .ibt.mn',g:'tap',t:'Delete',b:'Tap the minus.'},
  {sel:'.hr.ed .hin',g:'tap',t:'Rename',b:'Tap a name to change it.'},
- {sel:'.hdl',g:'hold',t:'Reorder',b:'Press and hold the handle, then drag a habit up or down. The order is kept on your dashboard.'},
- {sel:'#hni',g:'tap',t:'Add a habit',b:'Type a new habit and tap the plus.'},
- {sel:'.hcf',g:'tap',t:'Confirm',b:'Tap Confirm when you are finished.'}],
+ {sel:'.hdl',g:'hold',t:'Reorder',b:'Press, hold and drag the handle.'},
+ {sel:'#hni',g:'tap',t:'Add a habit',b:'Type it, then tap plus.'},
+ {sel:'.hcf',g:'tap',t:'Confirm',b:'Tap when you are done.'}],
 mind:()=>[
- {sel:'.mnp',g:'tap',t:'Add something new',b:'Pop in anything you are looking forward to: a trip, a gig, a birthday. Pick the date and time.'},
- {sel:'.sec',t:'Sorted for you',b:'Items are grouped into <b>Favourites coming up</b>, <b>Coming up</b>, <b>Holidays</b> and <b>Past</b>.'},
- {sel:'.mr:not(.ed) .mw',t:'Live countdown',b:'Each item shows when it is and how long is left. The nearest one appears on your dashboard.'},
- {sel:'.mstar',g:'tap',t:'Favourites',b:'Tap the star to favourite something. Favourites float to the top and show on the dashboard.'},
- {sel:'[data-a=medit]',g:'tap',t:'Edit',b:'Rename items, change their dates or delete them.'}],
+ {sel:'.mnp',g:'tap',t:'Add something',b:'A trip, a gig, a birthday. Pick a date and time.'},
+ {sel:'.sec',t:'Sorted for you',b:'Favourites first, then coming up, holidays and past.'},
+ {sel:'.mr:not(.ed) .mw',t:'Live countdown',b:'See how long is left. The nearest shows on your dashboard.'},
+ {sel:'.mstar',g:'tap',t:'Favourite',b:'Tap the star to pin it to the top.'},
+ {sel:'[data-a=medit]',g:'tap',t:'Edit',b:'Rename, move or delete.'}],
 'mind-edit':()=>[
- {sel:'.mr.ed .ibt.mn',g:'tap',t:'Delete',b:'Tap the minus to remove an item.'},
- {sel:'.mr.ed .mw input:not([type=datetime-local])',g:'tap',t:'Rename',b:'Tap the name to change it.'},
- {sel:'.mr.ed input[type=datetime-local]',g:'tap',t:'Change the date',b:'Tap the date to move it.'},
- {sel:'#mwn',g:'tap',t:'Add a new one',b:'Fill in a name and date, then tap the plus.'},
- {sel:'.hcf',g:'tap',t:'Confirm',b:'Tap Confirm when you are finished.'}],
+ {sel:'.mr.ed .ibt.mn',g:'tap',t:'Delete',b:'Tap the minus.'},
+ {sel:'.mr.ed .mw input:not([type=datetime-local])',g:'tap',t:'Rename',b:'Tap the name.'},
+ {sel:'.mr.ed input[type=datetime-local]',g:'tap',t:'Change the date',b:'Tap the date.'},
+ {sel:'#mwn',g:'tap',t:'Add a new one',b:'Add a name and date, then tap plus.'},
+ {sel:'.hcf',g:'tap',t:'Confirm',b:'Tap when you are done.'}],
 well:()=>[
- {sel:'#wsc',g:'swr',t:'Your mood, day by day',b:'Each dot is a day. The <b>colour</b> is how you rated it and the <b>ring</b> is sociability. Slide sideways to see earlier days.'},
- {sel:'#wcal',g:'swd',t:'Your calendar',b:'Every day you have written about is coloured in. Scroll up for earlier months.'},
- {sel:[htToday],g:'tap',t:'Tap a day',b:'Tap a day to open it. Tap today to write today\'s entry, or tap an older day to read it back.'},
- {sel:'[data-a=wexp]',g:'tap',t:'Export to an AI chat',b:'Saves the last three months as a file you can attach to any AI chat for a deeper look at your patterns.'}],
+ {sel:'#wsc',g:'swr',t:'Your mood',b:'One dot per day. Colour is your rating, the ring is how social you were. Slide for earlier days.'},
+ {sel:'#wcal',g:'swd',t:'Calendar',b:'Days you wrote about are coloured. Scroll for older months.'},
+ {sel:[htToday],g:'tap',t:'Tap a day',b:'Write today\'s entry, or read an old one.'},
+ {sel:'[data-a=wexp]',g:'tap',t:'Export',b:'Save three months to share with an AI chat.'}],
 'well-day':()=>[
- {sel:'.wph',t:'Your day',b:'The date and whether you have an entry. Use the X to close it and the bin to erase an entry.'},
- {sel:'.wrow:has(#wcirc)',g:'swr',t:'Day rater',b:'Slide to rate your day from 1 to 10. Tap the tick to lock your answer.'},
- {sel:'.wrow:has(#scirc)',g:'swr',t:'Sociability',b:'How social was your day, from 0 to 10? Lock it with the tick too.'},
- {sel:'.wbox',g:'tap',t:'Your notes',b:'Once both answers are locked, write what went well and what to improve. Tap the pencil to unlock anything later.'},
- {sel:'.wcf',g:'tap',t:'Submit',b:'Submit your entry. A new entry earns Taidles XP. Only today and yesterday count.'}],
+ {sel:'.wph',t:'Your day',b:'X closes it. The bin erases the entry.'},
+ {sel:'.wrow:has(#wcirc)',g:'swr',t:'Rate your day',b:'Slide from 1 to 10, then tap the tick.'},
+ {sel:'.wrow:has(#scirc)',g:'swr',t:'Sociability',b:'How social was your day, 0 to 10? Tick to lock.'},
+ {sel:'.wbox',g:'tap',t:'Your notes',b:'What went well? What could be better? Tap the pencil to unlock.'},
+ {sel:'.wcf',g:'tap',t:'Submit',b:'Saves your entry and earns XP.'}],
 recap:()=>[
- {sel:'.rcc',t:'Your recap',b:'A look back at your mood, habits and Mind Cast moments. Scroll down for card after card.'},
- {sel:'[data-tip]',g:'tap',t:'Tap for detail',b:'Tap bars and dots to see what is behind them.'},
- {sel:()=>{const h=[...document.querySelectorAll('.rcc h3')].find(x=>x.textContent==='Taidles');return h&&h.closest('.rcc')},t:'TaidXP',b:'The XP your Taidles club earned in this period.'}],
+ {sel:'.rcc',t:'Your recap',b:'Scroll to look back over the period.'},
+ {sel:'[data-tip]',g:'tap',t:'Tap for detail',b:'Tap bars and dots.'},
+ {sel:()=>{const h=[...document.querySelectorAll('.rcc h3')].find(x=>x.textContent==='Taidles');return h&&h.closest('.rcc')},t:'TaidXP',b:'The XP your club earned.'}],
 hlib:()=>[
- {sel:'.bar input',g:'tap',t:'Search',b:'Search by habit or tag.'},
- {sel:'.grid2 .tile',g:'tap',t:'Browse by tag',b:'Tap tags to stack them, for example Fitness and Outdoors, then tap <b>Show habits</b>.'},
- {sel:'.rkrow .btn',t:'Adding habits',b:'In the list, tap the <b>+</b> or <b>swipe a habit left</b> to add it to Habito. Added habits get a tick, and Undo appears at the bottom.'}]
+ {sel:'.bar input',g:'tap',t:'Search',b:'Find a habit or tag.'},
+ {sel:'.grid2 .tile',g:'tap',t:'Browse by tag',b:'Pick one or more tags, then tap <b>Show habits</b>.'},
+ {sel:'.rkrow .btn',t:'Add a habit',b:'Tap <b>+</b> or swipe left. Undo appears at the bottom.'}]
 };
 function htKey(){if(typeof V==='undefined')return '';if(V==='hab')return ui.hEdit?'hab-edit':'hab';if(V==='mind')return ui.mEdit?'mind-edit':'mind';if(V==='well')return ui.wd&&ui.wd.mode!=='none'?'well-day':'well';return V}
-function htScreen(){try{const k=htKey();if(!HTT[k]||HT.seen(k)||HT.running()||$('#sci'))return;if($('#tdl')&&!$('#tdl').hidden)return;clearTimeout(htScreen.t);htScreen.t=setTimeout(()=>{if(htKey()!==k||HT.running()||(document.querySelector('#dlg.on'))||$('#sci')||($('#tdl')&&!$('#tdl').hidden))return;HT.run(k,HTT[k]())},650)}catch(e){}}
+function htScreen(){try{const k=htKey();if(!HTT[k]||HT.seen(k)||HT.running()||$('#sci')||$('#wel'))return;if($('#tdl')&&!$('#tdl').hidden)return;clearTimeout(htScreen.t);htScreen.t=setTimeout(()=>{if(htKey()!==k||HT.running()||(document.querySelector('#dlg.on'))||$('#sci')||$('#wel')||($('#tdl')&&!$('#tdl').hidden))return;HT.run(k,HTT[k]())},650)}catch(e){}}
 const mk=(c,l)=>`<div class="htm-w"><div class="htm-h"><span class="htm-ic" style="background:${c}">${l[0]}</span><div><b>${l}</b></div></div></div>`;
 const hrow=(n,s,cl)=>`<div class="htm-row ${cl||''}"><div class="in"><span class="n">${n}</span><span class="s">${s}</span><button class="htm-k" aria-label="Tick">&#10003;</button></div><span class="sl">N/A</span></div>`;
 function HTSLIDES(){const days=['#7bd88f','#f6d365','#ff9a6b','#7bd88f','#5ec8ff'];return[
- {t:'Welcome to Taida',b:'One calm place for your day: habits, things to look forward to, a wellbeing diary and a football club that grows as you look after yourself. This tour takes about two minutes.',art:`<div class="htm htm-g">${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}${mk('#8affc1','Wellbeing Diary')}${mk('#b9a6ff','Taidles')}</div>`},
- {t:'Your dashboard',art:`<div class="htm"><div class="htm-w" style="background:#222752"><b>Thursday</b><small>31 December 2026</small></div>${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}</div>`,ul:['<b>Tap any card</b> to open that part of Taida.','The <b>cog</b> at the top is settings, backup and restore.','Cards shrink on smaller screens so everything always fits.','At the end of a month and a year a <b>recap</b> button appears at the top.']},
- {t:'Habito: tick off your day',art:`<div class="htm" id="htA">${hrow('Walk for 20 minutes','12','')}${hrow('Read 10 pages','4','')}${hrow('Drink 2 litres of water','7','')}<div class="htm-cap">Try it: tap a tick, or swipe a row left</div></div>`,bind:a=>{a.querySelectorAll('.htm-row').forEach(r=>{r.querySelector('.htm-k').onclick=e=>{e.stopPropagation();r.classList.toggle('dn')};let x0=null;r.onpointerdown=e=>{x0=e.clientX};r.onpointerup=e=>{if(x0!=null&&e.clientX-x0<-30){r.classList.toggle('na');r.classList.remove('dn')}x0=null};r.querySelector('.sl').onclick=()=>r.classList.toggle('na')})},ul:['<b>Tap the button</b> when a habit is done. Tap again to undo.','<b>Swipe left</b> to mark a habit N/A when it does not apply today. Streaks and percentages stay fair.','Use the <b>yesterday</b> button to catch up until midnight.','The flame is your <b>streak</b>. A full month of a habit earns a pass that saves it if you miss a day.']},
- {t:'The Habito Library',art:`<div class="htm" id="htL">${[['Drink a glass of water first thing','Food and drink'],['Stretch for 10 minutes','Fitness'],['Write down three things I\'m grateful for','Mind']].map(x=>`<div class="htm-row"><div class="in"><span class="n">${x[0]}<br><small style="color:#a9afd9;font-weight:400">${x[1]}</small></span><button class="htm-k" aria-label="Add">+</button></div></div>`).join('')}<div class="htm-cap">Tap + to add</div></div>`,bind:a=>{a.querySelectorAll('.htm-k').forEach(b=>b.onclick=()=>{const r=b.closest('.htm-row');r.classList.toggle('dn');b.innerHTML=r.classList.contains('dn')?'&#10003;':'+'})},ul:['Open it from the <b>Habito</b> screen.','50 ready-made <b>daily</b> habits, sorted by tag.','Tap <b>+</b> or <b>swipe left</b> to add one. Undo is always there.']},
- {t:'Mind Cast',art:`<div class="htm"><div class="htm-w"><div class="htm-h"><b style="flex:1">Weekend away</b><button class="htm-star on" id="htS" aria-label="Favourite">&#9733;</button></div><div class="htm-cd"><div>12<small>days</small></div><div>04<small>hrs</small></div><div>31<small>mins</small></div><div>09<small>secs</small></div></div></div><div class="htm-cap">Tap the star to favourite</div></div>`,bind:a=>{const s=a.querySelector('#htS');s.onclick=()=>s.classList.toggle('on')},ul:['Add things you are <b>looking forward to</b> with a date and time.','Each one counts down <b>live</b>.','<b>Star</b> your favourites to pin them near the top.','UK bank holidays are added for you.']},
- {t:'The Wellbeing Diary',art:`<div class="htm"><div class="htm-w"><div class="htm-dots">${days.map((c,i)=>`<i style="background:${c};margin-bottom:${[10,32,18,40,26][i]}px"></i>`).join('')}</div></div><div class="htm-w"><div class="htm-cal" id="htC">${Array.from({length:14},(_,i)=>`<i style="${[2,3,5,6,8,9,11].includes(i)?'background:'+days[i%5]:''}">${i+1}</i>`).join('')}</div></div><div class="htm-cap">Tap a day</div></div>`,bind:a=>{a.querySelectorAll('#htC i').forEach(d=>d.onclick=()=>{d.style.background=d.style.background?'':'#ffd23f'})},ul:['Tap a day on the calendar to open it.','Rate your <b>day</b> from 1 to 10 and your <b>sociability</b> from 0 to 10, then lock each answer with the tick.','Write what <b>went well</b> and what to <b>improve</b>.','Export the last three months to an AI chat for a deeper look.']},
- {t:'Recaps',art:`<div class="htm"><div class="htm-w"><b>December 2026 recap</b><small>Mood calendar, habit hall of fame, Mind Cast moments and more</small></div><div class="htm-w"><div class="htm-xp"><div class="sq"><b>240</b><small>TaidXP earned</small></div><small style="flex:1">Your Taidles XP for the month sits here too</small></div></div></div>`,ul:['A <b>monthly</b> recap appears when a month ends, and a <b>yearly</b> one at the year end.','Tap bars and dots for detail.','The <b>TaidXP</b> square shows what your football club earned.']},
- {t:'Taidles: your football club',art:`<div class="htm" style="justify-items:center"><div class="htm-card" id="htF"><span>87</span><small>TAP TO FLIP</small></div></div>`,bind:a=>{const c=a.querySelector('#htF');c.onclick=()=>{c.classList.toggle('f');c.querySelector('span').textContent=c.classList.contains('f')?'W 12 D 3':'87'}},ul:['Matches kick off at set times and play out <b>live</b> in real time.','Open <b>Players Store</b> for packs of player cards.','<b>Tap a card to flip it</b> and see the season record.','<b>Press and hold</b> a player, then drag onto another to swap. Tabs filter your collection.']},
- {t:'How XP works',art:`<div class="htm"><div class="htm-w"><div class="htm-xp"><div class="sq"><b>+40</b><small>a perfect day</small></div><small style="flex:1">Up to 28 for habits, 4 for a streak day and 8 for a diary entry</small></div></div></div>`,ul:['Every habit you tick and every diary entry you save earns <b>XP</b>.','Only <b>today and yesterday</b> count, and each day\'s XP lands <b>two days later</b>.','XP resets each month and buys packs: <b>20, 50, 120, 280 and 600</b> XP.','Tick <b>5 or more habits and write a diary entry on 28 days</b> in a month for a <b>Taida pack</b>.']},
- {t:'Get the most out of Taida',ul:['Open Taida once a day: tick your habits and write a short diary entry.','Catch up on yesterday <b>before midnight</b>.','Mark a habit <b>N/A</b> instead of skipping it.','Add a few favourites in <b>Mind Cast</b> so there is always something to look forward to.','Use the <b>cog</b> to back up now and then.','Add Taida to your <b>home screen</b> so it opens like an app.']},
- {t:'You are ready',b:'Every screen also shows quick tips the first time you open it. Want to see them again?',extra:[['Show the screen tips again',()=>{const o=htS();o.seen={};htW(o);toast('Screen tips will show again')}]]}]}
+ {t:'Welcome to Taida',b:'Habits, things to look forward to, a mood diary and a football club that grows as you look after yourself. Two minutes.',art:`<div class="htm htm-g">${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}${mk('#8affc1','Wellbeing Diary')}${mk('#b9a6ff','Taidles')}</div>`},
+ {t:'Your dashboard',art:`<div class="htm"><div class="htm-w" style="background:#222752"><b>Thursday</b><small>31 December 2026</small></div>${mk('#ff8a8a','Habito')}${mk('#8ad4ff','Mind Cast')}</div>`,ul:['<b>Tap a card</b> to open it.','The <b>cog</b> is settings and backup.','A <b>recap</b> button appears at month and year end.']},
+ {t:'Habito: tick off your day',art:`<div class="htm" id="htA">${hrow('Walk for 20 minutes','12','')}${hrow('Read 10 pages','4','')}${hrow('Drink 2 litres of water','7','')}<div class="htm-cap">Try it: tap a tick, or swipe a row left</div></div>`,bind:a=>{a.querySelectorAll('.htm-row').forEach(r=>{r.querySelector('.htm-k').onclick=e=>{e.stopPropagation();r.classList.toggle('dn')};let x0=null;r.onpointerdown=e=>{x0=e.clientX};r.onpointerup=e=>{if(x0!=null&&e.clientX-x0<-30){r.classList.toggle('na');r.classList.remove('dn')}x0=null};r.querySelector('.sl').onclick=()=>r.classList.toggle('na')})},ul:['<b>Tap the circle</b> when a habit is done.','<b>Swipe left</b> for N/A. Your streak stays safe.','Missed yesterday? Catch up until midnight.']},
+ {t:'The Habito Library',art:`<div class="htm" id="htL">${[['Drink a glass of water first thing','Food and drink'],['Stretch for 10 minutes','Fitness'],['Write down three things I\'m grateful for','Mind']].map(x=>`<div class="htm-row"><div class="in"><span class="n">${x[0]}<br><small style="color:#a9afd9;font-weight:400">${x[1]}</small></span><button class="htm-k" aria-label="Add">+</button></div></div>`).join('')}<div class="htm-cap">Tap + to add</div></div>`,bind:a=>{a.querySelectorAll('.htm-k').forEach(b=>b.onclick=()=>{const r=b.closest('.htm-row');r.classList.toggle('dn');b.innerHTML=r.classList.contains('dn')?'&#10003;':'+'})},ul:['Open it from <b>Habito</b>.','50 daily habits, sorted by tag.','Tap <b>+</b> or <b>swipe left</b> to add.']},
+ {t:'Mind Cast',art:`<div class="htm"><div class="htm-w"><div class="htm-h"><b style="flex:1">Weekend away</b><button class="htm-star on" id="htS" aria-label="Favourite">&#9733;</button></div><div class="htm-cd"><div>12<small>days</small></div><div>04<small>hrs</small></div><div>31<small>mins</small></div><div>09<small>secs</small></div></div></div><div class="htm-cap">Tap the star to favourite</div></div>`,bind:a=>{const s=a.querySelector('#htS');s.onclick=()=>s.classList.toggle('on')},ul:['Add things you are <b>looking forward to</b>.','Each one counts down <b>live</b>.','<b>Star</b> favourites to pin them.']},
+ {t:'The Wellbeing Diary',art:`<div class="htm"><div class="htm-w"><div class="htm-dots">${days.map((c,i)=>`<i style="background:${c};margin-bottom:${[10,32,18,40,26][i]}px"></i>`).join('')}</div></div><div class="htm-w"><div class="htm-cal" id="htC">${Array.from({length:14},(_,i)=>`<i style="${[2,3,5,6,8,9,11].includes(i)?'background:'+days[i%5]:''}">${i+1}</i>`).join('')}</div></div><div class="htm-cap">Tap a day</div></div>`,bind:a=>{a.querySelectorAll('#htC i').forEach(d=>d.onclick=()=>{d.style.background=d.style.background?'':'#ffd23f'})},ul:['<b>Tap a day</b> to open it.','Rate your day and how social it was, then write a line or two.','Export to an AI chat for deeper insight.']},
+ {t:'Recaps',art:`<div class="htm"><div class="htm-w"><b>December 2026 recap</b><small>Mood calendar, habit hall of fame, Mind Cast moments and more</small></div><div class="htm-w"><div class="htm-xp"><div class="sq"><b>240</b><small>TaidXP earned</small></div><small style="flex:1">Your Taidles XP for the month sits here too</small></div></div></div>`,ul:['One at <b>month end</b>, one at <b>year end</b>.','Tap bars and dots for detail.','The XP square shows what your club earned.']},
+ {t:'Taidles: your football club',ul:['Matches play out <b>live</b>.','Open packs in the <b>Players Store</b> for new players.','<b>Press, hold and drag</b> to swap players.']},
+ {t:'How XP works',art:`<div class="htm"><div class="htm-w"><div class="htm-xp"><div class="sq"><b>+40</b><small>a perfect day</small></div><small style="flex:1">28 for habits, 4 for streaks, 8 for a diary entry</small></div></div></div>`,ul:['Ticks and diary entries earn <b>XP</b>.','Only <b>today and yesterday</b> count. XP lands two days later.','Each month, XP unlocks <b>packs</b>.','<b>5+ habits and a diary entry on 28 days</b> earns a Taida pack.']},
+ {t:'Get the most out of Taida',ul:['Open Taida <b>once a day</b>.','Catch up <b>before midnight</b>.','Use <b>N/A</b>, do not skip.','Always keep something in <b>Mind Cast</b>.','Add Taida to your <b>home screen</b>.']},
+ {t:'You are ready',b:'Each screen also shows quick tips the first time you open it. Show them again?',extra:[['Show the screen tips again',()=>{const o=htS();o.seen={};htW(o);toast('Screen tips will show again')}]]}]}
 function htTour(){const was=HT.running();if(was)return;HT.tour(HTSLIDES(),{onEnd:()=>{const o=htS();o.tour=1;htW(o);if(V==='dash')render()}})}
 
 // ---- Taidles (the football game) lives in the iframe above. Taida only tells it what you tick and write. ----
@@ -1110,10 +1156,12 @@ dash(){const L=DLEV[Math.min(ui.dd||0,7)],dt=new Date(),wd=dt.toLocaleDateString
 const htw=htWeek()?`<div class="wd w-ht" data-a="httour" role="button" tabindex="0"><div class="wh"><i class="htl">?</i><div><b>How to Taida</b>${L.sub?`<small>Day ${htDay()} of your first week</small>`:''}</div></div>${L.th?'':`<div class="wnf">A two minute tour of everything Taida can do.</div><span class="htgo">Start the tour</span>`}</div>`:'';
  let tds={team:'',last:'',lastK:'',next:'',kick:0};try{const a=tdApi();if(a)tds=a.summary()}catch(e){}
  const tkc=tds.kick?(L.box?cdBoxes(tds.kick):`<span class="cdt" data-cd="${tds.kick}">${cdTxt(tds.kick-Date.now())}</span>`):'';
- const td=`<div class="wd w-td" data-a="go" data-v="td" role="button" tabindex="0"><div class="wh">${TDLOGO}<div><b>${esc(tds.team||'Taidles')}</b>${L.sub?`<small>Taidles</small>`:''}</div></div>${tds.team?`<div class="wnf">Last: <b class="lr ${tds.lastK}">${esc(tds.last)}</b></div><div class="wnx"><b>${esc(tds.next)}</b>${L.box?'':' '+tkc}</div>${L.box?tkc:''}`:'<div class="wnf">Tap to start your club.</div>'}</div>`;
+ const tdr=tds.r?`<div class="tdr" aria-label="Team ratings">${tdCirc(tds.r.ovr,'OVR',1)}${tdCirc(tds.r.att,'ATT')}${tdCirc(tds.r.mid,'MID')}${tdCirc(tds.r.def,'DEF')}</div>`:'';
+ const pkb=tds.packs>0?`<span class="pkb" aria-label="${tds.packs} pack${tds.packs>1?'s':''} waiting">${tds.packs}</span>`:'';
+ const td=`<div class="wd w-td" data-a="go" data-v="td" role="button" tabindex="0"><div class="wh"><span class="tdlg">${TDLOGO}${pkb}</span><div><b>${esc(tds.team||S.pc||'Taidles')}</b>${L.sub?`<small>Taidles</small>`:''}</div>${tdr}</div>${tds.team?`<div class="wnf">Last: <b class="lr ${tds.lastK}">${esc(tds.last)}</b></div><div class="wnx"><b>${esc(tds.next)}</b>${L.box?'':' '+tkc}</div>${L.box?tkc:''}`:'<div class="wnf">Tap to start your club.</div>'}</div>`;
  const rc=recapAvail(),rbtn=rc?`<button class="drc" data-a="rcopen" data-k="${rc.kind}" data-y="${rc.y}" data-m="${rc.m}">${ic('ai')}<b>${rc.label}</b></button>`:'';
  const card=L.th?`<div class="dt thin"><span class="dd">${wd}</span><span class="dm">${dm}</span></div>`:`<div class="dt"><div class="dd">${wd}</div><div class="dm">${dm}</div></div>`;
- return`<div class="dwrap ${ui.dd>=4?'dn':''}" style="--wp:${L.pad}px"><div class="drow">${card}${rbtn}</div>`+htw+hab+mind+well+td+`</div>`},
+ return`<div class="dwrap ${ui.dd>=4?'dn':''}" style="--wp:${L.pad}px">${S.pn?`<div class="grt" data-a="pnedit" role="button" tabindex="0">${esc(GR+', '+S.pn)}</div>`:''}<div class="drow">${card}${rbtn}</div>`+htw+hab+mind+well+td+`</div>`},
 
 hab(){const ed=ui.hEdit,ti=iso(new Date()),yd=new Date();yd.setDate(yd.getDate()-1);const yi=iso(yd),di=ui.hd==='1'?yi:ti;
  const rows=S.hb.map(h=>{const st=hstat(h),na=!!(h.na&&h.na[di]),dn=!!h.d[di]&&!na;
@@ -1282,7 +1330,7 @@ doimp:()=>{const p=(ui.d.paste||'').trim();if(!p)return toast('Paste a recipe fi
  ui.d={added:td(),title:d.title,tags:[...new Set(d.tags.map(canonTag))],ing:d.ing.map(g=>{const ku=unitOf(g.n);return ku&&ku!==g.u?{n:canon(g.n),q:(g.u!=='tot'&&ku!=='tot')?g.q:null,u:ku}:{...g,n:canon(g.n)}}),steps:d.steps.join('\n'),link:d.link||''};
  ui.ed=null;ui.ni={n:'',u:'',q:'',open:false};ui.tgo={open:false,q:''};V='add';render();toast('Check the details, then save')},
 share:()=>{const r=RA(ui.ed);if(!r)return;(navigator.clipboard?navigator.clipboard.writeText(shareText(r)):Promise.reject()).then(()=>toast('Recipe copied. Paste it into a chat to send it'),()=>toast('Could not copy'))},
-sci:()=>sciOpen(V),sciclose:()=>sciClose(),
+sci:()=>sciOpen(V),pnedit:()=>welcome(true),sciclose:()=>sciClose(),
 httour:()=>{const k=htKey();if(V==='dash'||!HTT[k])htTour();else if(!HT.running())HT.run(k,HTT[k](),{force:true})},
 hlfolder:e=>{const fs=ui.hl.fs,i=fs.indexOf(e.t);i>-1?fs.splice(i,1):fs.push(e.t);if(!fs.length)ui.hl.v=false;render()},
 hlgo:()=>{ui.hl.v=true;render()},hlback:()=>{ui.hl.v=false;render()},
@@ -1488,7 +1536,7 @@ function mig6(){if(S.mig6)return;const have=new Set([...S.recipes,...S.lib,...S.
  S.mig6=1;unify();save()}
 async function boot(){if(S._fresh){let d=await idbGet();if(isT(d))S=fixS(d)}delete S._fresh;loadHols();
  V='dash';S.dp=1;ch=null;
- render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ render();welcome();tdClub();setTimeout(tdClub,800);setTimeout(tdClub,2500);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const bootP=boot();
 if(typeof setInterval==='function'&&typeof window!=='undefined')setInterval(tickCd,1000);
