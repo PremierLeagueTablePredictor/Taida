@@ -2308,7 +2308,7 @@ try{loadWit();render()}catch(e){document.body.innerHTML='<div style="padding:20p
 // ---- the doorway Taida uses (Taida never touches Taidles' data directly) ----
 function tdSummary(){try{processPayments();const m=nextMatch(),r=recentResults(1)[0],nm0=n=>Core.clubName(n,ctx());let last='No games played yet';
  if(r){const o=outcome(r),st=mstate(r),opp=r.h===0?r.a:r.h,me=r.h===0?st.ga:st.gb,th=r.h===0?st.gb:st.ga;last=`${o.l} ${me}-${th} v ${nm0(opp)}`+(r.res().pens?' (pens)':'')}
- let next='Between seasons',kick=0,live=false;if(m){const st=mstate(m),opp=m.h===0?m.a:m.h;live=!!st.live;kick=m.kick;next=(live?`LIVE ${st.ga}-${st.gb} v `:`${fmtDT(m.kick)} v `)+nm0(opp)}
+ let next='Between seasons',kick=0,live=false,lv=null;if(m){const st=mstate(m),opp=m.h===0?m.a:m.h;live=!!st.live;kick=m.kick;next=(live?`LIVE ${st.ga}-${st.gb} v `:`${fmtDT(m.kick)} v `)+nm0(opp);if(live){const me=m.h===0?st.ga:st.gb,th=m.h===0?st.gb:st.ga;lv={ven:m.h===0?'h':'a',k:me>th?'w':me<th?'l':'d',sc:st.ga+'-'+st.gb,opp:nm0(opp),lab:st.phase==='HT'?'HT':st.phase==='PEN'?'Pens':(st.label||'')}}}
  let rr=null;try{const R=Core.ratings(teamOf(S.lu,S.inv));rr={ovr:R.ovr,att:R.attack,mid:R.mid,def:R.defence}}catch(e){}
  let cp=null;try{const W=CW(),c=ctx(),now=NOW(),tabs=Core.allTables(W,now,c),t=tabs[W.ud-1],pl=t.reduce((n,x)=>n+(x.p||0),0),h=S.hist[S.hist.length-1],useH=pl===0&&h&&h.s===W.s-1;
   const lgk='d'+(useH?h.ud:W.ud),pos=useH?h.pos:pl===0?0:t.findIndex(x=>x.id===0)+1,fin=useH||now>=Core.seasonEnd(W,c);
@@ -2316,7 +2316,7 @@ function tdSummary(){try{processPayments();const m=nextMatch(),r=recentResults(1
   if(useH){const pc=parseCups(h);if(h.cup&&h.cup!=='not in'){pc.forEach(p=>cups.push({svg:logo(p.k,24),c:THEMES[p.k].c2,st:p.won?'won':'out',n:THEMES[p.k].n}))}}
   else{const ks=['A',W.cupSets&&W.cupSets.T&&W.cupSets.T.includes(0)?'T':'S'];ks.forEach(k=>{const q=Core.cupState(W,now,c,k);if(!q.inCup)return;cups.push({svg:logo(k,24),c:THEMES[k].c2,st:q.champion===0?'won':q.eliminated!==null?'out':'in',n:THEMES[k].n})})}
   cp={lg:{svg:logo(lgk,24),c:THEMES[lgk].c2,pos,won:fin&&pos===1,n:THEMES[lgk].n},cups}}catch(e){cp=null}
- return{team:S.name,last,lastK:r?outcome(r).k:'',next,kick,live,xp:xpNow(),r:rr,cp,packs:waitingN()+((S.packs&&S.packs.base===dKey(NOW()))?0:1)}}catch(e){return{team:'',last:'',next:'',kick:0,xp:0}}}
+ return{team:S.name,last,lastK:r?outcome(r).k:'',next,kick,live,lv,xp:xpNow(),r:rr,cp,packs:waitingN()+((S.packs&&S.packs.base===dKey(NOW()))?0:1)}}catch(e){return{team:'',last:'',next:'',kick:0,xp:0}}}
 window.__TD={setTeam:n=>{n=String(n||'').trim().slice(0,22);if(!n)return false;S.name=n;save();try{render()}catch(x){}return true},setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
  xp:(kind,y,m)=>{try{processPayments()}catch(e){}const h=S.xph||{};if(kind==='month')return h[y+'-'+pad(m+1)]||0;let t=0;for(const k in h)if(k.slice(0,4)===String(y))t+=h[k];return t},ready:true};
 if(EMBED){window.__tdHidden=true;addEventListener('message',e=>{const d=e.data||{};if(d.td==='show'){window.__tdHidden=false;try{render()}catch(x){}}else if(d.td==='hide'){window.__tdHidden=true;WIT.last=null}})}
