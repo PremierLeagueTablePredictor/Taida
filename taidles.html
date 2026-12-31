@@ -495,7 +495,7 @@ nav button{font-size:12px}
 .kbk>.vy,.kbk>.vm,.kbk>.kl{flex:0 1 auto}.kbk .kl{flex:0 1 auto}.kbk .ksr{flex:0 1 auto;min-height:28px;height:38px;max-height:38px}.kbk .kmid b{font-size:clamp(14px,62cqh,46px)}
 .kbk .ksr{flex:0 1 38px;height:auto;max-height:38px;min-height:27px}.kbk .kmid{min-height:26px}.kbk>.vy,.kbk>.vm{min-height:0}.kbk .kl{min-height:0}
 .tmleague{margin-bottom:16px}
-.agx.fri{background:#4a4f63;border-left-color:#6c7289}.agx.fri .agt b,.agx.fri .agr{color:#fff}.agx.fri .agt small{color:#c9ccd8}.agx.fri .agv{color:#e6e8f0}.agx.fri .agtb{background:#363a4b;color:#fff;border-color:#6c7289}
+.agx.fri{background:#15171f;border-left-color:#4a4f66}.agx.fri .agt b,.agx.fri .agr{color:#fff}.agx.fri .agt small{color:#c9ccd8}.agx.fri .agv{color:#e6e8f0}.agx.fri .agtb{background:#0d0e14;color:#fff;border-color:#4a4f66}
 .mdt{text-align:center;color:#8e93a8;font-size:13px;font-weight:600;margin:0 0 6px}
 .sumt{opacity:.55;font-size:11px;margin-left:4px}.tlw .ev .tx small{font-weight:500}
 .panel.nm .livebx .kot{color:#8e93a8;font-size:13px;font-weight:700;letter-spacing:.3px}.livebx .ftr{display:flex;align-items:center;gap:10px}.livebx .ftr .rs{font-size:15px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
@@ -1687,7 +1687,7 @@ function fullMatch(id){const m=MCACHE[id];if(!m)return;const mine=isMe(m),trn=m.
 // Packs cost 60/150/400/1200 and there are no free packs and no refunds for duplicates, so consistent logging is what builds a strong squad.
 const htOf=t=>Math.max(1,t.ht!==undefined&&t.ht!==null?t.ht:5);   // habits scheduled that day, not counting any marked NA (the app sends it; 5 when it doesn't)
 const ECON={habitMax:28,habitCap:5,streakMin:.5,streakDay:4,ms:{7:16,14:24,28:44},recipe:0,recipeCap:0,journal:8,journalCap:1,
- win:2,draw:1,cup:3,frWin:1,top:140,step:8,promo:70,releg:.5,cupWin:35};
+ win:3,draw:1,cup:3,frWin:1,top:140,step:8,promo:70,releg:.5,cupWin:35};
 // the single entry point the main Taida app will call: type = habit | journal (recipes pay nothing), n = items just completed; for habits also pass the number of habits scheduled that day as the 5th argument (total) so XP is the share completed
 const addXph=n=>{const k=dKey(NOW()).slice(0,7);S.xph=S.xph||{};S.xph[k]=(S.xph[k]||0)+n};
 function gainTD(n){ensureMonth();const d=dKey(NOW());if(!S.gd||S.gd.d!==d)S.gd={d,n:0};S.xp.n+=n;S.gd.n+=n;addXph(n);earnPacks();if(n>0)xpPop(n)}
@@ -1720,11 +1720,12 @@ function ecoEvent(type,n=1,day,label,total){ensureMonth();if(type==='habtotal'){
 const ecoDayStr=k=>{const t=S.eco.days[k]||{h:0,r:0,j:0},ht=htOf(t);return`${Math.min(100,Math.round(100*t.h/ht))}% of habits, ${Math.min(ECON.journalCap,t.j)}/${ECON.journalCap} journal`};
 const ecoToday=()=>{ensureMonth();const td=dKey(NOW());return`Today: ${ecoDayStr(td)} · Yesterday (open until midnight): ${ecoDayStr(dPrev(td))} · streak ${S.eco.streak} day${S.eco.streak===1?'':'s'}`};
 // ---------- payments ----------
-function payMatch(m,label){const PM=Core.prizeMult(getW(m.s).ud);const res=m.res(),kickEnd=m.kick+res.end*60000;if(kickEnd>NOW()||S.paid[m.id])return;S.paid[m.id]=1;if(S.t0&&m.kick<S.t0)return;   // games played before you joined give no XP
+const CUPW={A:1,T:1,S:1,V:1};   // every cup pays the same for the same stage
+function payMatch(m,label){const res=m.res(),kickEnd=m.kick+res.end*60000;if(kickEnd>NOW()||S.paid[m.id])return;S.paid[m.id]=1;if(S.t0&&m.kick<S.t0)return;   // games played before you joined give no XP
 
  const me=m.h===0,gf=me?res.ga:res.gb,ga=me?res.gb:res.ga;let amt=0,won=false;
- if(m.kind==='F'){amt=gf>ga?ECON.frWin:0}else if(m.kind==='L'){amt=gf>ga?ECON.win:gf===ga?ECON.draw:0}else{const w=res.pens?(res.pens.winner==='a'?m.h:m.a):(res.ga>res.gb?m.h:m.a);won=w===0;if(won)amt=ECON.cup*(m.round+1+ROFF(m.nr))}
- if(amt){amt=Math.max(1,Math.round(amt*PM));gainTD(amt);const on=Core.clubName(me?m.a:m.h,ctx());(S.mlog=S.mlog||[]).push({d:dKey(m.kick),t:(m.kind==='C'?'Cup win':gf>ga?'Win':'Draw')+' v '+on,c:m.kind==='F'?'Friendly':m.kind==='L'?'League':Core.CUP_SHORT[m.cup||'A']+' '+cupRound(m),a:amt});S.mlog=S.mlog.slice(-20)}save()}
+ if(m.kind==='F'){amt=gf>ga?ECON.frWin:0}else if(m.kind==='L'){amt=gf>ga?ECON.win:gf===ga?ECON.draw:0}else{const w=res.pens?(res.pens.winner==='a'?m.h:m.a):(res.ga>res.gb?m.h:m.a);won=w===0;if(won)amt=ECON.cup*(m.round+1+ROFF(m.nr))*(CUPW[m.cup||'A']||1)}
+ if(amt){amt=Math.max(1,Math.round(amt));gainTD(amt);const on=Core.clubName(me?m.a:m.h,ctx());(S.mlog=S.mlog||[]).push({d:dKey(m.kick),t:(m.kind==='C'?'Cup win':gf>ga?'Win':'Draw')+' v '+on,c:m.kind==='F'?'Friendly':m.kind==='L'?'League':Core.CUP_SHORT[m.cup||'A']+' '+cupRound(m),a:amt});S.mlog=S.mlog.slice(-20)}save()}
 function payLeagueCup(W,now,c){for(let r=0;r<Core.NROUNDS;r++){if(Core.roundStart(W,r)>now)break;const m=Core.userRoundMatch(W,r,c);if(m)payMatch(m,'Match result')}
  Core.friendlies(W,c).forEach(m=>{if(m.kick<=now)payMatch(m,'Friendly')});
  CUPK.forEach(k=>{if(Core.cupKick(W,0,k)<=now){const cs=Core.cupState(W,now,c,k);cs.rounds.forEach(rd=>{if(rd.matches)rd.matches.forEach(m=>{if(m.kick<=now&&(m.h===0||m.a===0))payMatch(m,'Cup win')})})}})}
