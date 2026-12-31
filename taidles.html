@@ -981,14 +981,14 @@ function setOrigin(d){const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDa
  for(const k in skelCache)delete skelCache[k];for(const k in rtCache)delete rtCache[k];memo.clear()}
 const inWait=now=>WAITF!=null&&now<ORGM.getTime(),firstRunLen=()=>12-ORGM.getMonth(),windowStart=s=>s===0&&WAITF!=null?WAITF:atDayStart(s);
 function makeSeason(spec){const div=spec.div,dv={};div.forEach((l,i)=>l.forEach(id=>dv[id]=i+1));
- return{s:spec.s,spec,ud:spec.ud,divs:div,dv,str:spec.str,league:div[spec.ud-1],ids:div[spec.ud-1],cupIds:spec.cup,cupSets:{A:spec.cup,T:spec.cup.slice(0,32),S:spec.cup.slice(32)}}}
+ return{s:spec.s,spec,ud:spec.ud,divs:div,dv,str:spec.str,league:div[spec.ud-1],ids:div[spec.ud-1],cupIds:spec.cup,cupSets:{A:spec.cup,T:spec.cup.slice(0,32),S:spec.cup.slice(32),V:div.flat().filter(id=>!spec.cup.includes(id))}}}
 const daysIn=W=>new Date(ORGM.getFullYear(),ORGM.getMonth()+W.s+1,0).getDate(),nPre=W=>daysIn(W)-28-(new Date(ORGM.getFullYear(),ORGM.getMonth()+W.s,1).getMonth()===11?1:0);   // December has Christmas Day off, so it starts its league a day earlier   // a month has 28-31 days: the extra 0-3 days at the start are pre-season friendlies
 const atDay=(W,n,hh,mm)=>new Date(ORGM.getFullYear(),ORGM.getMonth()+W.s,1+n,hh,mm).getTime();      // n = days after the 1st of the season's month
 const dayAt=(W,w,off,hh,mm)=>atDay(W,7*w+off,hh,mm);
 const seasonStart=s=>atDay({s},0,0,0),atDayStart=seasonStart;
 const NFRIENDLY=3;
-const CUP_NAMES={A:'Taidal Association Cup',T:'Taidal Champions Trophy',S:'Taidal Shield'},CUP_SHORT={A:'Association Cup',T:'Champions Trophy',S:'Shield'};
-const NCUPD=5,CUP_WEEKS=[],DUP_WEEKS=[],RW=[],isMid=()=>false;   // (kept only so nothing that still looks for them breaks)
+const CUP_NAMES={A:'Taidal Association Cup',T:'Taidal Champions Trophy',S:'Taidal Shield',V:'Taida Vase'},CUP_SHORT={A:'Association Cup',T:'Champions Trophy',S:'Shield',V:'Vase'};
+const NCUPD=5,NCUPV=4,CUP_WEEKS=[],DUP_WEEKS=[],RW=[],isMid=()=>false;   // (kept only so nothing that still looks for them breaks)
 const isXmas=(W,n)=>{const d=new Date(atDay(W,n,12,0));return d.getMonth()===11&&d.getDate()===25};
 const wdayOf=(W,n)=>new Date(atDay(W,n,12,0)).getDay();   // 0 = Sunday
 // ================= CALENDAR =================
@@ -1014,6 +1014,8 @@ function skeleton(W){if(skelCache[W.s])return skelCache[W.s];
  items.forEach((it,ix)=>{const d=days[Math.min(days.length-1,Math.round(ix*(days.length-1)/(m-1)))];if(it.k==='L')out.r[it.i]=d;else if(it.k==='A')out.cup[it.i]=d;else out.cupD[it.i]=d});
  out.cupD[NCUPD-1]=f;   // the Trophy and Shield finals are on the last day too
  out.cup[NCUPR-1]=f;   // the Association Cup final
+ const U=[...out.cup.slice(0,NCUPR-1),...out.cupD.slice(0,NCUPD-1)].sort((a,b)=>a-b);   // the Vase (16 clubs, single legs) plays on every other cup day, its final on the last day
+ out.cupV=[U[2],U[4],U[6],f];
  return skelCache[W.s]=out}
 const roundDays=(W,r)=>[skeleton(W).r[r]];
 const roundStart=(W,r)=>atDay(W,skeleton(W).r[r],0,0);
@@ -1034,16 +1036,18 @@ function roundTimes(W,d,r){const key=W.s+'-'+d+'-'+r;if(rtCache[key])return rtCa
  const times=shuffle(t.slice(0,n),q);return rtCache[key]=times}
 function matchKick(W,d,r,i){const t=roundTimes(W,d,r)[i],day=skeleton(W).r[r];return atDay(W,day,t[0],t[1])}
 // cup ties: times by weekday (weekday: spread over the day, no more than 3 at midday; Saturday 3pm; Sunday 2pm/4pm; shared days 8pm)
-function cupTimes(W,r,k,n,sw){const sk=skeleton(W),isA=k==='A',day=isA?sk.cup[r]:sk.cupD[r],wd=wdayOf(W,day),q=rng(hash('cupslot'+W.s+k+r)),t=[];
- if(isA&&r===NCUPR-1)return Array(n).fill([16,0]);
- if(!isA&&r===NCUPD-1)return Array(n).fill((k==='T')!==!!sw?[14,0]:[12,0]);   // (sw: you are in both the Trophy final and the Association Cup final, so the two small finals swap: Trophy 12pm, Shield 2pm)
- //   // finals day: Shield (clubs 33-64) 12pm, Trophy (top 32) 2pm, Association Cup 4pm
- // a club is in the Association Cup and one of the Trophy/Shield, so on a shared day the Trophy and Shield play early and the Association Cup late (never overlapping)
+function cupTimes(W,r,k,n,sw){const sk=skeleton(W),isA=k==='A',day=isA?sk.cup[r]:k==='V'?sk.cupV[r]:sk.cupD[r],wd=wdayOf(W,day),q=rng(hash('cupslot'+W.s+k+r)),t=[];
+ // finals day: Vase 12pm, Shield (clubs 33-64) 2pm, Champions Trophy (top 32) 4pm, Association Cup 6pm. All finals are one leg.
+ if(isA&&r===NCUPR-1)return Array(n).fill([18,0]);
+ // (sw: you are in both the Champions Trophy final and the Association Cup final, so the small finals move earlier: Trophy 12pm, Vase 2pm, Shield 4pm)
+ if(k==='V'&&r===NCUPV-1)return Array(n).fill(sw?[14,0]:[12,0]);
+ if(k!=='A'&&k!=='V'&&r===NCUPD-1)return Array(n).fill(k==='T'?(sw?[12,0]:[16,0]):(sw?[16,0]:[14,0]));
+ // Trophy, Shield and Vase play at midday, the Association Cup in the evening
  if(!isA)return Array(n).fill(wd===6||wd===0?[12,30]:[14,0]);
  if(wd===6)return Array(n).fill([17,30]);
  if(wd===0)return Array(n).fill([17,0]);
  for(let i=0;i<n;i++)t.push(pick2([[18,0],[18,0],[18,0],[19,45],[20,0]],q));return t}
-const cupDay=(W,r,k)=>(!k||k==='A')?skeleton(W).cup[r]:skeleton(W).cupD[r];
+const cupDay=(W,r,k)=>(!k||k==='A')?skeleton(W).cup[r]:k==='V'?skeleton(W).cupV[r]:skeleton(W).cupD[r];
 function cupTieKick(W,r,k,i,n,sw){const t=cupTimes(W,r,k,n,sw)[i]||[20,0];return atDay(W,cupDay(W,r,k),t[0],t[1])}
 const cupKick=(W,r,k)=>atDay(W,cupDay(W,r,k),12,0);   // the day of a round (its first tie)
 const ROUNDS=(()=>{const n=NLEAGUE,arr=[...Array(n).keys()],out=[];for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){let h=arr[i],a=arr[n-1-i];if(r%2===1)[h,a]=[a,h];m.push([h,a])}out.push(m);arr.splice(1,0,arr.pop())}
@@ -1076,11 +1080,11 @@ function table(W,now,ctx,d){d=d||W.ud;const T=W.divs[d-1].map(id=>({id,p:0,w:0,d
  T.forEach(t=>{t.pl=t.w+t.d+t.l;t.gd=t.gf-t.ga});T.sort((a,b)=>b.p-a.p||b.gd-a.gd||b.gf-a.gf||a.id-b.id);return T}
 const allTables=(W,now,ctx)=>[...Array(NDIV).keys()].map(i=>table(W,now,ctx,i+1));
 // the cup: the top 128 clubs of last season, a new completely random draw every round, drawn once the previous round has finished
-function cupState(W,now,ctx,k){k=k||'A';const NR=k==='A'?NCUPR:NCUPD,rounds=[];let alive=(W.cupSets?W.cupSets[k]:W.cupIds).slice(),eliminated=null,champion=null;const inCup=alive.includes(0),tag=k==='A'?'':k;
+function cupState(W,now,ctx,k){k=k||'A';const NR=k==='A'?NCUPR:k==='V'?NCUPV:NCUPD,rounds=[];let alive=(W.cupSets?W.cupSets[k]:W.cupIds).slice(),eliminated=null,champion=null;const inCup=alive.includes(0),tag=k==='A'?'':k;
  for(let r=0;r<NR;r++){const kick=cupKick(W,r,k);let pairs;
   if(r===0)pairs=shuffleP(alive,hash('cup'+W.s+tag));else{const prev=rounds[r-1];if(!prev.done){rounds.push({r,kick,known:false});break}pairs=shuffleP(alive,hash('cup'+W.s+tag+'r'+r))}
   const fin=r===NR-1;let sw=false;
-  if(fin&&k!=='A'){const tp=k==='T'?pairs:(()=>{const T=cupState(W,now,ctx,'T'),tr=T.rounds[NCUPD-1];return tr&&tr.known?tr.matches.map(m=>[m.h,m.a]):[]})();   // you in the Trophy final and the Association Cup final: swap the 12pm and 2pm finals
+  if(fin&&k!=='A'){const tp=k==='T'?pairs:(()=>{const T=cupState(W,now,ctx,'T'),tr=T.rounds[NCUPD-1];return tr&&tr.known?tr.matches.map(m=>[m.h,m.a]):[]})();   // you in the Trophy final and the Association Cup final: the three small finals move earlier
    if(tp.some(([h,a])=>h===0||a===0)){const A=cupState(W,now,ctx,'A'),ar=A.rounds[NCUPR-1];sw=!!(ar&&ar.known&&ar.matches.some(m=>m.h===0||m.a===0))}}
   const matches=pairs.map(([h,a],ti)=>{const id=k==='A'?`C${W.s}-${r}-${h}-${a}`:`C${W.s}-${k}${r}-${h}-${a}`,kick=cupTieKick(W,r,k,ti,pairs.length,sw);return{id,kind:'C',cup:k,s:W.s,round:r,nr:NR,fin,h,a,kick,res:()=>getRes(id,W,h,a,kick,ctx,true,fin)}});
   let done=true;const winners=[];matches.forEach(m=>{if(m.kick>now){done=false;return}const res=m.res();m.winner=res.pens?(res.pens.winner==='a'?m.h:m.a):(res.ga>res.gb?m.h:m.a);if(m.kick+res.end*60000>now){done=false;return}winners.push(m.winner)});
@@ -1096,11 +1100,11 @@ function friendlies(W,ctx){const n=nPre(W),pool=Object.keys(W.str).map(Number),o
    if(!sl.length)continue;const t=sl[Math.floor(r()*sl.length)],kick=atDay(W,dn,t[0],t[1]),id=`F${W.s}-w${k}-${h}-${a}`;out.push({id,kind:'F',s:W.s,round:k-days,h,a,kick,res:()=>getRes(id,W,h,a,kick,ctx,false,false)})}}
  if(n>0){const pick=shuffle(pool,rng(hash('fr'+W.s))).slice(0,n);pick.forEach((o,i)=>{const home=hash('frh'+W.s+'-'+i)%2===0,h=home?0:o,a=home?o:0,kick=atDay(W,i,15,0),id=`F${W.s}-${i}-${h}-${a}`;out.push({id,kind:'F',s:W.s,round:i,h,a,kick,res:()=>getRes(id,W,h,a,kick,ctx,false,false)})})}
  return out}
-function seasonEnd(W,ctx){return atDay(W,skeleton(W).f,16,0)+3*36e5}
+function seasonEnd(W,ctx){return atDay(W,skeleton(W).f,18,0)+3*36e5}
 return{inWait,firstRunLen,windowStart,startMs:()=>START,waitFrom:()=>WAITF,skeleton,mntOf,INK,ORDER,CATS,IDS,POOL,DPOOL,MAXB,DYN_PACK,dynChance,GRP,ROLEV,beats,strongOf,weakOf,strongs,weaks,hash,rng,mkCard,refund,toPlayer,rollPack,rollX,rollVR,LEGVR,applyX,DAILY,dailyMean,STAT_BONUS,rewardOvr,RWJ,starterSquad,starterPack,ODDS,TIERS,tierOf,TIER_RANGE,
  ratings,boostFor,boostTeam,domRegion,clubRegion,regionOf,matchTeams,weekStart,rollFrac,lambdas,play,stateAt,momAt,buildColour,RED_RATE,RED_BOOST,LN,clubName,aiTeam,aiTeamW,firstSat,
  roundStart,cupKick,cupTieKick,skeleton,matchKick,roundTimes,wdayOf,isXmas,atDay,setOrigin,probs,venueLam,solveLam,
- spec0,newRun,nextSpec,makeSeason,isMid,RW,seasonStart,seasonEnd,CUP_WEEKS,leagueMatch,leagueRound,userRoundMatch,friendlies,NFRIENDLY,table,allTables,cupState,NLEAGUE,NROUNDS,NCUPR,NCUP,NDIV,PROMO,DIVS,DIV_SHORT,divName,meanStr,LG,prizeMult,DUP_WEEKS,NCUPD,CUP_NAMES,CUP_SHORT,SEASON_WEEKS,fastRes,pruneMemo,X_CHANCE,all}})();
+ spec0,newRun,nextSpec,makeSeason,isMid,RW,seasonStart,seasonEnd,CUP_WEEKS,leagueMatch,leagueRound,userRoundMatch,friendlies,NFRIENDLY,table,allTables,cupState,NLEAGUE,NROUNDS,NCUPR,NCUP,NDIV,PROMO,DIVS,DIV_SHORT,divName,meanStr,LG,prizeMult,DUP_WEEKS,NCUPD,NCUPV,CUP_NAMES,CUP_SHORT,SEASON_WEEKS,fastRes,pruneMemo,X_CHANCE,all}})();
 if(typeof module!=='undefined')module.exports=Core;
 
 </script><script>
@@ -1308,7 +1312,7 @@ function liveModal(){const body=()=>{const L=liveGames();L.forEach(m=>{MCACHE[m.
  modal(`<div class="mtitle" id="lvt">${o.t}</div><div class="arl" id="lvl" data-h="">${o.h}</div><button class="btn" data-a="close">Close</button>`,fill);$('#lvl').dataset.h=o.h}
 
 const dlg=d=>`<span class="tlk" data-a="gotbl" data-d="${d}">${Core.divName(d)}</span>`;   // a league name you can tap to open its table and fixtures
-const CUPK=['A','T','S'];
+const CUPK=['A','T','S','V'];
 // ---------- league and cup themes: every division and cup has its own colours, type and crest on its own screens (tables, fixtures, matches) ----------
 const THEMES={
  d1:{n:'Premier Division',ss:'Division 1',bg:'#0d0b05',sf:'#1c1709',s2:'#2a2210',ink:'#fff3cf',mut:'#b4a26a',pri:'#f5c542',f:'Didot,"Bodoni 72",Georgia,"Times New Roman",serif',ls:'2px',pat:'dots',sh:'shield',em:'crown',c1:'#17120a',c2:'#f5c542',lb:'PD'},
@@ -1321,7 +1325,8 @@ const THEMES={
  d8:{n:'Development Division Three',ss:'Division 8',bg:'#0e1621',sf:'#172433',s2:'#223448',ink:'#e6f0fb',mut:'#8ea6bf',pri:'#7fd6ff',f:'"Gill Sans","Gill Sans MT",sans-serif-light,sans-serif',ls:'1.5px',pat:'dots',sh:'hex',em:'ring',c1:'#1c3350',c2:'#7fd6ff',pips:3,lb:'D3'},
  A:{n:'Taidal Association Cup',ss:'The top 64 clubs',bg:'#190a0a',sf:'#2a1212',s2:'#3f1a1a',ink:'#fff1ee',mut:'#c79a94',pri:'#ff5a4d',f:'Baskerville,"Times New Roman",serif',ls:'1.5px',pat:'stripes',sh:'circle',em:'cup',c1:'#4a1414',c2:'#ffd9d4',lb:'CUP'},
  T:{n:'Taidal Champions Trophy',ss:'The top 32 clubs',bg:'#050b24',sf:'#0c1740',s2:'#142262',ink:'#eef2ff',mut:'#8e9be0',pri:'#ffd84a',f:'Futura,"Avenir Next",sans-serif-medium,sans-serif',ls:'2px',pat:'dots',sh:'circle',em:'ball',c1:'#0b1a5c',c2:'#ffd84a',lb:'TROPHY'},
- S:{n:'Taidal Shield',ss:'Clubs ranked 33 to 64',bg:'#0b1410',sf:'#15231c',s2:'#1f3629',ink:'#f1f6ee',mut:'#9ab8a3',pri:'#d9a35b',f:'Palatino,"Palatino Linotype",serif',ls:'1px',pat:'diag',sh:'shield',em:'cross',c1:'#2a4a38',c2:'#d9a35b',lb:'SHIELD'}};
+ S:{n:'Taidal Shield',ss:'Clubs ranked 33 to 64',bg:'#0b1410',sf:'#15231c',s2:'#1f3629',ink:'#f1f6ee',mut:'#9ab8a3',pri:'#d9a35b',f:'Palatino,"Palatino Linotype",serif',ls:'1px',pat:'diag',sh:'shield',em:'cross',c1:'#2a4a38',c2:'#d9a35b',lb:'SHIELD'},
+ V:{n:'Taida Vase',ss:'The 16 clubs ranked 65 to 80',bg:'#1d0e06',sf:'#2e1a0c',s2:'#4a2a14',ink:'#fff3e8',mut:'#c9a287',pri:'#ff9a4d',f:'Optima,Candara,"Gill Sans",sans-serif',ls:'1.5px',pat:'grid',sh:'diamond',em:'vase',c1:'#5a2c0e',c2:'#ffc58f',lb:'VASE'}};
 const thKey=m=>!m?null:m.kind==='L'&&m.div?'d'+m.div:m.kind==='C'?(m.cup||'A'):null;
 function logo(k,px){const t=THEMES[k];if(!t)return'';const SH={shield:'M32 3 L57 11 V32 C57 46 47 56 32 61 C17 56 7 46 7 32 V11 Z',circle:'M32 4 a28 28 0 1 0 .01 0 Z',hex:'M32 3 L57 17 V47 L32 61 L7 47 V17 Z',diamond:'M32 2 L62 32 L32 62 L2 32 Z',round:'M22 5 H42 a17 17 0 0 1 17 17 V42 a17 17 0 0 1 -17 17 H22 a17 17 0 0 1 -17 -17 V22 a17 17 0 0 1 17 -17 Z'};
  const f=t.c2,st=`fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"`;let em='';const lg=true,lab='';
@@ -1337,6 +1342,7 @@ function logo(k,px){const t=THEMES[k];if(!t)return'';const SH={shield:'M32 3 L57
   case'sprout':em=`<path d="M32 46 V28" ${st.replace('4.5','3.5')}/><path d="M32 30 C22 30 18 22 18 16 C28 16 32 22 32 30 Z" fill="${f}"/><path d="M32 34 C42 34 46 27 46 21 C36 21 32 27 32 34 Z" fill="${f}"/>`;break;
   case'cup':em=`<path d="M22 14 H42 V26 C42 34 37 38 32 38 C27 38 22 34 22 26 Z" fill="${f}"/><path d="M22 18 H15 C15 27 18 30 24 31 M42 18 H49 C49 27 46 30 40 31" ${st.replace('4.5','3')}/><path d="M32 38 V44 M24 46 H40" ${st}/>`;break;
   case'ball':em=`<circle cx="32" cy="29" r="15" fill="#fff" stroke="${f}" stroke-width="3"/>${ballParts(32,29,15,t.c1,1.6)}`;break;
+  case'vase':em=`<path d="M27 12 H37 L35.500 20 C42 24 46 30 46 37 C46 43 41 46 32 46 C23 46 18 43 18 37 C18 30 22 24 28.500 20 Z" fill="${f}"/><path d="M18 31 C12 31 12 41 20 42 M46 31 C52 31 52 41 44 42" ${st.replace('4.5','3')}/><path d="M24 49 H40" ${st}/>`;break;
   case'cross':em=`<path d="M32 12 V46 M17 25 H47" ${st.replace('4.5','6')}/>`;break}
  const tx=lab?`<text x="32" y="${t.em==='crown'||t.em==='cup'?55:t.sh==='diamond'?47:53}" text-anchor="middle" font-size="${lab.length>3?7.5:10}" font-weight="900" fill="${f}" font-family="Arial,sans-serif" letter-spacing=".6">${lab}</text>`:'';
  return`<svg class="lgo" viewBox="0 0 64 64" width="${px}" height="${px}" aria-hidden="true"><path d="${SH[t.sh]}" fill="${t.c1}" stroke="${f}" stroke-width="3"/>${lg?`<g transform="translate(0,${t.pips?-1:3})">${em}</g>`:em}${t.pips?(()=>{let s='';for(let i=0;i<t.pips;i++)s+=`<circle cx="${(32+(i-(t.pips-1)/2)*10).toFixed(1)}" cy="${(51-(t.sh==='hex'?Math.abs(i-(t.pips-1)/2)*4.5:0)).toFixed(1)}" r="3.4" fill="${f}"/>`;return s})():''}${tx}</svg>`}
@@ -1347,7 +1353,7 @@ function seasonSum(q){const L=seasonResults(q).filter(m=>m.kind!=='F');let w=0,d
  L.forEach(m=>{const me=m.h===0,res=m.res(),f=me?res.ga:res.gb,a=me?res.gb:res.ga;gf+=f;ga+=a;let r=f>a?1:f<a?-1:0;if(!r&&res.pens)r=(res.pens.winner==='a')===me?1:-1;if(r>0)w++;else if(r<0)l++;else d++;
   if(res.colour){const side=me?'a':'b';res.colour().feed.forEach(x=>{if(x.type==='goal'&&x.side===side){sc[x.who]=(sc[x.who]||0)+1;if(x.ast)as[x.ast]=(as[x.ast]||0)+1}})}});
  return{w,d,l,gf,ga,sc,as}}
-const parseCups=h=>(h&&h.cup&&h.cup!=='not in'?h.cup.split(' · '):[]).map(p=>({k:p.startsWith('Champions Trophy')?'T':p.startsWith('Shield')?'S':'A',won:/\bwon\b/.test(p),txt:p}));
+const parseCups=h=>(h&&h.cup&&h.cup!=='not in'?h.cup.split(' · '):[]).map(p=>({k:p.startsWith('Champions Trophy')?'T':p.startsWith('Shield')?'S':p.startsWith('Vase')?'V':'A',won:/\bwon\b/.test(p),txt:p}));
 // position in your league after every gameweek (kept with the season so the history pages can draw it)
 function posByRound(W,c,upTo){const out=[];for(let r=0;r<Core.NROUNDS;r++){const t0=Core.roundStart(W,r),t1=r+1<Core.NROUNDS?Core.roundStart(W,r+1)-1:Infinity,t=Math.min(t1,Infinity);if(upTo!=null&&t0+3*36e5>upTo)break;try{const tb=Core.table(W,t,c,W.ud),i=tb.findIndex(x=>x.id===0);out.push(i<0?0:i+1)}catch(e){out.push(0)}}return out}
 function recapModel(){const out=[];for(let q=S.run0;q<S.worlds.length;q++){if(!S.worlds[q])continue;const W=getW(q),h=S.hist.find(x=>x.s===W.s),cur=q===SEASON();if(!h&&!cur)continue;let sm=h&&h.sm;if(!sm){sm=seasonSum(q);if(h){h.sm=sm;save()}}
@@ -2035,7 +2041,7 @@ function leagueBody(sub){const W=CW(),c=ctx(),N=Core.NLEAGUE;let h=''; const lm=
   if(S.runs.length)h+=`<div class="mtitle" style="margin-top:12px">Earlier runs</div>`+S.runs.slice().reverse().map(r=>`<div class="hrow"><div><b>Run ${r.n}</b><small> started in the ${dlg(r.start)}</small></div><div><b>best: ${dlg(r.best)}</b><small> ${r.up} up · ${r.down} down · ${r.titles} title${r.titles===1?'':'s'}</small></div></div>`).join('')}
  return h}
 
-const CCHIP={A:'Assoc',T:'Trophy',S:'Shield'};
+const CCHIP={A:'Assoc',T:'Trophy',S:'Shield',V:'Vase'};
 function cupMine(W,c){return CUPK.filter(k=>Core.cupState(W,NOW(),c,k).inCup)}
 const leagueTheme=()=>{const W=CW();if(S.vcup&&CUPK.includes(S.vcup))return S.vcup;const vd=S.vd||W.ud;return'd'+((S.lt==='table'||!S.lt||S.lt==='round')?vd:W.ud)};
 function resCell(m){const st=mstate(m);if(st.phase==='FT'){const me=m.h===0?st.ga:st.gb,th=m.h===0?st.gb:st.ga;return`<b class="${me>th?'w':me<th?'l':'d'}">${me>th?'W':me<th?'L':'D'} ${st.ga}-${st.gb}</b>`}return st.live?`<b class="live">LIVE ${st.ga}-${st.gb}</b>`:''}
@@ -2316,7 +2322,7 @@ function tdSummary0(){try{processPayments();const m=nextMatch(),r=recentResults(
   const lgk='d'+(useH?h.ud:W.ud),pos=useH?h.pos:pl===0?0:t.findIndex(x=>x.id===0)+1,fin=useH||now>=Core.seasonEnd(W,c);
   const cups=[];
   if(useH){const pc=parseCups(h);if(h.cup&&h.cup!=='not in'){pc.forEach(p=>cups.push({svg:logo(p.k,24),c:THEMES[p.k].c2,st:p.won?'won':'out',n:THEMES[p.k].n}))}}
-  else{const ks=['A',W.cupSets&&W.cupSets.T&&W.cupSets.T.includes(0)?'T':'S'];ks.forEach(k=>{const q=Core.cupState(W,now,c,k);if(!q.inCup)return;cups.push({svg:logo(k,24),c:THEMES[k].c2,st:q.champion===0?'won':q.eliminated!==null?'out':'in',n:THEMES[k].n})})}
+  else{const ks=CUPK;ks.forEach(k=>{const q=Core.cupState(W,now,c,k);if(!q.inCup)return;cups.push({svg:logo(k,24),c:THEMES[k].c2,st:q.champion===0?'won':q.eliminated!==null?'out':'in',n:THEMES[k].n})})}
   cp={lg:{svg:logo(lgk,24),c:THEMES[lgk].c2,pos,won:fin&&pos===1,n:THEMES[lgk].n},cups}}catch(e){cp=null}
  return{team:S.name,last,lastK:r?outcome(r).k:'',next,kick,live,lv,tr,xp:xpNow(),r:rr,cp,packs:waitingN()+((S.packs&&S.packs.base===dKey(NOW()))?0:1)}}catch(e){return window.__lastSum||{team:'',last:'',next:'',kick:0,xp:0}}}
 window.__TD={setTeam:n=>{n=String(n||'').trim().slice(0,22);if(!n)return false;S.name=n;save();try{render()}catch(x){}return true},setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
