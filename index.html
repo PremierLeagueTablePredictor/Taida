@@ -1633,5 +1633,5 @@ async function boot(){if(S._fresh){let d=await idbGet();if(isT(d))S=fixS(d)}dele
  if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const bootP=boot();
 if(typeof setInterval==='function'&&typeof window!=='undefined')setInterval(tickCd,1000);
-let _lvSig='';if(typeof setInterval==='function'&&typeof window!=='undefined')setInterval(()=>{try{if(V!=='dash'||document.hidden)return;const a=tdApi();if(!a)return;const s=a.summary(),g=JSON.stringify([s.team,s.live,s.lv]);if(g!==window._tdSig)render()}catch(e){}},2000);
+let _lvSig='';if(typeof setInterval==='function'&&typeof window!=='undefined')setInterval(()=>{try{if(V!=='dash'||document.hidden||!$('#tdl').hidden)return;const a=tdApi();if(!a)return;const s=a.summary(),g=JSON.stringify([s.team,s.live,s.lv]);if(g!==window._tdSig)render()}catch(e){}},2000);
 </script></body></html>
