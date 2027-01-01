@@ -228,7 +228,7 @@ nav button{font-size:12px}
 .card.rw.rwv{animation:none}.card.rws.rwv{background:var(--tone)}.card.rws.rwv::before{content:"";position:absolute;inset:2.5px;border-radius:17.5px;background:var(--c)}.card.rws.rwv .in{z-index:1}.card.rws.rwv .in::after{display:none}
 .card .glyph .vb{position:absolute;right:-9px;bottom:-9px;width:20px;height:20px;border-radius:50%;font:900 16px/19px inherit;font-style:normal;text-align:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0007}.card .glyph.vp .vb{background:#2fb866}.card .glyph.vm .vb{background:#d8362f}
 .srow{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}.sgrp{flex:none}.sgrp>b{display:block;font-size:12px;color:var(--gold);letter-spacing:.5px;margin:0 0 4px 2px}.sc2{display:flex;gap:8px}.sc3{flex:none;width:92px;scroll-snap-align:start}
-.card.xs{box-shadow:0 0 0 2px #f0a9b3,0 8px 22px rgba(0,0,0,.45)}
+
 
 .htc{color:#8fdcff;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.5px}.clk{font-variant-numeric:tabular-nums;font-weight:900}
 .mom{margin:8px 2px 4px}.mom .mn{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);font-weight:900;margin-bottom:4px}.mom .mn .me{color:#8fdcff}
@@ -553,6 +553,25 @@ b.cs2{position:absolute;width:14px;height:14px;z-index:1;background:var(--c);cli
 .tb .tsp{flex:1;min-width:0}.tlogo{width:40px;height:40px;flex:none;border:0;background:none;padding:0;display:block;cursor:pointer;border-radius:13px}.tlogo svg{width:100%;height:100%;display:block}button.tlogo:active{transform:scale(.94)}
 @media(max-width:340px){.tb .htp:not(.c) .htlb{display:none}.tb .htp:not(.c){padding:6px}}
 @media(max-width:400px){.tlogo{width:34px;height:34px}}@media(max-width:340px){.tb{gap:4px}.tb .advb{padding:8px 8px}}
+/* the position you are filling: a bold pill with an outline and a dark fill bar, on every card */
+.card .st.cur{background:color-mix(in srgb,var(--c) 58%,#fff)!important;box-shadow:inset 0 0 0 1.5px var(--rd)}
+.card .st.cur b,.card .st.cur span,.card .st.cur em{color:#1a1308!important}
+.card .st.cur i{background:color-mix(in srgb,var(--rd) 26%,transparent)!important}
+.card .st.cur u{background:var(--rd)!important;box-shadow:none;filter:none}
+.card.t5 .st.cur{background:#f5c542!important;box-shadow:inset 0 0 0 1.5px #fff}
+.card.t5 .st.cur b,.card.t5 .st.cur span,.card.t5 .st.cur em{color:#1f1500!important}
+.card.t5 .st.cur i{background:#5a3d0040!important}.card.t5 .st.cur u{background:#6b4700!important}
+.card.tai.t5 .st.cur{background:#2ccf8f!important;box-shadow:inset 0 0 0 1.5px #d6ffee}
+.card.tai.t5 .st.cur b,.card.tai.t5 .st.cur span,.card.tai.t5 .st.cur em{color:#03241a!important}
+.card.tai.t5 .st.cur i{background:#03241a3a!important}.card.tai.t5 .st.cur u{background:#064e36!important}
+.card.rgp .st.cur{background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--rd)}
+.card.rgp .st.cur b,.card.rgp .st.cur span,.card.rgp .st.cur em{color:var(--rd)!important}
+.card.rgp .st.cur i{background:color-mix(in srgb,var(--rd) 22%,transparent)!important}.card.rgp .st.cur u{background:var(--rd)!important}
+.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st i{background:#6b530050}.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st u{background:linear-gradient(90deg,#fff04d,#ffc400)!important;box-shadow:inset 0 0 0 1.5px #8d6200,0 0 5px #ffd21a99;filter:saturate(1.5) brightness(1.08)}
+.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st.cur{background:#ffe033!important;box-shadow:inset 0 0 0 1.5px #d9a400}.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st.cur b,.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st.cur span{color:#3d2e00!important}.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st.cur i{background:#8d620038}.card[style*="--c:#eab80d"]:not(.rgp):not(.tai):not(.t5) .st.cur u{background:linear-gradient(90deg,#b07a00,#8d5f00)!important;box-shadow:none;filter:none}
+.card:not(.rgp):not(.tai):not(.t5):not([style*="--c:#eab80d"]) .st.cur{background:color-mix(in srgb,var(--c) 78%,#000)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 50%,#fff)}
+.card:not(.rgp):not(.tai):not(.t5):not([style*="--c:#eab80d"]) .st.cur b,.card:not(.rgp):not(.tai):not(.t5):not([style*="--c:#eab80d"]) .st.cur span,.card:not(.rgp):not(.tai):not(.t5):not([style*="--c:#eab80d"]) .st.cur em{color:#fff!important}
+.card:not(.rgp):not(.tai):not(.t5):not([style*="--c:#eab80d"]) .st.cur i{background:#ffffff3a!important}.card:not(.rgp):not(.tai):not(.t5):not([style*="--c:#eab80d"]) .st.cur u{background:#fff!important}
 </style></head><body>
 <div id="app"></div><div id="modal"></div><div id="toast"></div>
 <script>
@@ -1480,12 +1499,13 @@ function rwDecorate(h,c,t,tn){const{k,d}=c.rw,P=RWP[d],vr=!c.x&&c.vr,pres=d<=3?'
  return(keep?h.replace('class="card ',`class="card rwf rwf${k} rp${pres} `).replace('style="--c:',vars):h.replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} rw rw${k} rp${pres}${vr?' rwv':''}" data-d="${d}"`).replace('style="--c:',`style="--rbg:${bg};--rc1:${P[0]};--rc2:${P[1]};--rc3:${P[2]};--c:`))
   .replace(/<div class="tier">[^<]*<\/div>/,`<div class="tier rwt">${lab}</div>`).replace('<div class="gp">',`<div class="rwr2" style="--rc2:${P[1]};--rc3:${P[2]}">${esc(Core.DIV_SHORT[d-1])}</div><div class="gp">`)}
 // mentality meter: fills with a red-to-green gradient according to how much of their maximum boost the player got for this match
-function mntMeter(bo){const f=bo&&bo.max>0?(bo.kind==='full'?1:Math.max(0,Math.min(1,bo.b/bo.max))):0;return`<div class="mm" title="Mentality"><i style="width:${f*100}%;background-size:${f>0?100/f:100}% 100%"></i></div>`}
+function mntMeter(bo){const mx=bo?bo.max-(bo.hr||0):0,f=bo&&mx>0?(bo.kind==='full'||bo.kind==='dyn'?1:bo.kind==='none'?0:Math.max(0,Math.min(1,(bo.b-(bo.hr||0))/mx))):0;   // the bar is the mentality roll alone: full against a region the card is strong against, empty against one it is weak against, a random share otherwise. The +2/+3 home-region bonus never moves it
+ return`<div class="mm" title="Mentality"><i style="width:${f*100}%;background-size:${f>0?100/f:100}% 100%"></i></div>`}
 const POSL={GK:'GK',DEF:'DF',MID:'MD',ATT:'ST'};
 const posOvr=(c,lab)=>lab&&lab!=='GK'&&c.st?c.st[slotKey[lab]]:c.ovr;
 // Dynamo and Statico keep their own region logo: a darker disc with a golden line for Dynamo, a lighter disc with a dark red line for Statico
 function xDisc(region,x){const base=CATS[region].a;return x==='d'?`background:radial-gradient(circle at 35% 28%,color-mix(in srgb,${base} 58%,#000),color-mix(in srgb,${base} 26%,#000));border-color:#f5c542`:`background:radial-gradient(circle at 35% 28%,color-mix(in srgb,${base} 24%,#fff),color-mix(in srgb,${base} 48%,#fff));border-color:#7a1020`}
-function cardHTML(c,bo,lab){const id0=IDS[c.iid],k0=id0.cat,star=k0==='dyn'&&!c.x,k=c.x==='d'?'dyn':c.x==='s'?'sta':star?'tai':k0,id=k===k0||star?id0:Object.assign({},id0,{cat:k}),C0=CATS[k],dyn=star,gk=id.grp==='GK',t=dyn?5:Core.tierOf(c.ovr),tn=dyn?'Taida All-Star':c.rg&&!c.x?C0.n+' Region Star':Core.TIERS[t];
+function cardHTML(c,bo,lab){const id0=IDS[c.iid],k0=id0.cat,star=k0==='dyn'&&!c.x,k=c.x==='d'?'dyn':c.x==='s'?'sta':star?'tai':k0,id=k===k0||star?id0:Object.assign({},id0,{cat:k}),C0=c.x?CATS[k0]:CATS[k],dyn=star,gk=id.grp==='GK',t=dyn?5:Core.tierOf(c.ovr),tn=dyn?'Taida All-Star':c.rg&&!c.x?C0.n+' Region Star':Core.TIERS[t];
  const dOv=posOvr(c,lab),dB=bo&&c.st?(lab&&lab!=='GK'?Math.min(99,dOv+bo.b)-dOv:bo.dOvr):0;
  const hl=bo&&bo.rg&&CATS[bo.rg]?((bo.kind==='full'||(bo.kind==='dyn'&&c.x==='d'))?'up':bo.kind==='none'?'dn':null):null,   // full boost or no boost because of the region you are playing against: that side of the card fills with that region's colour
  lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)},
