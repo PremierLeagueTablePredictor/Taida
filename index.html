@@ -537,7 +537,7 @@ const CSS=`
 .htm-cap{text-align:center;font-size:12px;color:var(--hy);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 .htp{display:inline-flex;align-items:center;gap:7px;border:2px solid #14172f;background:#ffd23f;color:#14172f;border-radius:999px;padding:7px 13px 7px 8px;font:700 13px/1 Poppins,"Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 3px 0 #14172f}
 .htp i{width:22px;height:22px;border-radius:7px;background:#14172f;color:#ffd23f;display:grid;place-items:center;font:800 14px/1 Poppins,system-ui;font-style:normal;transform:rotate(-6deg)}
-.htp.c{padding:0;width:44px;height:44px;gap:0;justify-content:center;background:#c8323f;border-color:#14172f}.htp.c i{width:24px;height:24px;background:#ffd23f;color:#14172f;transform:rotate(-6deg)}.htp.c .htlb,.htp.c .htx{display:none}
+.htp.c{padding:0;width:44px;height:44px;gap:0;justify-content:center;background:#ffd23f;border-color:#14172f}.htp.c i{width:26px;height:26px;background:#14172f;color:#ffd23f;font-size:17px;transform:rotate(-6deg)}.htp.c .htlb,.htp.c .htx{display:none}
 .htp:active{transform:translateY(2px);box-shadow:0 1px 0 #14172f}
 @media(max-width:420px){.htp.s .htx{display:none}.htp.s:not(.c){padding:6px 10px 6px 6px}}
 @media(max-width:340px){.htp:not(.c){padding:6px 10px 6px 6px;font-size:12px}.htp:not(.c) i{width:20px;height:20px}}
@@ -772,9 +772,10 @@ const htS=()=>{try{return JSON.parse(localStorage.getItem(HTK))||{}}catch(e){ret
 const htW=o=>{try{localStorage.setItem(HTK,JSON.stringify(o))}catch(e){}};
 (()=>{const o=htS();if(!o.first){o.first=Date.now();htW(o)}})();
 const htWeek=()=>Date.now()-(htS().first||Date.now())<7*864e5;
+const htFresh=()=>Date.now()-(htS().first||Date.now())<864e5;
 const htDay=()=>Math.min(7,Math.floor((Date.now()-(htS().first||Date.now()))/864e5)+1);
 const HT=HTC({name:'How to Taida',get:k=>!!(htS().seen||{})[k],set:k=>{const o=htS();o.seen=o.seen||{};o.seen[k]=1;htW(o)}});
-const htPill=()=>`<button class="htp${V==='dash'?'':' s'}${htWeek()?'':' c'}" data-a="httour" aria-label="How to Taida"><i>?</i><span class="htlb">How To<span class="htx"> Taida</span></span></button>`;
+const htPill=()=>`<button class="htp${V==='dash'?'':' s'}${htFresh()?'':' c'}" data-a="httour" aria-label="How to Taida"><i>?</i><span class="htlb">How To<span class="htx"> Taida</span></span></button>`;
 HT.css();
 
 const htToday=()=>document.querySelector('.wc[data-d="'+iso(new Date())+'"]');
