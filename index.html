@@ -361,6 +361,8 @@ html.lib .catbar,html.lib .qtbar{background:transparent;backdrop-filter:blur(8px
 #dlg2{display:none;position:fixed;inset:0;background:#0007;z-index:41;align-items:center;justify-content:center;padding:20px}#dlg2.on{display:flex}
 #tdl{position:fixed;inset:0;z-index:9999;background:#121420}#tdl[hidden]{display:none}#tdf{border:0;width:100%;height:100%;display:block}
 .rxpsq{width:52%;aspect-ratio:1/1;margin:2px auto 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#2b3170,#171a3d);color:#fff;border-radius:20px;box-shadow:0 6px 16px #2b317044}.rxpsq b{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1;color:#ffd96b}.rxpsq small{margin-top:6px;color:#cdd3ff;font-size:13px}
+.hk.fl,.hr.fl .hk{background:#d9403a!important;color:#fff!important}
+.hr.fl .hchk{background:#d9403a;border-color:transparent;color:#fff}.hr.fl{border-left-color:#d9403a}.swc[data-ar=hfail].r{background:#d9403a}.swc[data-ar=hfail] .sr{color:#fff}.swc[data-al][data-ar=hfail] .sr{background:#d9403a!important;color:#fff!important}
 .wchart{height:clamp(118px,15vh,150px)}
 .wcal:not(.sel){height:auto;max-height:clamp(300px,56vh,520px)}.wcal:not(.sel) .wmo{min-height:0}
 .top h1{padding:.08em 0 .2em;margin-bottom:-.16em!important}.top .ttlr h1{line-height:1.25}
@@ -792,7 +794,7 @@ hab:()=>[
  {sel:'.hhd',t:'Today or yesterday',b:'See which day you are on and how much is done.'},
  {sel:'.hcal',g:'tap',t:'Missed yesterday?',b:'Tap to switch to it. You can catch up until midnight.'},
  {sel:['.hr:not(.ed) .hk','.btn.w.lg'],g:'tap',t:'Tick it off',b:'Tap the circle when it is done. Tap again to undo.'},
- {sel:'.swc',g:'swl',t:'Swipe left for N/A',b:'Not today? Swipe a habit left. Your streak is safe.'},
+ {sel:'.swc',g:'swl',t:'Swipe left for N/A',b:'Not today? Swipe a habit left. Your streak is safe. Swipe right to mark it failed with a red cross.'},
  {sel:'.hs',t:'Streak',b:'Days in a row.'},
  {sel:'.hn small',t:'Total',b:'Times done this year. A full month earns a pass that saves a streak.'},
  {sel:'[data-a=hedit]',g:'tap',t:'Edit',b:'Add, rename, reorder or delete habits.'},
@@ -847,7 +849,7 @@ function HTSLIDES(){const days=['#7bd88f','#f6d365','#ff9a6b','#7bd88f','#5ec8ff
  {t:'Mind Cast',art:`<div class="htm"><div class="htm-w"><div class="htm-h"><b style="flex:1">Weekend away</b><button class="htm-star on" id="htS" aria-label="Favourite">&#9733;</button></div><div class="htm-cd"><div>12<small>days</small></div><div>04<small>hrs</small></div><div>31<small>mins</small></div><div>09<small>secs</small></div></div></div><div class="htm-cap">Tap the star to favourite</div></div>`,bind:a=>{const s=a.querySelector('#htS');s.onclick=()=>s.classList.toggle('on')},ul:['Add things you are <b>looking forward to</b>.','Each one counts down <b>live</b>.','<b>Star</b> favourites to pin them.']},
  {t:'The Wellbeing Diary',art:`<div class="htm"><div class="htm-w"><div class="htm-dots">${days.map((c,i)=>`<i style="background:${c};margin-bottom:${[10,32,18,40,26][i]}px"></i>`).join('')}</div></div><div class="htm-w"><div class="htm-cal" id="htC">${Array.from({length:14},(_,i)=>`<i style="${[2,3,5,6,8,9,11].includes(i)?'background:'+days[i%5]:''}">${i+1}</i>`).join('')}</div></div><div class="htm-cap">Tap a day</div></div>`,bind:a=>{a.querySelectorAll('#htC i').forEach(d=>d.onclick=()=>{d.style.background=d.style.background?'':'#ffd23f'})},ul:['<b>Tap a day</b> to open it.','Rate your day and how social it was, then write a line or two.','Export to an AI chat for deeper insight.']},
  {t:'Recaps',art:`<div class="htm"><div class="htm-w"><b>December 2026 recap</b><small>Mood calendar, habit hall of fame, Mind Cast moments and more</small></div><div class="htm-w"><div class="htm-xp"><div class="sq"><b>240</b><small>TaidXP earned</small></div><small style="flex:1">Your Taidles XP for the month sits here too</small></div></div></div>`,ul:['One at <b>month end</b>, one at <b>year end</b>.','Tap bars and dots for detail.','The XP square shows what your club earned.']},
- {t:'Taidles: your football club',ul:['Matches play out <b>live</b>.','Open packs in the <b>Players Store</b> for new players.','<b>Press, hold and drag</b> to swap players.']},
+ {t:'Taidles: your football club',ul:['Matches play out <b>live</b>.','Open packs in the <b>Player packs</b> for new players.','<b>Press, hold and drag</b> to swap players.']},
  {t:'How XP works',art:`<div class="htm"><div class="htm-w"><div class="htm-xp"><div class="sq"><b>+40</b><small>a perfect day</small></div><small style="flex:1">28 for habits, 4 for streaks, 8 for a diary entry</small></div></div></div>`,ul:['Ticks and diary entries earn <b>XP</b>.','Only <b>today and yesterday</b> count. XP lands two days later.','Each month, XP unlocks <b>packs</b>.','<b>5+ habits and a diary entry on 28 days</b> earns a Taida pack.']},
  {t:'Get the most out of Taida',ul:['Open Taida <b>once a day</b>.','Catch up <b>before midnight</b>.','Use <b>N/A</b>, do not skip.','Always keep something in <b>Mind Cast</b>.','Add Taida to your <b>home screen</b>.']},
  {t:'You are ready',b:'Each screen also shows quick tips the first time you open it. Show them again?',extra:[['Show the screen tips again',()=>{const o=htS();o.seen={};htW(o);toast('Screen tips will show again')}]]}]}
@@ -865,7 +867,7 @@ const xpSq=(k,y,m)=>`<div class="rxpsq"><b>${tdXP(k,y,m)}</b><small>TaidXP earne
 function openTd(){$('#tdl').hidden=false;try{history.pushState({td:1},'')}catch(e){}try{$('#tdf').contentWindow.postMessage({td:'show'},'*')}catch(e){}}
 function closeTd(){if($('#tdl').hidden)return;$('#tdl').hidden=true;try{$('#tdf').contentWindow.postMessage({td:'hide'},'*')}catch(e){}if(typeof V!=='undefined'&&V==='dash')render()}
 $('#tdf').addEventListener('load',tdFlush);
-addEventListener('message',e=>{if(e.data&&e.data.td==='exit')closeTd()});addEventListener('popstate',()=>closeTd());
+addEventListener('message',e=>{if(e.data&&e.data.td==='exit')closeTd();else if(e.data&&e.data.td==='go'){closeTd();A.go({v:e.data.v})}});addEventListener('popstate',()=>closeTd());
 const TDLOGO=`<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gdt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f8cff"/><stop offset="1" stop-color="#3b3fd0"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#gdt)"/><rect x="12" y="8" width="24" height="32" rx="4.5" fill="#fff"/><circle cx="24" cy="22" r="6.5" fill="none" stroke="#3b3fd0" stroke-width="2.6"/><path d="M24 17.5l3 2.2-1.1 3.5h-3.800l-1.100-3.500z" fill="#3b3fd0"/><rect x="16.500" y="32" width="15" height="3" rx="1.500" fill="#3b3fd0" opacity=".55"/></svg>`;
 const R=id=>S.recipes.find(r=>r.id===id);
 
@@ -895,6 +897,7 @@ const socRgb=(v,d)=>{const c=SOCC[seasonFor(d||iso(new Date()))],b=isDark()?[0,0
 const socCol=(v,d)=>'rgb('+socRgb(v,d).join(',')+')',socInk=(v,d)=>lum(socRgb(v,d))>.4?'#111':'#fff',socTrack=d=>`linear-gradient(90deg,${socCol(0,d)},${socCol(10,d)})`;
 const allL=w=>w.ml&&w.sl&&w.il&&w.wl;
 const TRACK='linear-gradient(90deg,'+[1,2,3,4,5,6,7,8,9,10].map(moodCol).join(',')+')';
+const jpts=e=>e?2+((e.well||'').trim().length>=20?2:0)+((e.imp||'').trim().length>=20?2:0):0;
 function calMonths(){const t=new Date();t.setHours(12,0,0,0);const a=new Date(2027,0,1,12),b=new Date(t.getFullYear(),t.getMonth(),1,12),out=[];const d=new Date(Math.min(a,b));d.setDate(1);while(d<=t){out.push(new Date(d));d.setMonth(d.getMonth()+1)}return out}
 function wpos(d){const ms=calMonths(),y=+d.slice(0,4),mo=+d.slice(5,7)-1,dd=+d.slice(8),off=(new Date(y,mo,1).getDay()+6)%7;return{mi:ms.findIndex(m=>m.getFullYear()===y&&m.getMonth()===mo),wi:Math.floor((off+dd-1)/7)}}
 function wdays(){const t=new Date();t.setHours(12,0,0,0);const ks=Object.keys(S.wd).sort(),a=new Date(t);a.setDate(a.getDate()-13);const first=ks[0]&&ks[0]<iso(a)?new Date(ks[0]+'T12:00:00'):a,out=[];for(const d=new Date(first);d<=t;d.setDate(d.getDate()+1))out.push(iso(d));return out}
@@ -1238,10 +1241,10 @@ const htw=htWeek()?`<div class="wd w-ht" data-a="httour" role="button" tabindex=
  return`<div class="dwrap ${ui.dd>=4?'dn':''}" style="--wp:${L.pad}px">${S.pn?`<div class="grt" data-a="pnedit" role="button" tabindex="0">${esc(GR+', '+S.pn)}</div>`:''}<div class="drow">${card}${rbtn}</div>`+htw+hab+mind+well+td+`</div>`},
 
 hab(){const ed=ui.hEdit,ti=iso(new Date()),yd=new Date();yd.setDate(yd.getDate()-1);const yi=iso(yd),di=ui.hd==='1'?yi:ti;
- const rows=S.hb.map(h=>{const st=hstat(h),na=!!(h.na&&h.na[di]),dn=!!h.d[di]&&!na;
+ const rows=S.hb.map(h=>{const st=hstat(h),na=!!(h.na&&h.na[di]),dn=!!h.d[di]&&!na,fl=!!(h.fl&&h.fl[di])&&!dn&&!na;
   if(ed)return`<div class="hr ed" data-k="${h.id}"><button class="ibt mn" data-a="hdel" data-id="${h.id}" aria-label="Delete habit">${ic('minus')}</button><input type="text" class="hin" data-hi="${h.id}" value="${esc(h.name)}" autocomplete="off"><div class="hdl">${ic('drag')}</div></div>`;
-  const row=`<div class="hr ${dn?'dn':''} ${na?'na':''}"><div class="hchk">${dn?ic('check'):na?'<span class="nat">N/A</span>':''}</div><div class="hn"><b>${esc(h.name)}</b><small>${st.total} time${st.total===1?'':'s'} in ${ti.slice(0,4)}${st.passes?' · '+st.passes+(st.passes>1?' passes':' pass'):''}</small></div><div class="hs"><b>${st.streak}</b>${ic('fire')}</div><button class="hk ${dn||na?'on':''} ${ui.hp===h.id?'pop':''}" data-a="htick" data-id="${h.id}" aria-label="${dn||na?'Undo':'Mark done'}">${ic(dn||na?'undo':'check')}</button></div>`;
-  return swc(['hna','noop','minus',''],row,`data-id="${h.id}"`)}).join('');
+  const row=`<div class="hr ${dn?'dn':''} ${na?'na':''} ${fl?'fl':''}"><div class="hchk">${dn?ic('check'):na?'<span class="nat">N/A</span>':fl?ic('close'):''}</div><div class="hn"><b>${esc(h.name)}</b><small>${st.total} time${st.total===1?'':'s'} in ${ti.slice(0,4)}${st.passes?' · '+st.passes+(st.passes>1?' passes':' pass'):''}</small></div><div class="hs"><b>${st.streak}</b>${ic('fire')}</div><button class="hk ${dn||na?'on':''} ${fl?'fl':''} ${ui.hp===h.id?'pop':''}" data-a="htick" data-id="${h.id}" aria-label="${dn||na||fl?'Undo':'Mark done'}">${ic(dn||na||fl?'undo':'check')}</button></div>`;
+  return swc(['hna','hfail','minus','close'],row,`data-id="${h.id}"`)}).join('');
  const act=S.hb.filter(h=>!(h.na&&h.na[di])),dnT=act.filter(h=>h.d[di]).length,pct=act.length?Math.round(dnT/act.length*100):(S.hb.length?100:0),y1=ui.hd==='1';
  const head=ed?'':`<div class="hhd"><div class="hht"><b>${y1?'Yesterday':'Today'}</b>${S.hb.length?`<span class="hpc">${pct}% completed</span>`:''}</div>${S.hb.length?`<button class="ic hcal" data-a="hday" aria-label="${y1?'Back to today':'Go to yesterday'}">${ic(y1?'event':'calback')}</button>`:''}</div><div class="hdate">${new Date(di+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}${y1?' · open until midnight tonight':''}</div>`;
  const hlt=ed?'':`<button class="tile libt" style="margin-top:12px" data-a="go" data-v="hlib"><span class="ti">${LIBLOGO}</span><span class="tx"><b>Habito Library</b><small>${HLIB.length} daily habits to try</small></span></button>`;
@@ -1396,10 +1399,10 @@ _rm:0,
 _rm:0,
 _rm:0,
 _rm:0,
-htick:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);if(h.na&&h.na[k]){delete h.na[k];tdEvent('habtotal',tdTot(k),tdDay(k));ui.hp=h.id}else if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}else{h.d[k]=1;ui.hp=h.id;tdEvent('habit',1,tdDay(k),h.name,tdTot(k))}save();render()},
+htick:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);if(h.fl&&h.fl[k]){delete h.fl[k];ui.hp=h.id;save();render();return}if(h.na&&h.na[k]){delete h.na[k];tdEvent('habtotal',tdTot(k),tdDay(k));ui.hp=h.id}else if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}else{h.d[k]=1;ui.hp=h.id;tdEvent('habit',1,tdDay(k),h.name,tdTot(k))}save();render()},
 hedit:()=>{ui.hEdit=true;ui.hn='';ui.mk=(ui.mk||0)+1;render()},
 hday:()=>{ui.hd=ui.hd==='1'?'0':'1';render()},
-hna:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.na=h.na||{};if(h.na[k])delete h.na[k];else{h.na[k]=1;if(h.d[k])tdEvent('habit',-1,tdDay(k));delete h.d[k]}tdEvent('habtotal',tdTot(k),tdDay(k));ui.hp=h.id;save();render()},
+hfail:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.fl=h.fl||{};if(h.fl[k])delete h.fl[k];else{h.fl[k]=1;if(h.na)delete h.na[k];if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}}ui.hp=h.id;save();render()},hna:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.na=h.na||{};if(h.fl)delete h.fl[k];if(h.na[k])delete h.na[k];else{h.na[k]=1;if(h.d[k])tdEvent('habit',-1,tdDay(k));delete h.d[k]}tdEvent('habtotal',tdTot(k),tdDay(k));ui.hp=h.id;save();render()},
 hconfirm:()=>{const n=(ui.hn||'').trim();if(S.hb.some(h=>!(h.name||'').trim()))return toast('Give every habit a name');if(n){if(S.hb.some(h=>h.name.toLowerCase()===n.toLowerCase()))return toast('You already track that habit');S.hb.push({id:uid(),name:n,start:iso(new Date()),d:{}})}ui.hn='';ui.hEdit=false;tdSync();save();render()},
 hadd:()=>{const n=(ui.hn||'').trim();if(!n)return toast('Type a habit first');if(S.hb.some(h=>h.name.toLowerCase()===n.toLowerCase()))return toast('You already track that habit');S.hb.push({id:uid(),name:n,start:iso(new Date()),d:{}});ui.hn='';tdSync();save();render()},
 hdel:async e=>{const h=S.hb.find(x=>x.id===e.id);if(await ask('Delete the habit "'+esc(h.name)+'" and its history?','Delete')){[0,1].forEach(o=>{const d=new Date();d.setDate(d.getDate()-o);const k=iso(d);if(h.d[k])tdEvent('habit',-1,tdDay(k))});S.hb=S.hb.filter(x=>x.id!==h.id);tdSync();save();render()}},
@@ -1416,14 +1419,14 @@ wday:async e=>{const d=e.d;let w=ui.wd;
  const en=S.wd[d];ui.wd=en?{date:d,mode:'view',m:en.m,ml:true,s:en.s==null?null:en.s,sl:true,imp:en.imp,il:true,well:en.well,wl:true,shown:true,dirty:false}:{date:d,mode:'none',m:5,ml:false,s:5,sl:false,imp:'',il:false,well:'',wl:false,shown:false,dirty:false};ui.wa=en?'pbr':'p';render()},
 wdel:async()=>{const w=ui.wd;if(!w||!S.wd[w.date])return;const d=w.date,lbl=new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  if(!await ask('Are you sure you want to delete the entry for <b>'+lbl+'</b>?<br><small>The day rater, sociability and both notes are removed. This cannot be undone.</small>','Delete'))return;
- tdEvent('journal',-1,tdDay(d));delete S.wd[d];save();ui.wd={date:d,mode:'none',m:5,ml:false,s:5,sl:false,imp:'',il:false,well:'',wl:false,shown:false,dirty:false};ui.wa='p';render();toast('Entry deleted')},
+ tdEvent('journal',-jpts(S.wd[d]),tdDay(d));tdEvent('jparts',0,tdDay(d));delete S.wd[d];save();ui.wd={date:d,mode:'none',m:5,ml:false,s:5,sl:false,imp:'',il:false,well:'',wl:false,shown:false,dirty:false};ui.wa='p';render();toast('Entry deleted')},
 wstart:()=>{ui.wd.mode='new';ui.wa='r';render()},
 wclose:async()=>{const w=ui.wd;if(!w)return;if((w.mode==='new'||w.mode==='edit')&&w.dirty&&!await ask('Discard this entry?<br><small>Anything you typed will be lost.</small>','Discard'))return;await wcollapse();ui.wd=null;enter();render()},
 wlockm:()=>{const w=ui.wd;w.ml=!w.ml;w.dirty=true;if(!w.ml&&w.mode==='view')w.mode='edit';if(w.ml&&w.sl&&!w.shown){w.shown=true;ui.wa='b'}else ui.wa=allL(w)?'c':'';render()},
 wlocks:()=>{const w=ui.wd;w.sl=!w.sl;if(!w.sl&&w.s==null)w.s=5;w.dirty=true;if(!w.sl&&w.mode==='view')w.mode='edit';if(w.ml&&w.sl&&!w.shown){w.shown=true;ui.wa='b'}else ui.wa=allL(w)?'c':'';render()},
 wlocki:()=>{const w=ui.wd;w.il=!w.il;w.dirty=true;if(!w.il&&w.mode==='view')w.mode='edit';ui.wa=allL(w)?'c':'';render()},
 wlockw:()=>{const w=ui.wd;w.wl=!w.wl;w.dirty=true;if(!w.wl&&w.mode==='view')w.mode='edit';ui.wa=allL(w)?'c':'';render()},
-wsave:async()=>{const w=ui.wd,isNew=!S.wd[w.date];S.wd[w.date]={m:w.m,s:w.s,imp:w.imp,well:w.well,ts:Date.now()};if(isNew)tdEvent('journal',1,tdDay(w.date));save();await wcollapse();ui.wd=null;enter();render();toast('Entry saved')},
+wsave:async()=>{const w=ui.wd,op=jpts(S.wd[w.date]);S.wd[w.date]={m:w.m,s:w.s,imp:w.imp,well:w.well,ts:Date.now()};{const dj=jpts(S.wd[w.date])-op;if(dj)tdEvent('journal',dj,tdDay(w.date));tdEvent('jparts',1|2|((w.well||'').trim().length>=20?4:0)|((w.imp||'').trim().length>=20?8:0),tdDay(w.date))}save();await wcollapse();ui.wd=null;enter();render();toast('Entry saved')},
 
 wexp:()=>{const t=wexport(),b=new Blob([t],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='daily-data-'+td()+'.md';document.body.appendChild(a);a.click();a.remove();toast('Saved to your downloads. Attach it to any AI chat.')},
 rcopen:e=>{const t=new Date();ui.rc={kind:e.k,y:+e.y||t.getFullYear(),m:e.m===''||e.m==null?0:+e.m};$('#dlg').className='';V='recap';enter();render();$('#main').scrollTop=0},
