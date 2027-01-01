@@ -1599,14 +1599,14 @@ function checkSets(){S.rgd=S.rgd||{};Core.ORDER.forEach(k=>{if(!S.rgd[k]&&Core.P
 // a region pack card: a 90-95 version of a random player of that region, in the region's own design (almost always an upgrade on what you hold)
 function regionCard(k){const P=Core.POOL[k],p=P[Math.floor(Math.random()*P.length)],c=Core.mkCard(p.id,90+Math.floor(Math.random()*6));c.rg=k;return c}
 const packState=k=>{ensureMonth();return(S.unl||stockN(k))?'ready':S.got[k]?'done':'locked'}
-function earnPacks(){const got=[];LADDER.forEach(L=>{if(!S.got[L.id]&&S.xp.n>=L.xp){S.got[L.id]=1;(S.stock[L.t]=S.stock[L.t]||[]).push(L.t==='special'?monthCatKey(S.xp.m):'');got.push(L.n)}});
+function earnPacks(){const got=[];LADDER.forEach(L=>{if(!S.got[L.id]&&S.xp.n>=L.xp){S.got[L.id]=1;(S.stock[L.t]=S.stock[L.t]||[]).push('');got.push(L.n)}});
  if(got.length)setTimeout(()=>toast(got.join(' and ')+' earned. Waiting in Player packs'),900)}
 // a Taida All-Star can replace a pull; once one has been pulled it never comes again (S.dgot survives a run reset)
 function dynPull(p){const got=S.dgot||[],left=DPOOL.filter(d=>!got.includes(d.id));if(!left.length||Math.random()>=p)return null;return Core.mkCard(left[Math.floor(Math.random()*left.length)].id,0)}
 // the Taida pack: a Taida All-Star you do not have yet; once all 12 are collected, a 95-99 Dynamo card (any position, any region, random regional weakness)
 function taidaCard(){const c=dynPull(1);if(c)return c;const all=Core.ORDER.flatMap(k=>Core.POOL[k]),p=all[Math.floor(Math.random()*all.length)],d=Core.mkCard(p.id,95+Math.floor(Math.random()*5));Core.applyX(d,'d',Math.random);return d}
 function open(kind,free,force){let cat=null;
- if(!free){ensureMonth();if(S.unl)cat=kind==='special'?monthCat(NOW()):null;else{const st=S.stock[kind]||[];if(!st.length)return toast('None waiting');cat=st.shift()||null}}
+ if(!free){ensureMonth();if(S.unl)cat=null;else{const st=S.stock[kind]||[];if(!st.length)return toast('None waiting');cat=st.shift()||null;if(kind==='special')cat=null}}
  const c=kind==='taida'?taidaCard():kind.startsWith('rg_')?regionCard(kind.slice(3)):(force?null:dynPull(Core.DYN_PACK))||Core.rollPack(kind,cat,Math.random,force,CW().ud),res=addCard(c,(PACKS[kind]||{}).n||'Pack');save();reveal(c,res,kind);render()}
 // ---- unveiling effects: every special card type has its own signature, and the rarer the card the bigger the show ----
 function fxInfo(c){const i0=IDS[c.iid],ty=c.x==='s'?'sta':c.x==='d'?'dyn':i0.cat==='dyn'?'idn':c.vr==='p'?'plus':c.vr==='m'?'minus':'',t=i0.cat==='dyn'&&!c.x?4:Core.tierOf(c.ovr);
@@ -1952,7 +1952,7 @@ function viewPacks(){const bd=dKey(NOW()),X=xpNow();
  AGENT.forEach(k=>{const P=PACKS[k],st=packState(k),n=stockN(k);
   if(MONTHLY.includes(k))return;
   const btn=st==='done'?`<div class="buyc"><button class="btn s dis" disabled>Opened</button></div>`:st==='ready'?`<div class="buyc"><button class="btn s" data-a="pack" data-k="${k}">Open</button></div>`:`<div class="buyc"><button class="btn s dis" disabled>${ico('lock')}</button><span class="cost">${P.xp} XP</span></div>`;
-  const rc=k==='special'?regChip(n?(S.stock[k][0]||monthCat(NOW())):monthCatKey(S.xp.m)):'';
+  const rc='';
   h+=pk(k,P.n,rc+(n?`<span class="cnt">×${n}</span>`:''),btn,st==='locked'?`<div class="mbar"><i style="width:${Math.min(100,X/P.xp*100)}%"></i></div><small class="xpm">${X}/${P.xp}</small>`:'')});
  h+='</div>'+monthlySection()+'<div class="rh">Region packs <small class="xpm">collect all 50 of a region</small></div><div class="pgrid">';
  Core.ORDER.forEach(r=>{const k='rg_'+r,n=stockN(k),have=Core.POOL[r].filter(p=>S.inv[p.id]).length,P=PACKS[k];
