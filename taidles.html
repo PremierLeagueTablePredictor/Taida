@@ -617,6 +617,7 @@ b.cs2{position:absolute;width:14px;height:14px;z-index:1;background:var(--c);cli
 .card.cvp:not(.t0) .in::after,.card.cvm:not(.t0) .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);background-size:250% 100%;animation:shine 3.4s ease-in-out infinite;mix-blend-mode:soft-light;z-index:5;display:block!important}
 .card.rwl .in,.card.rwf:not(.tai) .in{background:color-mix(in srgb,var(--rc1) 30%,#fbfaf6)!important}.card.rwf:not(.tai) .mu div{background:color-mix(in srgb,var(--rc1) 40%,#fff)}
 .card .name,.card .role{text-align:center!important}
+.card.mp .in{background:var(--mp) center/cover no-repeat,#fbfaf6}.card.tai.t5.mp .in{background:var(--mp) center/cover no-repeat,#06241a}
 </style></head><body>
 <div id="app"></div><div id="modal"></div><div id="toast"></div>
 <script>
@@ -685,7 +686,7 @@ const starStats=(id,ovr)=>{if(id.role==='Keeper')return[ovr,ovr,ovr,null];const 
 const mkCard=(iid,ovr,t)=>{const id=IDS[iid];if(id.cat==='dyn'){ovr=id.ovr;return{iid,ovr,st:starStats(id,ovr),t:t||0}}return{iid,ovr,st:mkStats(id.role,ovr,iid+ovr,iid),t:t||0}};
 const refund=o=>Math.round(o*o/100);
 // card -> engine player
-function toPlayer(c){const id=IDS[c.iid];const p={key:c.iid,n:id.name,cat:id.cat,dyn:id.cat==='dyn',ovr:c.ovr,grp:id.grp};if(c.vr)p.vr=c.vr;if(c.rw)p.rw=c.rw;if(c.rg)p.rg=c.rg;if(c.x){p.x=c.x;p.xr=c.xr}if(c.st){if(id.grp==='GK')p.mnt=c.st[3];else{p.atk=c.st[0];p.mid=c.st[1];p.def=c.st[2];p.mnt=c.st[3]}}return p}
+function toPlayer(c){const id=IDS[c.iid];const p={key:c.iid,n:id.name,cat:id.cat,dyn:id.cat==='dyn',ovr:c.ovr,grp:id.grp};if(c.vr)p.vr=c.vr;if(c.rw)p.rw=c.rw;if(c.mp)p.mp=c.mp;if(c.rg)p.rg=c.rg;if(c.x){p.x=c.x;p.xr=c.xr}if(c.st){if(id.grp==='GK')p.mnt=c.st[3];else{p.atk=c.st[0];p.mid=c.st[1];p.def=c.st[2];p.mnt=c.st[3]}}return p}
 // ---------- packs ----------
 const ODDS={daily:[100,0,0,0,0],base:[62,30,7,.85,.15],premium:[35,47,16,1.7,.3],pro:[15,45,33,6,1],special:[0,0,82,15,3]};
 const TIER_RANGE=[[30,54],[55,69],[70,84],[85,89],[90,95]];
@@ -1561,6 +1562,15 @@ const POSL={GK:'GK',DEF:'DF',MID:'MD',ATT:'ST'};
 const posOvr=(c,lab)=>lab&&lab!=='GK'&&c.st?c.st[slotKey[lab]]:c.ovr;
 // Dynamo and Statico keep their own region logo: a darker disc with a golden line for Dynamo, a lighter disc with a dark red line for Statico
 function xDisc(region,x){const base=CATS[region].a;return x==='d'?`background:radial-gradient(circle at 35% 28%,color-mix(in srgb,${base} 58%,#000),color-mix(in srgb,${base} 26%,#000));border-color:#f5c542`:`background:radial-gradient(circle at 35% 28%,color-mix(in srgb,${base} 24%,#fff),color-mix(in srgb,${base} 48%,#fff));border-color:#7a1020`}
+// Gold / Silver / Bronze pack cards: a white card with faint abstract art of its own in the metal's colour (the Taida All-Star keeps its dark green and gets the same art in a soft green)
+const MPL={gold:'Taida Gold',silver:'Taida Silver',bronze:'Taida Bronze'};const MPN={gold:'Taida Gold pack',silver:'Taida Silver pack',bronze:'Taida Bronze pack'};
+function mpArt(k,dark){const c=dark?'#2ccf8f':k==='gold'?'#e9c76a':k==='silver'?'#b9c3d6':'#d9a877',o=dark?.16:k==='gold'?.5:.75,f=dark?.07:k==='gold'?.16:.35;let s='';
+ if(k==='bronze'){[26,50,74,98,122,146].forEach(r=>{s+=`<circle cx='200' cy='0' r='${r}' fill='none' stroke='${c}' stroke-width='3' opacity='${o}'/>`;s+=`<circle cx='0' cy='300' r='${r+10}' fill='none' stroke='${c}' stroke-width='3' opacity='${o}'/>`});s+=`<circle cx='150' cy='250' r='4' fill='${c}' opacity='${o}'/><circle cx='168' cy='232' r='2.5' fill='${c}' opacity='${o}'/><circle cx='40' cy='60' r='4' fill='${c}' opacity='${o}'/><circle cx='56' cy='78' r='2.5' fill='${c}' opacity='${o}'/>`}
+ else if(k==='silver'){for(let i=-6;i<16;i++){s+=`<line x1='${i*24}' y1='0' x2='${i*24+300}' y2='300' stroke='${c}' stroke-width='1.6' opacity='${o}'/><line x1='${i*24+300}' y1='0' x2='${i*24}' y2='300' stroke='${c}' stroke-width='1.6' opacity='${o}'/>`}[[40,40],[160,110],[60,200],[150,270]].forEach(([x,y])=>{s+=`<path d='M${x} ${y-12} L${x+9} ${y} L${x} ${y+12} L${x-9} ${y} Z' fill='${c}' opacity='${f+.2}'/>`})}
+ else{[[0,0,90,0,0,110],[90,0,200,0,200,80],[200,80,110,60,90,0],[0,110,90,0,80,140],[0,300,0,190,100,300],[200,300,200,200,110,300],[200,200,200,110,130,170],[100,300,200,200,130,250]].forEach((t,i)=>{s+=`<polygon points='${t.join(' ')}' fill='${c}' opacity='${i%2?f:f*1.7}' stroke='${c}' stroke-width='1.2' stroke-opacity='${o}'/>`});s+=`<path d='M160 40 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z' fill='${c}' opacity='${o}'/><path d='M40 250 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z' fill='${c}' opacity='${o}'/>`}
+ return`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' preserveAspectRatio='xMidYMid slice'>${s}</svg>`).replace(/'/g,'%27')}')`}
+const MPC={};const mpUrl=(k,d)=>MPC[k+d]||(MPC[k+d]=mpArt(k,d));
+function mpDecorate(h,c){const dark=IDS[c.iid].cat==='dyn'&&!c.x;return h.replace(/<div class="tier">([^<]*)<\/div>/,(m,t)=>dark?m:`<div class="tier rwt">${MPL[c.mp]}</div>`).replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} mp mp-${c.mp}"`).replace('style="--c:',`style="--mp:${mpUrl(c.mp,dark)};--c:`)}
 function cardHTML(c,bo,lab){const id0=IDS[c.iid],k0=id0.cat,star=k0==='dyn'&&!c.x,k=c.x==='d'?'dyn':c.x==='s'?'sta':star?'tai':k0,id=k===k0||star?id0:Object.assign({},id0,{cat:k}),C0=c.x?CATS[k0]:CATS[k],dyn=star,gk=id.grp==='GK',t=dyn?5:Core.tierOf(c.ovr),tn=dyn?'Taida All-Star':c.rg&&!c.x?C0.n+' Region Star':Core.TIERS[t];
  const dOv=posOvr(c,lab),dB=bo&&c.st?(lab&&lab!=='GK'?Math.min(99,dOv+bo.b)-dOv:bo.dOvr):0;
  const hl=bo&&bo.rg&&CATS[bo.rg]?((bo.kind==='full'||(bo.kind==='dyn'&&c.x==='d'))?'up':bo.kind==='none'?'dn':null):null,   // full boost or no boost because of the region you are playing against: that side of the card fills with that region's colour
@@ -1572,7 +1582,7 @@ function cardHTML(c,bo,lab){const id0=IDS[c.iid],k0=id0.cat,star=k0==='dyn'&&!c.
  const gO=c.ovr+(bo&&c.st?bo.dOvr:0),stats=gk?(c.st&&c.st[3]!=null?`<div class="stats one"><div class="st${lab==='GK'?' cur':''}"><b>GK</b><i><u style="width:${gO}%"></u></i><span>${gO}</span></div><div class="st"><b>MNT</b><i><u style="width:${c.st[3]}%"></u></i><span>${c.st[3]}</span></div></div>`:`<div class="stats one"><div class="st"><b>GK</b><i><u style="width:${gO}%"></u></i><span>${gO}</span></div></div>`):`<div class="stats${dyn?' one three':''}">${c.st.slice(0,3+(c.st[3]==null||dyn?0:1)).map((v,i)=>{const d=bo&&i<3?bo.d[i]:0;return`<div class="st${lab&&lab!=='GK'&&i===slotKey[lab]?' cur':''}"><b>${ST[i]}</b><i><u style="width:${v+d}%"></u></i><span>${v+d}</span></div>`}).join('')}</div>`;
  const foot=dyn?'':`<div class="mu">${chip(sL,'up',1)}${gk&&!c.st?'':mntMeter(bo)}${chip(wL,'dn',0)}</div>`;
  let h=`<div class="card t${t}${dyn?' tai':''}${c.rg&&!c.x?' rgp rg-'+k0:''}${c.x?' x'+c.x:!c.x&&c.vr?' cv'+c.vr:''}" style="--c:${C0.a};--rb:${C0.b};--rl:${C0.l};--rd:${C0.d}"><div class="in"><div class="top"><div><div class="ovr" style="color:${dyn?'#eafff4':C0.d}">${dOv}${bo&&dB?`<em class="ob"${bo.hr?` style="color:${t===5?C0.b:C0.a}"`:''}>+${dB}</em>`:''}</div><div class="tier">${tn}</div></div><div class="gp"><div class="glyph${!c.x&&c.vr?' v'+c.vr:''}" style="${c.x?xDisc(k0,c.x):dyn?'background:#fff;border:2px solid #1fbf86':'background:'+C0.a}"${!c.x&&c.vr?` title="Region ${c.vr==='p'?'Plus':'Minus'}"`:''}>${glyph(c.x?k0:k,dyn?'#0f8a63':'#fff')}</div></div></div><div class="art">${bg(k)}${char(id,c.ovr)}</div><div class="name">${esc(id.name)}</div><div class="role">${gk?'Goalkeeper':id.role}</div>${stats}${foot}</div></div>`;
- return c.rw?rwDecorate(h,c,t,tn):h}
+ return c.rw?rwDecorate(h,c,t,tn):c.mp?mpDecorate(h,c):h}
 // season record of one of your players: appearances (in the starting XI at kick-off), goals, assists, clean sheets (GK/DEF)
 const ZST=()=>({app:0,g:0,a:0,cs:0,y:0,r:0});
 // cards for one player in one game: a second yellow counts as a red only (the first yellow still counts as his yellow)
@@ -1616,7 +1626,7 @@ function pruneLuh(force){if(!force&&S.luh.length<=12)return;const ks=userKicks()
  S.luh=out;MCACHE_CLEAR();WC={}}
 let PENDING=null;
 function addCard(c,label){const old=S.inv[c.iid];let res;PENDING=null;if(label)c.acq=[NOW(),label];   // when and from what pack this version of the card arrived
- if(old&&old.rw&&!c.rw)c.rw=Object.assign({},old.rw);   // a season-end reward card keeps its reward theme when a stronger copy replaces it
+ if(old&&old.rw&&!c.rw&&!c.mp)c.rw=Object.assign({},old.rw);else if(old&&old.mp&&!c.mp&&!c.rw)c.mp=old.mp;   // a season-end reward card keeps its reward theme when a stronger copy replaces it
  if(IDS[c.iid].cat==='dyn'){S.dgot=S.dgot||[];if(!S.dgot.includes(c.iid))S.dgot.push(c.iid)}
  if(!old){if(c.x==='s'){PENDING=c;res={kind:'choice',fresh:true}}else{S.inv[c.iid]=c;res={kind:'new'}}}
  else if(c.x||old.x||c.vr||old.vr){PENDING=c;res={kind:'choice',old:old.ovr}}   // Dynamo, Statico, Region Plus or Minus: you decide whether to swap
@@ -1688,7 +1698,7 @@ function dynPull(p){const got=S.dgot||[],left=DPOOL.filter(d=>!got.includes(d.id
 function taidaCard(){const c=dynPull(1);if(c)return c;const all=Core.ORDER.flatMap(k=>Core.POOL[k]),p=all[Math.floor(Math.random()*all.length)],d=Core.mkCard(p.id,95+Math.floor(Math.random()*5));Core.applyX(d,'d',Math.random);return d}
 function open(kind,free,force){let cat=null;
  if(!free){ensureMonth();if(S.unl)cat=null;else{const st=S.stock[kind]||[];if(!st.length)return toast('None waiting');cat=st.shift()||null;if(kind==='special')cat=null}}
- const c=kind==='taida'?taidaCard():kind.startsWith('rg_')?regionCard(kind.slice(3)):(force?null:dynPull(Core.DYN_PACK))||Core.rollPack(kind,cat,Math.random,force,CW().ud),res=addCard(c,(PACKS[kind]||{}).n||'Pack');save();reveal(c,res,kind);render()}
+ const c=kind==='taida'?taidaCard():kind.startsWith('rg_')?regionCard(kind.slice(3)):(force?null:dynPull(Core.DYN_PACK))||Core.rollPack(kind,cat,Math.random,force,CW().ud);if(MPN[kind])c.mp=kind;const res=addCard(c,(PACKS[kind]||{}).n||'Pack');save();reveal(c,res,kind);render()}
 // ---- unveiling effects: every special card type has its own signature, and the rarer the card the bigger the show ----
 function fxInfo(c){const i0=IDS[c.iid],ty=c.x==='s'?'sta':c.x==='d'?'dyn':i0.cat==='dyn'?'idn':c.vr==='p'?'plus':c.vr==='m'?'minus':'',t=i0.cat==='dyn'&&!c.x?4:Core.tierOf(c.ovr);
  const n=ty==='idn'?10:ty==='dyn'?8:ty==='plus'||ty==='minus'?5:[0,0,3,7,12][t],glyph={dyn:'',plus:'+',minus:'\u2212',idn:'\u2605',sta:''}[ty]||'';
@@ -2084,7 +2094,7 @@ function activeCups(){const out=[];cupStates(CW(),NOW(),ctx()).forEach(cs=>{for(
 function activeCup(){return activeCups()[0]||null}
 function myNextMatches(){const out=[],lm=activeLeague();if(lm)out.push(lm);activeCups().forEach(m=>out.push(m));return out.sort((a,b)=>a.kick-b.kick).filter(m=>Core.weekStart(m.kick)<=NOW())}
 function pBoost(c,m){if(!c.st)return null;const p=Core.toPlayer(c),opp=m.h===0?m.a:m.h,o=Core.boostFor(p,Core.clubRegion(opp),m.id,myReg()),st=c.st.slice(0,3).map(v=>Math.min(99,v+o.b));return Object.assign(o,{st,d:st.map((v,i)=>v-c.st[i]),opp,rg:Core.clubRegion(opp),ovrB:Math.min(99,c.ovr+o.b),dOvr:Math.min(99,c.ovr+o.b)-c.ovr})}
-const snapCard=(team,iid)=>{const p=Core.all(team).find(x=>x.key===iid),x=Object.assign(p.x?{x:p.x,xr:p.xr}:{},p.vr?{vr:p.vr}:{},p.rw?{rw:p.rw}:{},p.rg?{rg:p.rg}:{});return p.atk==null?Object.assign({iid,ovr:p.ovr,st:p.mnt==null?null:[p.ovr,p.ovr,p.ovr,p.mnt]},x):Object.assign({iid,ovr:p.ovr,st:[p.atk,p.mid,p.def,p.mnt==null?null:p.mnt]},x)};
+const snapCard=(team,iid)=>{const p=Core.all(team).find(x=>x.key===iid),x=Object.assign(p.x?{x:p.x,xr:p.xr}:{},p.vr?{vr:p.vr}:{},p.rw?{rw:p.rw}:{},p.mp?{mp:p.mp}:{},p.rg?{rg:p.rg}:{});return p.atk==null?Object.assign({iid,ovr:p.ovr,st:p.mnt==null?null:[p.ovr,p.ovr,p.ovr,p.mnt]},x):Object.assign({iid,ovr:p.ovr,st:[p.atk,p.mid,p.def,p.mnt==null?null:p.mnt]},x)};
 function luEntryAt(kick){let best=null;S.luh.forEach(e=>{if(e.ts<=kick&&(!best||e.ts>=best.ts))best=e});return best}
 function venue(m){if(m.kind==='F')return{k:'r',t:'FRIENDLY · '+(m.h===0?'HOME':'AWAY')};if(m.kind==='C'&&m.fin)return{k:'f',t:'CUP FINAL · NEUTRAL VENUE'};const home=m.h===0;if(m.kind==='C')return{k:'c',t:'CUP · '+(home?'HOME':'AWAY')};return{k:home?'h':'a',t:home?'HOME':'AWAY'}}
 const ICO={safe:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.500-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',att:'<svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',dan:'<svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z" fill="currentColor"/></svg>',vr:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
@@ -2202,18 +2212,19 @@ function cardHowHtml(c,bo,lab,m){const id=IDS[c.iid],k0=id.cat,gk=id.grp==='GK',
  return`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div><div class="chh"><div class="big">${flipCard(c,bo,lab)}</div><button class="btn s" data-a="cflip">Flip card</button><div class="chl">${rows}${back}</div></div><button class="btn" data-a="close">Done</button>`}
 // ---- card gallery: every card design, with a 75 rated Alan Elliott (75 in every stat) as the example ----
 const GAL={r:null};
-function galCard(reg,kind,rw){const C=Core,id=kind==='tai'?C.DPOOL[0]:C.POOL[reg].find(x=>x.grp==='MID')||C.POOL[reg][0],c=C.mkCard(id.id,75);
+function galCard(reg,kind,rw,mp){const C=Core,id=kind==='tai'?C.DPOOL[0]:C.POOL[reg].find(x=>x.grp==='MID')||C.POOL[reg][0],c=C.mkCard(id.id,75);
  c.st=kind==='tai'?[75,75,75]:[75,75,75,75];
  if(kind==='plus')c.vr='p';else if(kind==='minus')c.vr='m';else if(kind==='sta')C.applyX(c,'s',()=>.3);else if(kind==='dyn')C.applyX(c,'d',()=>.3);
  if(kind==='sta'||kind==='dyn'){c.st=[75,75,75,75]}
- if(rw)c.rw=rw;
+ if(rw)c.rw=rw;if(mp)c.mp=mp;
  let h=cardHTML(c,null,'MID').replace(/<div class="tier(?: rwt)?">[^<]*<\/div>/,m=>m.includes('rwt')||kind==='tai'?m:'<div class="tier">Common</div>');
  return h.split(esc(id.name)).join('Alan Elliott')}
 function galHtml(){const reg=GAL.r||myReg();GAL.r=reg;
  const K=[['','Normal'],['plus','Region Plus'],['minus','Region Minus'],['sta','Statico'],['dyn','Dynamo'],['tai','Taida All-Star']];
- const strip=(title,rw)=>`<div class="gtt">${title}</div><div class="gst">${K.map(([k,l])=>`<div class="gci"><div class="gcw">${galCard(reg,k,rw)}</div><small>${l}</small></div>`).join('')}</div>`;
+ const strip=(title,rw,mp)=>`<div class="gtt">${title}</div><div class="gst">${K.map(([k,l])=>`<div class="gci"><div class="gcw">${galCard(reg,k,rw,mp)}</div><small>${l}</small></div>`).join('')}</div>`;
  let h='';
  h+=strip('Standard card',null);
+ h+=['gold','silver','bronze'].map(m=>strip(MPN[m],null,m)).join('');
  const rs=galCard(reg,'',null);
  h+=[1,2,3,4,5,6,7,8].map(d=>strip(dn(d)+' Season Reward',{k:'s',d})).join('');
  h+=[1,2,3,4,5,6,7,8].map(d=>strip(dn(d)+' League Reward',{k:'l',d})).join('');
@@ -2397,7 +2408,7 @@ const ACT={
  view:d=>{const c0=S.inv[d.i],ms=myNextMatches(),bo=ms.length&&c0&&c0.st?pBoost(c0,ms[0]):null;modal(`<div class="big">${flipCard(c0,bo,S.lu.gk===d.i?'GK':S.lu.def.includes(d.i)?'DEF':S.lu.mid.includes(d.i)?'MID':S.lu.att.includes(d.i)?'ATT':undefined)}</div><button class="btn" data-a="close">Close</button>`)},
  allres:()=>allResultsModal(),
  spdone:()=>closeAllModals(),
- setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 1 Jan 21:50 · daily plus</div>`),
+ setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 1 Jan 22:25 · metal names</div>`),
  rnsave:()=>{const v=($('#rnin').value||'').trim().slice(0,22);if(!v)return;S.name=v;save();if(EMBED){try{const pn=$('#pnin');parent.taidaSet({pn:pn&&pn.value,pc:v})}catch(e){}}closeAllModals();render()},
  mphow:()=>modal(`<div class="mtitle">Monthly packs</div><div class="xhow"><p>Tick your habits through the month to earn one Taida pack. Days count two days after, like your other Taida XP.</p><p><b>All-Star</b>: all your habits and a diary entry, on 28 days.<br><b>Gold</b>: 75% of your habits, on 28 days.<br><b>Silver</b>: 50% of your habits, on 25 days.<br><b>Bronze</b>: 50% of your habits, on 21 days.</p><p>You only ever see the best pack you can still reach. Miss too many days for one and the next takes its place. If even Bronze is out of reach, there is no monthly pack for that month.</p><p>Habits marked N/A drop out of that day, but a day is always measured against at least 5 habits, so ticking 4 of 4 left counts as 80%. You need at least 5 habits set up for a day to count.</p><p>One monthly pack a month. The All-Star pack gives a Taida All-Star card.</p></div><button class="btn" data-a="close">Close</button>`), cardhow:d=>{const ro=!!d.ro,m=d.m?MCACHE[d.m]:null;let c,ms;if(ro&&m){const e=luEntryAt(m.kick),iid=d.g==='gk'?e.lu.gk:e.lu[d.g][d.i];c=snapCard(e.team,iid);ms=[m]}else{const iid=d.g==='gk'?S.lu.gk:S.lu[d.g][d.i];c=S.inv[iid];ms=myNextMatches()}
   const lab=SLOTS.find(s=>s[0]===d.g&&s[1]==+d.i)[2],bo=ms.length&&c.st?pBoost(c,ms[0]):null;modal(cardHowHtml(c,bo,lab,ms[0]))}, cflip:()=>{const f=document.querySelector('#modal .flp');if(!f)return;f.classList.toggle('on');const b=document.querySelector('#modal [data-a="cflip"]');if(b)b.textContent=f.classList.contains('on')?'Show front':'Flip card'}, pkodds:d=>{const k=d.k;if(k==='cr_A'||k==='cr_T'||k==='cr_S'||k==='cr_V'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(CUPRN[r.cup],cupBg(r.cup),packOdds('rw',r))}else if(k==='rwS'||k==='rwL'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(r.k==='s'?'Season Reward':'League Reward',rewardBg(r),packOdds('rw',r))}else oddsModal(PACKS[k]?PACKS[k].n:(CATS[k.slice(3)].n+' pack'),pkBg(k),packOdds(k))}, cardgal:()=>galOpen(), galreg:d=>{GAL.r=d.r;document.querySelectorAll('.grg').forEach(b=>b.classList.toggle('on',b.dataset.r===d.r));const e=document.getElementById('galbody');if(e)e.innerHTML=galHtml()}, xpreport:()=>xpReport(), xpday:d=>modal(xpDayHtml(d.k,d.n)), xpgo:d=>{try{parent.postMessage({td:'go',v:d.v},'*')}catch(e){}}, xphow:()=>modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div>`+xpHowHtml()+`<button class="btn" data-a="close">Done</button>`),
