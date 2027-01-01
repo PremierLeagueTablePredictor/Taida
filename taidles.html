@@ -617,7 +617,14 @@ b.cs2{position:absolute;width:14px;height:14px;z-index:1;background:var(--c);cli
 .card.cvp:not(.t0) .in::after,.card.cvm:not(.t0) .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);background-size:250% 100%;animation:shine 3.4s ease-in-out infinite;mix-blend-mode:soft-light;z-index:5;display:block!important}
 .card.rwl .in,.card.rwf:not(.tai) .in{background:color-mix(in srgb,var(--rc1) 30%,#fbfaf6)!important}.card.rwf:not(.tai) .mu div{background:color-mix(in srgb,var(--rc1) 40%,#fff)}
 .card .name,.card .role{text-align:center!important}
-.card.mp .in{background:var(--mp) center/cover no-repeat,#fbfaf6}.card.tai.t5.mp .in{background:var(--mp) center/cover no-repeat,#06241a}
+.card.mp .in{background:var(--mp) center/cover no-repeat,var(--mf,#fbfaf6)}.card.tai.t5.mp .in{background:var(--mp) center/cover no-repeat,#06241a}
+.card.rwl.rpa,.card.rwfl.rpa{animation:none!important;background-size:100% 100%!important}
+.card.t3,.card.t4,.card.t5,.card.rpa,.card.rwf.rpa,.card.rps.rpa{animation:none!important;background-size:100% 100%!important}
+
+.card.mp:not(.tai) .ovr,.card.mp:not(.tai) .tier,.card.mp:not(.tai) .name,.card.mp:not(.tai) .role,.card.mp:not(.tai) .st:not(.cur) b,.card.mp:not(.tai) .st:not(.cur) span{color:#fff!important;text-shadow:0 1px 2px #0004}
+.card.mp:not(.tai) .mu div{background:#fff}.card.mp:not(.tai) .mm{background:#fff!important}
+.card.mp:not(.tai) .kbk,.card.mp:not(.tai) .kh,.card.mp:not(.tai) .kn,.card.mp:not(.tai) .kr,.card.mp:not(.tai) .kt,.card.mp:not(.tai) .kacq,.card.mp:not(.tai) .kmid b,.card.mp:not(.tai) .kmid small{color:#fff!important;text-shadow:0 1px 2px #0004}.card.mp:not(.tai) .kr,.card.mp:not(.tai) .kt{opacity:.85}
+.card.mp:not(.tai) .ksr{color:#14161f;text-shadow:none}.card.mp:not(.tai) .ksr b{color:var(--c)}
 </style></head><body>
 <div id="app"></div><div id="modal"></div><div id="toast"></div>
 <script>
@@ -709,9 +716,13 @@ function rollCup(st,cup,r=Math.random,div){const a=CUPADJ[cup]||0,n=st>=6?2:1;le
 const X_CHANCE=.01;
 function rollX(r){const v=r();return v<X_CHANCE?'d':v<2*X_CHANCE?'s':null}
 // ---- chance that a pull is one of the 11 Dynamo identity cards ----
-const DYN_PACK=.001;                                   // every ordinary pack: 1 in 1000
+const DYN_K={daily:.00001,dplus:.00001,base:.00002,premium:.00004,pro:.00008,special:.003,elite:.01,bronze:.00004,silver:.00008,gold:.00012};   // Taida All-Star chance per pack: 0.001% in a daily pack, rising a little with each better pack, Super 0.3% and Elite 1% are set by hand
+const DYN_PACK=.00001;
+const dynPack=k=>DYN_K[k]!=null?DYN_K[k]:DYN_PACK;
 const DYN_LG=[.05,.03,.02,.012,.007,.004,.0025,.0015,.0008,.0004].map(x=>x*2/3);   // League reward by division (1 = top); the best Season reward works out at 10%
-function dynChance(r){if(!r)return DYN_PACK;const b=DYN_LG[Math.max(0,Math.min(9,r.d-1))];return r.k==='s'?Math.min(1,b*3*(1-.75*((r.pos||1)-1)/13)):b}
+const DYN_SS=[.10,.05,.01,.003,.001,.0003,.0001,.00003,.00001,.000003];   // Season Reward All-Star chance for 1st place, by division: 10% in the Premier Division, 5%, 1%, then down to 0.003% in the bottom division
+const DYN_LGR=[0,1,2,3,4,5,6,7,7,7].map(i=>.1*Math.pow(.001,i/7));   // League Reward All-Star chance: 10% in the Premier Division falling evenly (each division about 37% of the one above) to 0.01% in the bottom division (8)
+function dynChance(r){if(!r)return DYN_PACK;const b=DYN_SS[Math.max(0,Math.min(9,r.d-1))];return r.k==='s'?b*(1-(2/3)*(Math.min(10,Math.max(1,r.pos||1))-1)/9):DYN_LGR[Math.max(0,Math.min(9,r.d-1))]}   // Season: 10th place gets a third of the 1st place chance (0.001% in division 8)
 const STAT_BONUS=0;   // Dynamo and Statico change no stats; their only effect is the region matchup
 function applyX(c,x,r=Math.random){c.x=x;c.xr=pickOf(r,ORDER);return c}
 function rollPack(kind,cat,r=Math.random,force,div,adj){ // returns card
@@ -1174,7 +1185,7 @@ function friendlies(W,ctx){const n=nPre(W),pool=Object.keys(W.str).map(Number),o
  if(n>0){const pick=shuffle(pool,rng(hash('fr'+W.s))).slice(0,n);pick.forEach((o,i)=>{const home=hash('frh'+W.s+'-'+i)%2===0,h=home?0:o,a=home?o:0,kick=atDay(W,i,15,0),id=`F${W.s}-${i}-${h}-${a}`;out.push({id,kind:'F',s:W.s,round:i,h,a,kick,res:()=>getRes(id,W,h,a,kick,ctx,false,false)})})}
  return out}
 function seasonEnd(W,ctx){return atDay(W,skeleton(W).f,18,0)+3*36e5}
-return{PREL,inWait,firstRunLen,windowStart,startMs:()=>START,waitFrom:()=>WAITF,skeleton,mntOf,INK,ORDER,CATS,IDS,POOL,DPOOL,MAXB,DYN_PACK,dynChance,GRP,ROLEV,beats,strongOf,weakOf,strongs,weaks,hash,rng,mkCard,refund,toPlayer,rollPack,rollCup,CUPADJ,LUCKY,rollX,rollVR,LEGVR,applyX,DAILY,dailyMean,STAT_BONUS,rewardOvr,RWJ,starterSquad,starterPack,ODDS,TIERS,tierOf,TIER_RANGE,
+return{PREL,inWait,firstRunLen,windowStart,startMs:()=>START,waitFrom:()=>WAITF,skeleton,mntOf,INK,ORDER,CATS,IDS,POOL,DPOOL,MAXB,DYN_PACK,dynPack,DYN_K,DYN_SS,DYN_LGR,dynChance,GRP,ROLEV,beats,strongOf,weakOf,strongs,weaks,hash,rng,mkCard,refund,toPlayer,rollPack,rollCup,CUPADJ,LUCKY,rollX,rollVR,LEGVR,applyX,DAILY,dailyMean,STAT_BONUS,rewardOvr,RWJ,starterSquad,starterPack,ODDS,TIERS,tierOf,TIER_RANGE,
  ratings,boostFor,boostTeam,domRegion,clubRegion,regionOf,matchTeams,weekStart,rollFrac,lambdas,play,stateAt,momAt,buildColour,RED_RATE,RED_BOOST,LN,clubName,aiTeam,aiTeamW,firstSat,
  roundStart,cupKick,cupTieKick,skeleton,matchKick,roundTimes,wdayOf,isXmas,atDay,setOrigin,probs,venueLam,solveLam,
  spec0,newRun,nextSpec,makeSeason,isMid,RW,seasonStart,seasonEnd,CUP_WEEKS,leagueMatch,leagueRound,userRoundMatch,friendlies,NFRIENDLY,table,allTables,cupState,NLEAGUE,NROUNDS,NCUPR,NCUP,NDIV,PROMO,DIVS,DIV_SHORT,divName,meanStr,LG,prizeMult,DUP_WEEKS,NCUPD,NCUPV,CUP_NAMES,CUP_SHORT,SEASON_WEEKS,fastRes,pruneMemo,X_CHANCE,all}})();
@@ -1563,14 +1574,14 @@ const posOvr=(c,lab)=>lab&&lab!=='GK'&&c.st?c.st[slotKey[lab]]:c.ovr;
 // Dynamo and Statico keep their own region logo: a darker disc with a golden line for Dynamo, a lighter disc with a dark red line for Statico
 function xDisc(region,x){const base=CATS[region].a;return x==='d'?`background:radial-gradient(circle at 35% 28%,color-mix(in srgb,${base} 58%,#000),color-mix(in srgb,${base} 26%,#000));border-color:#f5c542`:`background:radial-gradient(circle at 35% 28%,color-mix(in srgb,${base} 24%,#fff),color-mix(in srgb,${base} 48%,#fff));border-color:#7a1020`}
 // Gold / Silver / Bronze pack cards: a white card with faint abstract art of its own in the metal's colour (the Taida All-Star keeps its dark green and gets the same art in a soft green)
-const MPL={gold:'Taida Gold',silver:'Taida Silver',bronze:'Taida Bronze'};const MPN={gold:'Taida Gold pack',silver:'Taida Silver pack',bronze:'Taida Bronze pack'};
-function mpArt(k,dark){const c=dark?'#2ccf8f':k==='gold'?'#e9c76a':k==='silver'?'#b9c3d6':'#d9a877',o=dark?.16:k==='gold'?.5:.75,f=dark?.07:k==='gold'?.16:.35;let s='';
+const MPF={gold:'#c8951a',silver:'#8c99b0',bronze:'#ae683a'};const MPL={gold:'Taida Gold',silver:'Taida Silver',bronze:'Taida Bronze'};const MPN={gold:'Taida Gold pack',silver:'Taida Silver pack',bronze:'Taida Bronze pack'};
+function mpArt(k,dark){const c=dark?'#2ccf8f':k==='gold'?'#f3cf63':k==='silver'?'#c3cde0':'#dfa06c',o=dark?.16:.5,f=dark?.07:.3;let s='';
  if(k==='bronze'){[26,50,74,98,122,146].forEach(r=>{s+=`<circle cx='200' cy='0' r='${r}' fill='none' stroke='${c}' stroke-width='3' opacity='${o}'/>`;s+=`<circle cx='0' cy='300' r='${r+10}' fill='none' stroke='${c}' stroke-width='3' opacity='${o}'/>`});s+=`<circle cx='150' cy='250' r='4' fill='${c}' opacity='${o}'/><circle cx='168' cy='232' r='2.5' fill='${c}' opacity='${o}'/><circle cx='40' cy='60' r='4' fill='${c}' opacity='${o}'/><circle cx='56' cy='78' r='2.5' fill='${c}' opacity='${o}'/>`}
  else if(k==='silver'){for(let i=-6;i<16;i++){s+=`<line x1='${i*24}' y1='0' x2='${i*24+300}' y2='300' stroke='${c}' stroke-width='1.6' opacity='${o}'/><line x1='${i*24+300}' y1='0' x2='${i*24}' y2='300' stroke='${c}' stroke-width='1.6' opacity='${o}'/>`}[[40,40],[160,110],[60,200],[150,270]].forEach(([x,y])=>{s+=`<path d='M${x} ${y-12} L${x+9} ${y} L${x} ${y+12} L${x-9} ${y} Z' fill='${c}' opacity='${f+.2}'/>`})}
  else{[[0,0,90,0,0,110],[90,0,200,0,200,80],[200,80,110,60,90,0],[0,110,90,0,80,140],[0,300,0,190,100,300],[200,300,200,200,110,300],[200,200,200,110,130,170],[100,300,200,200,130,250]].forEach((t,i)=>{s+=`<polygon points='${t.join(' ')}' fill='${c}' opacity='${i%2?f:f*1.7}' stroke='${c}' stroke-width='1.2' stroke-opacity='${o}'/>`});s+=`<path d='M160 40 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z' fill='${c}' opacity='${o}'/><path d='M40 250 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z' fill='${c}' opacity='${o}'/>`}
  return`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' preserveAspectRatio='xMidYMid slice'>${s}</svg>`).replace(/'/g,'%27')}')`}
 const MPC={};const mpUrl=(k,d)=>MPC[k+d]||(MPC[k+d]=mpArt(k,d));
-function mpDecorate(h,c){const dark=IDS[c.iid].cat==='dyn'&&!c.x;return h.replace(/<div class="tier">([^<]*)<\/div>/,(m,t)=>`<div class="tier rwt">${MPL[c.mp]}</div>`).replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} mp mp-${c.mp}"`).replace('style="--c:',`style="--mp:${mpUrl(c.mp,dark)};--c:`)}
+function mpDecorate(h,c){const dark=IDS[c.iid].cat==='dyn'&&!c.x;return h.replace(/<div class="tier">([^<]*)<\/div>/,(m,t)=>`<div class="tier rwt">${MPL[c.mp]}</div>`).replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} mp mp-${c.mp}"`).replace('style="--c:',`style="--mp:${mpUrl(c.mp,dark)};--mf:${MPF[c.mp]};--c:`)}
 function cardHTML(c,bo,lab){const id0=IDS[c.iid],k0=id0.cat,star=k0==='dyn'&&!c.x,k=c.x==='d'?'dyn':c.x==='s'?'sta':star?'tai':k0,id=k===k0||star?id0:Object.assign({},id0,{cat:k}),C0=c.x?CATS[k0]:CATS[k],dyn=star,gk=id.grp==='GK',t=dyn?5:Core.tierOf(c.ovr),tn=dyn?'Taida All-Star':c.rg&&!c.x?C0.n+' Region Star':Core.TIERS[t];
  const dOv=posOvr(c,lab),dB=bo&&c.st?(lab&&lab!=='GK'?Math.min(99,dOv+bo.b)-dOv:bo.dOvr):0;
  const hl=bo&&bo.rg&&CATS[bo.rg]?((bo.kind==='full'||(bo.kind==='dyn'&&c.x==='d'))?'up':bo.kind==='none'?'dn':null):null,   // full boost or no boost because of the region you are playing against: that side of the card fills with that region's colour
@@ -1642,7 +1653,7 @@ const pkBg=k=>{if(k.startsWith('rg_')){const a=CATS[k.slice(3)].a;return a}const
 const ODDSM={};
 function packOddsS(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];if(hit)return hit;
  const N=20000,r=Core.rng(Core.hash('odds|'+key)),t=[0,0,0,0,0],th=[50,60,70,80,90];let dy=0,st=0,aa=0;
- const left=DPOOL.some(d=>!(S.dgot||[]).includes(d.id)),pd=rw?(rw.k==='c'?cupDyn(rw):Core.dynChance(rw)):Core.DYN_PACK;
+ const left=DPOOL.some(d=>!(S.dgot||[]).includes(d.id)),pd=rw?(rw.k==='c'?cupDyn(rw):Core.dynChance(rw)):Core.dynPack(kind);
  for(let i=0;i<N;i++){let ov,x=null,a=false;
   if(kind==='taida'){if(left)a=true;else{x='d';ov=97}}
   else if(kind.startsWith('rg_'))ov=92;
@@ -1660,7 +1671,7 @@ const softInv=(t,hi,top)=>t>=top?Infinity:t>hi?hi-(top-hi)*Math.log(1-(t-hi)/(to
 function packOdds(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];if(hit)return hit;
  if(kind==='taida')return{only:[['Taida All-Star','every card in this pack',100]]};
  if(kind.startsWith('rg_'))return{only:[[CATS[kind.slice(3)].n+' Region Star','every card in this pack',100]]};
- const th=[50,60,70,80,90],left=DPOOL.some(d=>!(S.dgot||[]).includes(d.id)),pd=left?(rw?(rw.k==='c'?cupDyn(rw):Core.dynChance(rw)):Core.DYN_PACK):0;
+ const th=[50,60,70,80,90],left=DPOOL.some(d=>!(S.dgot||[]).includes(d.id)),pd=left?(rw?(rw.k==='c'?cupDyn(rw):Core.dynChance(rw)):Core.dynPack(kind)):0;
  const L=Core.LUCKY;let t;
  if(rw&&rw.k!=='c'){const jp=rw.k==='s'?Math.max(.01,Core.RWJ[rw.d-1]*(1-.75*((rw.pos||1)-1)/13)):Core.RWJ[rw.d-1],m=Math.min(85,rw.k==='s'?rw.avg+(rw.bonus||0):rw.avg);
   t=th.map(v=>{const x=softInv(v-.5,72,97),pb=x>=m?QN((x-m)/12):QN((x-m)/6),pj=Math.pow(.8,Math.max(0,v-82));return jp*pj+(1-jp)*pb})}
@@ -1668,7 +1679,7 @@ function packOdds(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];
   t=th.map(v=>{const pn=QN((softInv(v-.5,74,92)-m)/s),p=pn+(1-pn)*L;return c&&rw.st>=6?1-(1-p)*(1-p):p})}
  t=t.map(p=>(pd+(1-pd)*p)*100);
  return ODDSM[key]={t,dy:1,st:1,aa:pd*100}}
-const fmtPct=p=>{if(p<=0)return'0%';if(p>=99.995)return'100%';let s=p.toPrecision(3);if(s==='100')s=p.toFixed(2);return s+'%'};
+const fmtPct=p=>{if(p<=0)return'0%';if(p>=99.995)return'100%';const n=Number(p.toPrecision(3));if(n>=100)return p.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'%';let s=String(n);if(/e/.test(s))s=n.toFixed(12);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s+'%'};
 function oddsModal(name,bg,o){const row=(a,b,p)=>`<div class="orow"><div><b>${a}</b><small>${b}</small></div><i>${fmtPct(p)}</i></div>`;
  modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div><div class="oh"><span class="oq" style="background:${bg}">?</span><div><div class="mh" style="margin:0">${esc(name)}</div><small class="xpm">Chance of each card in one pack</small></div></div><div class="olist">${o.only?o.only.map(x=>row(x[0],x[1],x[2])).join(''):row('Below 50','rated 49 or lower',100-o.t[0])+[50,60,70,80,90].map((v,i)=>row(v+'+','rated '+v+' or higher',o.t[i])).join('')+row('Dynamo','strong against 5 regions',o.dy)+row('Statico','weak against 5 regions',o.st)+row('Taida All-Star','one of the twelve',o.aa)}</div><button class="btn" data-a="close">Done</button>`)}
 const PACKS={daily:{n:'Daily',xp:0},dplus:{n:'Daily Plus',xp:0},base:{n:'Base pack',xp:9},premium:{n:'Premium pack',xp:22},pro:{n:'Pro pack',xp:52},special:{n:'Super pack',xp:125},elite:{n:'Elite pack',xp:300},taida:{n:'Taida All-Star pack',xp:0},gold:{n:'Taida Gold pack',xp:0},silver:{n:'Taida Silver pack',xp:0},bronze:{n:'Taida Bronze pack',xp:0}};
@@ -1698,7 +1709,7 @@ function dynPull(p){const got=S.dgot||[],left=DPOOL.filter(d=>!got.includes(d.id
 function taidaCard(){const c=dynPull(1);if(c)return c;const all=Core.ORDER.flatMap(k=>Core.POOL[k]),p=all[Math.floor(Math.random()*all.length)],d=Core.mkCard(p.id,95+Math.floor(Math.random()*5));Core.applyX(d,'d',Math.random);return d}
 function open(kind,free,force){let cat=null;
  if(!free){ensureMonth();if(S.unl)cat=null;else{const st=S.stock[kind]||[];if(!st.length)return toast('None waiting');cat=st.shift()||null;if(kind==='special')cat=null}}
- const c=kind==='taida'?taidaCard():kind.startsWith('rg_')?regionCard(kind.slice(3)):(force?null:dynPull(Core.DYN_PACK))||Core.rollPack(kind,cat,Math.random,force,CW().ud);if(MPN[kind])c.mp=kind;const res=addCard(c,(PACKS[kind]||{}).n||'Pack');save();reveal(c,res,kind);render()}
+ const c=kind==='taida'?taidaCard():kind.startsWith('rg_')?regionCard(kind.slice(3)):(force?null:dynPull(Core.dynPack(kind)))||Core.rollPack(kind,cat,Math.random,force,CW().ud);if(MPN[kind])c.mp=kind;const res=addCard(c,(PACKS[kind]||{}).n||'Pack');save();reveal(c,res,kind);render()}
 // ---- unveiling effects: every special card type has its own signature, and the rarer the card the bigger the show ----
 function fxInfo(c){const i0=IDS[c.iid],ty=c.x==='s'?'sta':c.x==='d'?'dyn':i0.cat==='dyn'?'idn':c.vr==='p'?'plus':c.vr==='m'?'minus':'',t=i0.cat==='dyn'&&!c.x?4:Core.tierOf(c.ovr);
  const n=ty==='idn'?10:ty==='dyn'?8:ty==='plus'||ty==='minus'?5:[0,0,3,7,12][t],glyph={dyn:'',plus:'+',minus:'\u2212',idn:'\u2605',sta:''}[ty]||'';
@@ -1968,7 +1979,7 @@ function cupRewardIcon(k,win){const C={A:['#ff6a5c','#5a1414','#ffd9d4'],T:['#2c
  const trim=win?`<path d="M6 12 12 4l6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8v72a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="none" stroke="#ffd24a" stroke-width="3" stroke-linejoin="round"/><path d="M14 66q-4-14 4-28M58 66q4-14-4-28" fill="none" stroke="#ffd24a" stroke-width="2.4" stroke-linecap="round"/>${star(36,80,6,'#ffd24a')}${star(24,79,4,'#ffd24a')}${star(48,79,4,'#ffd24a')}${star(13,30,3,'#fff')}${star(60,27,3.4,'#fff')}`:'';
  return`<svg class="pki" viewBox="0 0 72 96"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${win?'#ffe27a':C[0]}"/>${win?`<stop offset=".4" stop-color="${C[0]}"/>`:''}<stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><path d="M6 12 12 4l6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8v72a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="url(#g${id})" stroke="#0b0d16" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="20" width="48" height="5" rx="2.5" fill="#fff" opacity=".35"/>${em}${trim}</svg>`}
 const cupBg=k=>{const C={A:['#ff6a5c','#5a1414'],T:['#2c4bd0','#050b24'],S:['#3f7a58','#0b1410'],V:['#aab2c0','#2a2e37']}[k];return`linear-gradient(135deg,${C[0]},${C[1]})`};
-const cupDyn=r=>r.won?.01:r.st===6?.003:Core.DYN_PACK;
+const cupDyn=r=>r.won?.0004:r.st===6?.0003:r.st>=4?.0001:.00003;   // always under the 1% of Dynamo and Statico
 const cupStageName=r=>r.won?'Winners':'Out in the '+ROUNDN[r.st-1-ROFF(CUPNR[r.cup])];
 const CUPNR={A:6,T:5,S:5,V:4};
 function rwPacks(){return(S.rw||[]).map(r=>r.k==='c'?`<div class="pk rwp${r.won?' cwin':''}"><button class="pkq" data-a="pkodds" data-k="cr_${r.cup}" data-id="${r.id}" style="background:${cupBg(r.cup)}" aria-label="Pack odds">?</button><div class="pkic">${cupRewardIcon(r.cup,r.won)}</div><div class="pkm"><b>${CUPRN[r.cup]}</b><small class="xpm">${r.won?'You won it!':'Season '+(r.s-S.run0+1)}</small></div><button class="btn s" data-a="rwopen" data-id="${r.id}">Open</button></div>`:`<div class="pk rwp"><button class="pkq" data-a="pkodds" data-k="${r.k==='s'?'rwS':'rwL'}" data-id="${r.id}" style="background:${rewardBg(r)}" aria-label="Pack odds">?</button><div class="pkic">${rewardIcon(r.k,r.d)}</div><div class="pkm"><b>${r.k==='s'?'Season Reward':'League Reward'}</b><small class="xpm">${dlg(r.d)} · ${ordn(r.pos)}</small></div><button class="btn s" data-a="rwopen" data-id="${r.id}">Open</button></div>`).join('')}
@@ -2408,7 +2419,7 @@ const ACT={
  view:d=>{const c0=S.inv[d.i],ms=myNextMatches(),bo=ms.length&&c0&&c0.st?pBoost(c0,ms[0]):null;modal(`<div class="big">${flipCard(c0,bo,S.lu.gk===d.i?'GK':S.lu.def.includes(d.i)?'DEF':S.lu.mid.includes(d.i)?'MID':S.lu.att.includes(d.i)?'ATT':undefined)}</div><button class="btn" data-a="close">Close</button>`)},
  allres:()=>allResultsModal(),
  spdone:()=>closeAllModals(),
- setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 1 Jan 22:40 · star metal names</div>`),
+ setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 2 Jan 00:20 · metal fills</div>`),
  rnsave:()=>{const v=($('#rnin').value||'').trim().slice(0,22);if(!v)return;S.name=v;save();if(EMBED){try{const pn=$('#pnin');parent.taidaSet({pn:pn&&pn.value,pc:v})}catch(e){}}closeAllModals();render()},
  mphow:()=>modal(`<div class="mtitle">Monthly packs</div><div class="xhow"><p>Tick your habits through the month to earn one Taida pack. Days count two days after, like your other Taida XP.</p><p><b>All-Star</b>: all your habits and a diary entry, on 28 days.<br><b>Gold</b>: 75% of your habits, on 28 days.<br><b>Silver</b>: 50% of your habits, on 25 days.<br><b>Bronze</b>: 50% of your habits, on 21 days.</p><p>You only ever see the best pack you can still reach. Miss too many days for one and the next takes its place. If even Bronze is out of reach, there is no monthly pack for that month.</p><p>Habits marked N/A drop out of that day, but a day is always measured against at least 5 habits, so ticking 4 of 4 left counts as 80%. You need at least 5 habits set up for a day to count.</p><p>One monthly pack a month. The All-Star pack gives a Taida All-Star card.</p></div><button class="btn" data-a="close">Close</button>`), cardhow:d=>{const ro=!!d.ro,m=d.m?MCACHE[d.m]:null;let c,ms;if(ro&&m){const e=luEntryAt(m.kick),iid=d.g==='gk'?e.lu.gk:e.lu[d.g][d.i];c=snapCard(e.team,iid);ms=[m]}else{const iid=d.g==='gk'?S.lu.gk:S.lu[d.g][d.i];c=S.inv[iid];ms=myNextMatches()}
   const lab=SLOTS.find(s=>s[0]===d.g&&s[1]==+d.i)[2],bo=ms.length&&c.st?pBoost(c,ms[0]):null;modal(cardHowHtml(c,bo,lab,ms[0]))}, cflip:()=>{const f=document.querySelector('#modal .flp');if(!f)return;f.classList.toggle('on');const b=document.querySelector('#modal [data-a="cflip"]');if(b)b.textContent=f.classList.contains('on')?'Show front':'Flip card'}, pkodds:d=>{const k=d.k;if(k==='cr_A'||k==='cr_T'||k==='cr_S'||k==='cr_V'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(CUPRN[r.cup],cupBg(r.cup),packOdds('rw',r))}else if(k==='rwS'||k==='rwL'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(r.k==='s'?'Season Reward':'League Reward',rewardBg(r),packOdds('rw',r))}else oddsModal(PACKS[k]?PACKS[k].n:(CATS[k.slice(3)].n+' pack'),pkBg(k),packOdds(k))}, cardgal:()=>galOpen(), galreg:d=>{GAL.r=d.r;document.querySelectorAll('.grg').forEach(b=>b.classList.toggle('on',b.dataset.r===d.r));const e=document.getElementById('galbody');if(e)e.innerHTML=galHtml()}, xpreport:()=>xpReport(), xpday:d=>modal(xpDayHtml(d.k,d.n)), xpgo:d=>{try{parent.postMessage({td:'go',v:d.v},'*')}catch(e){}}, xphow:()=>modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div>`+xpHowHtml()+`<button class="btn" data-a="close">Done</button>`),
