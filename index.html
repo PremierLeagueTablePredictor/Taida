@@ -861,7 +861,7 @@ function tdDay(k){return k===iso(new Date())?undefined:k}
 function tdEvent(type,n,day,label,total){try{const a=tdApi();if(a){a.ecoEvent(type,n,day,label,total);return}}catch(e){}tdQ.push([type,n,day,label,total])}
 function tdFlush(){const a=tdApi();while(a&&tdQ.length){const q=tdQ.shift();try{a.ecoEvent(q[0],q[1],q[2],q[3],q[4])}catch(e){}}tdSync()}
 const tdTot=k=>S.hb.filter(h=>!(h.na&&h.na[k])).length;
-function tdSync(){const t=new Date(),y=new Date();y.setDate(y.getDate()-1);[t,y].forEach(d=>{const k=iso(d);tdEvent('habtotal',tdTot(k),tdDay(k))})}
+function tdSync(){const t=new Date(),y=new Date();y.setDate(y.getDate()-1);[t,y].forEach(d=>{const k=iso(d);tdEvent('habtotal',tdTot(k),tdDay(k),undefined,S.hb.length)})}
 function tdXP(kind,y,m){const a=tdApi();try{return a?a.xp(kind,y,m):0}catch(e){return 0}}
 const xpSq=(k,y,m)=>`<div class="rxpsq"><b>${tdXP(k,y,m)}</b><small>TaidXP earned</small></div>`;
 function openTd(){$('#tdl').hidden=false;try{history.pushState({td:1},'')}catch(e){}try{$('#tdf').contentWindow.postMessage({td:'show'},'*')}catch(e){}}
@@ -1399,10 +1399,10 @@ _rm:0,
 _rm:0,
 _rm:0,
 _rm:0,
-htick:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);if(h.fl&&h.fl[k]){delete h.fl[k];ui.hp=h.id;save();render();return}if(h.na&&h.na[k]){delete h.na[k];tdEvent('habtotal',tdTot(k),tdDay(k));ui.hp=h.id}else if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}else{h.d[k]=1;ui.hp=h.id;tdEvent('habit',1,tdDay(k),h.name,tdTot(k))}save();render()},
+htick:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);if(h.fl&&h.fl[k]){delete h.fl[k];ui.hp=h.id;save();render();return}if(h.na&&h.na[k]){delete h.na[k];tdEvent('habtotal',tdTot(k),tdDay(k),undefined,S.hb.length);ui.hp=h.id}else if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}else{h.d[k]=1;ui.hp=h.id;tdEvent('habit',1,tdDay(k),h.name,tdTot(k))}save();render()},
 hedit:()=>{ui.hEdit=true;ui.hn='';ui.mk=(ui.mk||0)+1;render()},
 hday:()=>{ui.hd=ui.hd==='1'?'0':'1';render()},
-hfail:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.fl=h.fl||{};if(h.fl[k])delete h.fl[k];else{h.fl[k]=1;if(h.na)delete h.na[k];if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}}ui.hp=h.id;save();render()},hna:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.na=h.na||{};if(h.fl)delete h.fl[k];if(h.na[k])delete h.na[k];else{h.na[k]=1;if(h.d[k])tdEvent('habit',-1,tdDay(k));delete h.d[k]}tdEvent('habtotal',tdTot(k),tdDay(k));ui.hp=h.id;save();render()},
+hfail:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.fl=h.fl||{};if(h.fl[k])delete h.fl[k];else{h.fl[k]=1;if(h.na)delete h.na[k];if(h.d[k]){delete h.d[k];tdEvent('habit',-1,tdDay(k),undefined,tdTot(k))}}ui.hp=h.id;save();render()},hna:e=>{const h=S.hb.find(x=>x.id===e.id),t=new Date();if(!h)return;if(ui.hd==='1')t.setDate(t.getDate()-1);const k=iso(t);h.na=h.na||{};if(h.fl)delete h.fl[k];if(h.na[k])delete h.na[k];else{h.na[k]=1;if(h.d[k])tdEvent('habit',-1,tdDay(k));delete h.d[k]}tdEvent('habtotal',tdTot(k),tdDay(k),undefined,S.hb.length);ui.hp=h.id;save();render()},
 hconfirm:()=>{const n=(ui.hn||'').trim();if(S.hb.some(h=>!(h.name||'').trim()))return toast('Give every habit a name');if(n){if(S.hb.some(h=>h.name.toLowerCase()===n.toLowerCase()))return toast('You already track that habit');S.hb.push({id:uid(),name:n,start:iso(new Date()),d:{}})}ui.hn='';ui.hEdit=false;tdSync();save();render()},
 hadd:()=>{const n=(ui.hn||'').trim();if(!n)return toast('Type a habit first');if(S.hb.some(h=>h.name.toLowerCase()===n.toLowerCase()))return toast('You already track that habit');S.hb.push({id:uid(),name:n,start:iso(new Date()),d:{}});ui.hn='';tdSync();save();render()},
 hdel:async e=>{const h=S.hb.find(x=>x.id===e.id);if(await ask('Delete the habit "'+esc(h.name)+'" and its history?','Delete')){[0,1].forEach(o=>{const d=new Date();d.setDate(d.getDate()-o);const k=iso(d);if(h.d[k])tdEvent('habit',-1,tdDay(k))});S.hb=S.hb.filter(x=>x.id!==h.id);tdSync();save();render()}},
