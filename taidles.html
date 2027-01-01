@@ -616,6 +616,7 @@ b.cs2{position:absolute;width:14px;height:14px;z-index:1;background:var(--c);cli
 .card .top>div:first-child{text-align:left;align-items:flex-start}.card .top .ovr,.card .top .tier{text-align:left}
 .card.cvp:not(.t0) .in::after,.card.cvm:not(.t0) .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);background-size:250% 100%;animation:shine 3.4s ease-in-out infinite;mix-blend-mode:soft-light;z-index:5;display:block!important}
 .card.rwl .in,.card.rwf:not(.tai) .in{background:color-mix(in srgb,var(--rc1) 30%,#fbfaf6)!important}.card.rwf:not(.tai) .mu div{background:color-mix(in srgb,var(--rc1) 40%,#fff)}
+.card .name,.card .role{text-align:center!important}
 </style></head><body>
 <div id="app"></div><div id="modal"></div><div id="toast"></div>
 <script>
@@ -693,7 +694,7 @@ const tierOf=o=>o>=90?4:o>=85?3:o>=70?2:o>=55?1:0;
 // Overalls are a bell curve per pack (mean, spread). Every overall from 30 to 99 can happen; the tails are just extremely thin.
 // Every pack is centred on the average club of the league you are in, so cards stay relevant as you move up or down: [offset from that average, spread].
 // Daily sits just under it, Base a little under, Premium and Pro above, Super well above. (The starter squad is centred on the average itself.)
-const PREL={daily:[-22,7],base:[-3,11],premium:[5,11],pro:[11,10],special:[18,8],elite:[24,7],dplus:[-3,7],gold:[18,8],silver:[11,10],bronze:[5,9],cup1:[-3,11],cup2:[0,10],cup3:[4,10],cup4:[8,9],cup5:[12,9],cup6:[15,8],cup7:[19,8]};   // cup1..cup7: Cup Reward packs by stage reached (7 = won the cup)   // offsets from the division average: Base -3, Premium +5, Pro +11, Super +18, Elite +24
+const PREL={daily:[-22,7],base:[-3,11],premium:[5,11],pro:[11,10],special:[18,8],elite:[24,7],dplus:[-22,7],gold:[18,8],silver:[11,10],bronze:[5,9],cup1:[-3,11],cup2:[0,10],cup3:[4,10],cup4:[8,9],cup5:[12,9],cup6:[15,8],cup7:[19,8]};   // cup1..cup7: Cup Reward packs by stage reached (7 = won the cup)   // offsets from the division average: Base -3, Premium +5, Pro +11, Super +18, Elite +24
 const DAILY={sd:7};
 const dailyMean=d=>meanStr(d||7)+PREL.daily[0];
 const PACKP=PREL;
@@ -1629,7 +1630,7 @@ const PKCOL={daily:['#5cb4ff','#2a6fd1'],dplus:['#8fd6ff','#6a3fe0'],base:['#9aa
 const pkBg=k=>{if(k.startsWith('rg_')){const a=CATS[k.slice(3)].a;return a}const c=PKCOL[k]||PKCOL.base;return`linear-gradient(135deg,${c[0]},${c[1]})`};
 // the odds of one pack, measured by rolling it 20000 times with the real pack code (the same seed every time, so the numbers do not jump around)
 const ODDSM={};
-function packOdds(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];if(hit)return hit;
+function packOddsS(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];if(hit)return hit;
  const N=20000,r=Core.rng(Core.hash('odds|'+key)),t=[0,0,0,0,0],th=[50,60,70,80,90];let dy=0,st=0,aa=0;
  const left=DPOOL.some(d=>!(S.dgot||[]).includes(d.id)),pd=rw?(rw.k==='c'?cupDyn(rw):Core.dynChance(rw)):Core.DYN_PACK;
  for(let i=0;i<N;i++){let ov,x=null,a=false;
@@ -1642,10 +1643,24 @@ function packOdds(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];
   if(a){aa++;ov=95}
   if(x==='d')dy++;else if(x==='s')st++;
   th.forEach((v,j)=>{if(ov>=v)t[j]++})}
- const f=v=>v/N*100;return ODDSM[key]={t:t.map(f),dy:f(dy),st:f(st),aa:f(aa)}}
-const fmtPct=p=>p>=99.95?'100%':p<=0?'0%':p>=10?Math.round(p)+'%':p>=1?p.toFixed(1)+'%':p>=.05?p.toFixed(1)+'%':'<0.1%';
+ const f=v=>v/N*100;const fx=kind==='taida'||kind.startsWith('rg_');return ODDSM[key]={t:t.map(f),dy:fx?f(dy):1,st:fx?f(st):1,aa:f(aa)}}   // Dynamo and Statico are exactly 1% each in every ordinary pack, so show that rather than the sampled figure
+// exact odds (no sampling) for ordinary, cup and reward packs, so small percentages are accurate to 3 significant figures
+const erfcx=z=>{const a=Math.abs(z),t=1/(1+.5*a),r=t*Math.exp(-a*a-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return z>=0?r:2-r},QN=z=>.5*erfcx(z/Math.SQRT2);
+const softInv=(t,hi,top)=>t>=top?Infinity:t>hi?hi-(top-hi)*Math.log(1-(t-hi)/(top-hi)):t;
+function packOdds(kind,rw){const key=kind+'|'+(rw?rw.id:CW().ud),hit=ODDSM[key];if(hit)return hit;
+ if(kind==='taida')return{only:[['Taida All-Star','every card in this pack',100]]};
+ if(kind.startsWith('rg_'))return{only:[[CATS[kind.slice(3)].n+' Region Star','every card in this pack',100]]};
+ const th=[50,60,70,80,90],left=DPOOL.some(d=>!(S.dgot||[]).includes(d.id)),pd=left?(rw?(rw.k==='c'?cupDyn(rw):Core.dynChance(rw)):Core.DYN_PACK):0;
+ const L=Core.LUCKY;let t;
+ if(rw&&rw.k!=='c'){const jp=rw.k==='s'?Math.max(.01,Core.RWJ[rw.d-1]*(1-.75*((rw.pos||1)-1)/13)):Core.RWJ[rw.d-1],m=Math.min(85,rw.k==='s'?rw.avg+(rw.bonus||0):rw.avg);
+  t=th.map(v=>{const x=softInv(v-.5,72,97),pb=x>=m?QN((x-m)/12):QN((x-m)/6),pj=Math.pow(.8,Math.max(0,v-82));return jp*pj+(1-jp)*pb})}
+ else{const c=rw&&rw.k==='c',kd=c?'cup'+rw.st:kind,[off,s]=Core.PREL[kd]||Core.PREL.base,m=Core.meanStr(c?rw.d:CW().ud)+off+(c?(Core.CUPADJ[rw.cup]||0):0);
+  t=th.map(v=>{const pn=QN((softInv(v-.5,74,92)-m)/s),p=pn+(1-pn)*L;return c&&rw.st>=6?1-(1-p)*(1-p):p})}
+ t=t.map(p=>(pd+(1-pd)*p)*100);
+ return ODDSM[key]={t,dy:1,st:1,aa:pd*100}}
+const fmtPct=p=>{if(p<=0)return'0%';if(p>=99.995)return'100%';let s=p.toPrecision(3);if(s==='100')s=p.toFixed(2);return s+'%'};
 function oddsModal(name,bg,o){const row=(a,b,p)=>`<div class="orow"><div><b>${a}</b><small>${b}</small></div><i>${fmtPct(p)}</i></div>`;
- modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div><div class="oh"><span class="oq" style="background:${bg}">?</span><div><div class="mh" style="margin:0">${esc(name)}</div><small class="xpm">Chance of each card in one pack</small></div></div><div class="olist">${[50,60,70,80,90].map((v,i)=>row(v+'+','rated '+v+' or higher',o.t[i])).join('')}${row('Dynamo','strong against 5 regions',o.dy)}${row('Statico','weak against 5 regions',o.st)}${row('Taida All-Star','one of the twelve',o.aa)}</div><button class="btn" data-a="close">Done</button>`)}
+ modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div><div class="oh"><span class="oq" style="background:${bg}">?</span><div><div class="mh" style="margin:0">${esc(name)}</div><small class="xpm">Chance of each card in one pack</small></div></div><div class="olist">${o.only?o.only.map(x=>row(x[0],x[1],x[2])).join(''):row('Below 50','rated 49 or lower',100-o.t[0])+[50,60,70,80,90].map((v,i)=>row(v+'+','rated '+v+' or higher',o.t[i])).join('')+row('Dynamo','strong against 5 regions',o.dy)+row('Statico','weak against 5 regions',o.st)+row('Taida All-Star','one of the twelve',o.aa)}</div><button class="btn" data-a="close">Done</button>`)}
 const PACKS={daily:{n:'Daily',xp:0},dplus:{n:'Daily Plus',xp:0},base:{n:'Base pack',xp:9},premium:{n:'Premium pack',xp:22},pro:{n:'Pro pack',xp:52},special:{n:'Super pack',xp:125},elite:{n:'Elite pack',xp:300},taida:{n:'Taida All-Star pack',xp:0},gold:{n:'Taida Gold pack',xp:0},silver:{n:'Taida Silver pack',xp:0},bronze:{n:'Taida Bronze pack',xp:0}};
 // every pack you can earn in a month, in order of the XP needed (a season is one month, so this resets with each season)
 const LADDER=['base','premium','pro','special','elite'].map(t=>({id:t,t,xp:PACKS[t].xp,n:PACKS[t].n}));   // five packs a month, earned at 9 / 22 / 52 / 125 / 300 XP
@@ -1812,7 +1827,7 @@ function settleEco(){if(SETTLING)return;const d=dKey(NOW()),e=S.eco;if(!e.days)e
   for(const k of keys){const t=e.days[k];delete e.days[k];const ht=htOf(t),fr=ht>0?Math.min(1,t.h/ht):0,h=fr>=ECON.streakMin?1:0,hx=hxpOf(t.h,ht),r=0,j=Math.min(ECON.journalCap,t.j);let sdb=0,sm=0;   // habit XP is the share of the day's habits completed (20 XP for all of them); the streak counts days with at least half done
    
    if(h>0){e.streak=e.sd===dPrev(k)?e.streak+1:1;e.sd=k;sdb=ECON.streakDay;sm=ECON.ms[(e.streak-1)%28+1]||0;   /* the streak bonus cycles every 28 days (7, 14 and 28), so it works in February and pays every month */}
-   let amt=hx+j*ECON.journal+sdb+sm;const txp=hx+j*ECON.journal,dp=txp>=ECON.dplusXp?1:0;if(dp){(S.stock.dplus=S.stock.dplus||[]).push('');note.push('Daily Plus pack earned')}   // 8 or more Taida XP (habits and diary) in a day earns a second, better daily pack
+   let amt=hx+j*ECON.journal+sdb+sm;const txp=hx+j*ECON.journal,dp=txp>=ECON.dplusXp?1:0;if(dp){(S.stock.dplus=S.stock.dplus||[]).push('');note.push('Daily Plus pack earned')}   // 8 or more Taida XP (habits and diary) in a day earns a second daily pack
    if(t.h&&htRaw(t)>=5){const mo=k.slice(0,7);S.pm=S.pm||{};S.pc=S.pc||{};S.pb=S.pb||{};if(t.h>=ht&&t.j>=1)S.pm[mo]=(S.pm[mo]||0)+1;if(fr>=.75)S.pc[mo]=(S.pc[mo]||0)+1;if(fr>=.5)S.pb[mo]=(S.pb[mo]||0)+1}   // monthly Taida packs: days in a month with every habit and a diary entry (Gold), 75% (Silver) or 50% (Bronze)
    e.led.push({d:k,p:d,dp,h:t.h,ht,hx,r,j,th:t.h,tr:t.r,tj:t.j,sb:sdb,sm,st:h>0?e.streak:0,amt,nm:t.nm||null});paid+=amt}
   note.push(...monthlyAward(cut));e.led=e.led.slice(-30);
@@ -2382,7 +2397,7 @@ const ACT={
  view:d=>{const c0=S.inv[d.i],ms=myNextMatches(),bo=ms.length&&c0&&c0.st?pBoost(c0,ms[0]):null;modal(`<div class="big">${flipCard(c0,bo,S.lu.gk===d.i?'GK':S.lu.def.includes(d.i)?'DEF':S.lu.mid.includes(d.i)?'MID':S.lu.att.includes(d.i)?'ATT':undefined)}</div><button class="btn" data-a="close">Close</button>`)},
  allres:()=>allResultsModal(),
  spdone:()=>closeAllModals(),
- setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 1 Jan 19:40 · reward odds</div>`),
+ setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 1 Jan 21:50 · daily plus</div>`),
  rnsave:()=>{const v=($('#rnin').value||'').trim().slice(0,22);if(!v)return;S.name=v;save();if(EMBED){try{const pn=$('#pnin');parent.taidaSet({pn:pn&&pn.value,pc:v})}catch(e){}}closeAllModals();render()},
  mphow:()=>modal(`<div class="mtitle">Monthly packs</div><div class="xhow"><p>Tick your habits through the month to earn one Taida pack. Days count two days after, like your other Taida XP.</p><p><b>All-Star</b>: all your habits and a diary entry, on 28 days.<br><b>Gold</b>: 75% of your habits, on 28 days.<br><b>Silver</b>: 50% of your habits, on 25 days.<br><b>Bronze</b>: 50% of your habits, on 21 days.</p><p>You only ever see the best pack you can still reach. Miss too many days for one and the next takes its place. If even Bronze is out of reach, there is no monthly pack for that month.</p><p>Habits marked N/A drop out of that day, but a day is always measured against at least 5 habits, so ticking 4 of 4 left counts as 80%. You need at least 5 habits set up for a day to count.</p><p>One monthly pack a month. The All-Star pack gives a Taida All-Star card.</p></div><button class="btn" data-a="close">Close</button>`), cardhow:d=>{const ro=!!d.ro,m=d.m?MCACHE[d.m]:null;let c,ms;if(ro&&m){const e=luEntryAt(m.kick),iid=d.g==='gk'?e.lu.gk:e.lu[d.g][d.i];c=snapCard(e.team,iid);ms=[m]}else{const iid=d.g==='gk'?S.lu.gk:S.lu[d.g][d.i];c=S.inv[iid];ms=myNextMatches()}
   const lab=SLOTS.find(s=>s[0]===d.g&&s[1]==+d.i)[2],bo=ms.length&&c.st?pBoost(c,ms[0]):null;modal(cardHowHtml(c,bo,lab,ms[0]))}, cflip:()=>{const f=document.querySelector('#modal .flp');if(!f)return;f.classList.toggle('on');const b=document.querySelector('#modal [data-a="cflip"]');if(b)b.textContent=f.classList.contains('on')?'Show front':'Flip card'}, pkodds:d=>{const k=d.k;if(k==='cr_A'||k==='cr_T'||k==='cr_S'||k==='cr_V'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(CUPRN[r.cup],cupBg(r.cup),packOdds('rw',r))}else if(k==='rwS'||k==='rwL'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(r.k==='s'?'Season Reward':'League Reward',rewardBg(r),packOdds('rw',r))}else oddsModal(PACKS[k]?PACKS[k].n:(CATS[k.slice(3)].n+' pack'),pkBg(k),packOdds(k))}, cardgal:()=>galOpen(), galreg:d=>{GAL.r=d.r;document.querySelectorAll('.grg').forEach(b=>b.classList.toggle('on',b.dataset.r===d.r));const e=document.getElementById('galbody');if(e)e.innerHTML=galHtml()}, xpreport:()=>xpReport(), xpday:d=>modal(xpDayHtml(d.k,d.n)), xpgo:d=>{try{parent.postMessage({td:'go',v:d.v},'*')}catch(e){}}, xphow:()=>modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div>`+xpHowHtml()+`<button class="btn" data-a="close">Done</button>`),
@@ -2543,7 +2558,7 @@ function tdSummary0(){try{processPayments();const m=nextMatch(),r=recentResults(
 window.__TD={setTeam:n=>{n=String(n||'').trim().slice(0,22);if(!n)return false;S.name=n;save();try{render()}catch(x){}return true},setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
  xp:(kind,y,m)=>{try{processPayments()}catch(e){}const h=S.xph||{};if(kind==='month')return h[y+'-'+pad(m+1)]||0;let t=0;for(const k in h)if(k.slice(0,4)===String(y))t+=h[k];return t},ready:true};
 if(EMBED){window.__tdHidden=true;addEventListener('message',e=>{const d=e.data||{};if(d.td==='show'){window.__tdHidden=false;try{render()}catch(x){}}else if(d.td==='hide'){window.__tdHidden=true;WIT.last=null}})}
-if(!EMBED)window.__T={pushLineup,celebrate,celebCheck,ico,flipCard,seasonStats,packIcon,regionCard,logo,aiSeasonStats,dynPull,devAdvance,featured,trainFor,liveMine,witBeat,feedOf,mstate,WIT:()=>WIT,xpReport,stockN,earnPacks,ecoEvent,settleEco,open,packState,pruneLuh,userKicks,snap,gainTD,ensureMonth,placeCard,addCard,reveal,cardHTML,rewardIcon,rollReward,RWP,S:()=>S,ACT,NOW,render,Core,ctx,pBoost,MCACHE};
+if(!EMBED)window.__T={packOdds,packOddsS,pushLineup,celebrate,celebCheck,ico,flipCard,seasonStats,packIcon,regionCard,logo,aiSeasonStats,dynPull,devAdvance,featured,trainFor,liveMine,witBeat,feedOf,mstate,WIT:()=>WIT,xpReport,stockN,earnPacks,ecoEvent,settleEco,open,packState,pruneLuh,userKicks,snap,gainTD,ensureMonth,placeCard,addCard,reveal,cardHTML,rewardIcon,rollReward,RWP,S:()=>S,ACT,NOW,render,Core,ctx,pBoost,MCACHE};
 // ---- How To Taida: screen tips, shown the first time each screen opens (demo-branded, separate from the game's look) ----
 const HTK=EMBED?'taida.ht.v1':'taidles.ht.v1';
 const htS=()=>{try{return JSON.parse(localStorage.getItem(HTK))||{}}catch(e){return{}}};
