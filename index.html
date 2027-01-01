@@ -361,6 +361,7 @@ html.lib .catbar,html.lib .qtbar{background:transparent;backdrop-filter:blur(8px
 #dlg2{display:none;position:fixed;inset:0;background:#0007;z-index:41;align-items:center;justify-content:center;padding:20px}#dlg2.on{display:flex}
 #tdl{position:fixed;inset:0;z-index:9999;background:#121420}#tdl[hidden]{display:none}#tdf{border:0;width:100%;height:100%;display:block}
 .rxpsq{width:52%;aspect-ratio:1/1;margin:2px auto 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#2b3170,#171a3d);color:#fff;border-radius:20px;box-shadow:0 6px 16px #2b317044}.rxpsq b{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1;color:#ffd96b}.rxpsq small{margin-top:6px;color:#cdd3ff;font-size:13px}
+.wchart{height:clamp(118px,15vh,150px)}
 .wcal:not(.sel){height:auto;max-height:clamp(300px,56vh,520px)}.wcal:not(.sel) .wmo{min-height:0}
 .top h1{padding:.08em 0 .2em;margin-bottom:-.16em!important}.top .ttlr h1{line-height:1.25}
 
@@ -869,7 +870,8 @@ const TDLOGO=`<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><li
 const R=id=>S.recipes.find(r=>r.id===id);
 
 
-
+function mv(id,to){let r=null,from='';for(const[k,c]of[['recipes','k'],['lib','l'],['bin','a']]){const i=S[k].findIndex(x=>x.id===id);if(i>-1){r=S[k].splice(i,1)[0];from=c;break}}if(!r)return'';
+ if(to==='k'){if(from==='l')r.fav=false;S.recipes.push(r)}else{S.menu=S.menu.filter(e=>e.rid!==id);(to==='l'?S.lib:S.bin).push(r)}return from}
 const uid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const SEASONS={winter:'Winter',spring:'Spring',summer:'Summer',autumn:'Autumn',xmas:'Christmas'};
 const seasonOf=d=>{const m=d.getMonth();return m<3?'winter':m<6?'spring':m<9?'summer':m<11?'autumn':'xmas'};
@@ -1256,7 +1258,7 @@ mind(){const ed=ui.mEdit,mc=mcSplit(),now=Date.now();
  return pill+sec('Favourites coming up',mc.near)+sec('Coming up',mc.rest)+sec('Holidays',mc.hols)+sec('Past',mc.past)+(ed?`<div class="mr ed"><button class="ibt pl2" data-a="madd" aria-label="Add">${ic('add')}</button><div class="mw"><input type="text" id="mwn" class="hin" placeholder="What are you looking forward to?" value="${esc(ui.mn.w)}" autocomplete="off" name="mw${ui.mk||0}"><input type="datetime-local" id="mtn" class="hin" value="${esc(ui.mn.t)}" autocomplete="off" name="mt${ui.mk||0}"></div></div><button class="btn w hcf" data-a="mconfirm">Confirm</button>`:'')},
 
 recap(){const r=rcData(ui.rc.kind,ui.rc.y,ui.rc.m);return`<div class="rc ${r.kind}">`+(r.kind==='month'?recapMonth(r):recapYear(r))+'</div>'},
-well(){const w=ui.wd,td_=iso(new Date()),days=wdays(),colW=46,wpx=days.length*colW,ym=m=>8+(10-m)/9*70;
+well(){const w=ui.wd,td_=iso(new Date()),days=wdays(),colW=46,wpx=days.length*colW,mv=days.map(d=>S.wd[d]&&S.wd[d].m).filter(x=>x!=null),mlo=mv.length?Math.min(...mv):1,mhi=mv.length?Math.max(...mv):10,mc_=(mlo+mhi)/2,msp=Math.max(mhi-mlo,3),ym=m=>16+(.5-(m-mc_)/msp)*60;
  const pts=days.map((d,i)=>S.wd[d]?{i,m:S.wd[d].m,s:S.wd[d].s,d}:null).filter(Boolean);
  const lines=pts.length>1?`<svg class="wsv" viewBox="0 0 ${wpx} 100" preserveAspectRatio="none" style="width:${wpx}px"><polyline points="${pts.map(p=>((p.i+.5)*colW)+','+ym(p.m)).join(' ')}" fill="none" stroke="var(--mut)" stroke-opacity=".5" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`:'';
  const chart=`<div class="wchart"><div class="wsc" id="wsc"><div class="wsi" style="width:${wpx}px">${lines}${pts.map(p=>`<div class="wdd" style="left:${(p.i+.5)*colW}px;top:${ym(p.m)}%;background:${moodCol(p.m)};border-color:${p.s!=null?socCol(p.s,p.d):'#fff'}"></div>`).join('')}${days.map((d,i)=>`<div class="wxl ${d===td_?'today':''}" style="left:${(i+.5)*colW}px">${d===td_?'today':d.slice(8)+'/'+d.slice(5,7)}</div>`).join('')}</div></div></div>`;
