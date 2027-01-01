@@ -1502,7 +1502,7 @@ const ZST=()=>({app:0,g:0,a:0,cs:0,y:0,r:0});
 // cards for one player in one game: a second yellow counts as a red only (the first yellow still counts as his yellow)
 const cardsOf=(feed,nm)=>{const y=feed.filter(x=>x.type==='yellow'&&x.who===nm).length,r=feed.filter(x=>x.type==='red'&&x.who===nm),sy=r.some(x=>x.kind==='2y')?1:0;return{y:Math.max(0,y-sy),r:r.length}};
 // one pass over a season's finished games: appearances, goals, assists, clean sheets and cards for every player of yours who played
-function seasonAgg(q){const R={};try{seasonResults(q).forEach(m=>{const e=luEntryAt(m.kick);if(!e)return;const L=e.lu,me=m.h===0?'a':'b',res=m.res(),st=Core.stateAt(res,res.end+1),cs=(me==='a'?st.gb:st.ga)===0,feed=res.colour?res.colour().feed.filter(x=>x.side===me):[];
+function seasonAgg(q){const R={};try{seasonResults(q).filter(m=>m.kind!=='T').forEach(m=>{const e=luEntryAt(m.kick);if(!e)return;const L=e.lu,me=m.h===0?'a':'b',res=m.res(),st=Core.stateAt(res,res.end+1),cs=(me==='a'?st.gb:st.ga)===0,feed=res.colour?res.colour().feed.filter(x=>x.side===me):[];
  [['GK',[L.gk]],['DEF',L.def],['MID',L.mid],['ATT',L.att]].forEach(([pos,arr])=>arr.forEach(iid=>{const o=R[iid]=R[iid]||ZST(),nm=IDS[iid].name;o.app++;if(cs&&(pos==='GK'||pos==='DEF'))o.cs++;
   feed.forEach(x=>{if(x.type==='goal'){if(x.who===nm)o.g++;if(x.ast===nm)o.a++}});const cd=cardsOf(feed,nm);o.y+=cd.y;o.r+=cd.r}))})}catch(e){}return R}
 // a player's record for the whole run so far: the seasons already finished (kept in S.pst) plus the one in progress
@@ -1523,7 +1523,7 @@ function flipCard(c,bo,lab,st0){const f=cardHTML(c,bo,lab),id=IDS[c.iid],m=f.mat
  sM=st0||seasonAgg(SEASON())[c.iid]||ZST(),sY=own?seasonStats(c.iid):sM,rk=id.cat==='dyn'?'tai':id.cat,rgc=c.rg&&!c.x,nc=rk==='tai'?CATS.tai.b:rgc?(c.rg==='vol'?'#1a1200':'#fff'):CATS[rk].a,dk=rk==='tai'||rgc,tg=rk==='tai'?['#2ccf8f','#06402d']:rgc?(c.rg==='vol'?['#1a1200','#ffe27a']:['#fff',CATS[c.rg].d]):[CATS[rk].a,rk==='vol'?'#14161f':'#fff'],yr=new Date(Core.seasonStart(W.s)).getFullYear(),mon=new Date(Core.seasonStart(W.s)).toLocaleDateString('en-GB',{month:'long'}),
  row=(ic,l,v)=>`<div class="ksr"><i class="ei ${ic}"></i><span>${l}</span><b>${v}</b></div>`,
  rows=s=>`<div class="kl">${row('app','Appearances',s.app)}${row('g','Goals',s.g)}${row('a','Assists',s.a)}${def?row('cs','Clean sheets',s.cs):''}<div class="ksr two"><i class="ei y"></i><span>Yellow</span><b>${s.y||0}</b><i class="ei r"></i><span>Red</span><b>${s.r||0}</b></div></div>`,
- back=`${m[0]}<div class="in kbk${own&&KVM?' m':''}${own?'':' one'}">${own?`<button class="ktg${dk?' dk':''}" data-a="kview" aria-label="Switch between the year and this month" style="--tg:${tg[0]};--tx:${tg[1]}"><i class="y">Y</i><i class="mo">M</i></button>`:''}<div class="kh">${own?`<span class="vy">${yr}</span><span class="vm">${mon}</span>`:mon}</div><div class="kn">${esc(id.name)}</div><div class="kr">${id.grp==='GK'?'Goalkeeper':id.role}</div>${own?`<div class="vy">${rows(sY)}</div><div class="vm">${rows(sM)}</div>`:rows(sM)}<div class="kmid"><b style="color:${nc}">${id.no}<small>/${rk==='tai'?12:50}</small></b></div>${(c.acq||(S.inv[c.iid]||{}).acq)?`<div class="kacq">Acquired ${new Date((c.acq||S.inv[c.iid].acq)[0]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}<br>${esc((c.acq||S.inv[c.iid].acq)[1])}</div>`:''}<div class="kt">Tap to flip back</div></div></div>`;
+ back=`${m[0]}<div class="in kbk${own&&KVM?' m':''}${own?'':' one'}">${own?`<button class="ktg${dk?' dk':''}" data-a="kview" aria-label="Switch between the year and this month" style="--tg:${tg[0]};--tx:${tg[1]}"><i class="y">Y</i><i class="mo">M</i></button>`:''}<div class="kh">${own?`<span class="vy">${yr}</span><span class="vm">${mon}</span>`:mon}</div><div class="kn">${esc(id.name)}</div><div class="kr">${id.grp==='GK'?'Goalkeeper':id.role}</div>${own?`<div class="vy">${rows(sY)}</div><div class="vm">${rows(sM)}</div>`:rows(sM)}${own?`<div class="kmid"><b style="color:${nc}">${id.no}<small>/${rk==='tai'?12:50}</small></b></div>`:'<div class="kmid"></div>'}${(c.acq||(S.inv[c.iid]||{}).acq)?`<div class="kacq">Acquired ${new Date((c.acq||S.inv[c.iid].acq)[0]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}<br>${esc((c.acq||S.inv[c.iid].acq)[1])}</div>`:''}<div class="kt">Tap to flip back</div></div></div>`;
  return`<div class="flp" data-a="flip"><div class="fin"><div class="ff">${f}</div><div class="fk">${back}</div></div></div>`}
 const mini=(c,lab,bm)=>`<div class="mini${lab?' xi':''}" data-a="view" data-i="${c.iid}">${cardHTML(c,bm&&c.st?pBoost(c,bm):null,lab)}</div>`;
 // ---------- collection & lineup ----------
@@ -1665,8 +1665,9 @@ function luRatingsPanel(m,pre,ws){try{const res=m.res(),trn=m.kind==='T',boost=(
  c=(v,f,l)=>`<div class="lrc"><div class="rc ${f?'f':'h'}" style="${rgrad(v)}"><b>${Math.round(v)}</b></div><small>${l}</small></div>`;
  return`<div class="panel lrp"><div class="lrt">${nmL(H,'l')}<i>vs</i>${nmL(A,'r')}</div><div class="lrr"><div class="lrg">${c(H.R.ovr,1,'OVR')}${c(H.R.attack,0,'ATT')}${c(H.R.mid,0,'MID')}${c(H.R.defence,0,'DEF')}</div><div class="lrg">${c(A.R.defence,0,'DEF')}${c(A.R.mid,0,'MID')}${c(A.R.attack,0,'ATT')}${c(A.R.ovr,1,'OVR')}</div></div></div>`}catch(e){return''}}
 let MT='tl';
-function fullMatch(id){const m=MCACHE[id];if(!m)return;const mine=isMe(m),trn=m.kind==='T';
- const render=()=>{const st=mstate(m);let body;if(MFRm!==m.id){MFR=null;MFRm=m.id}BDG=mine||st.phase==='FT'?badgeMap(m,st):null;
+function fullMatch(id){let m=MCACHE[id];if(!m)return;const mine=isMe(m),trn=m.kind==='T';
+ const render=()=>{if(m.kind==='T'){const n=trainFor(m.id.slice(2));if(n!==m){m=n;MCACHE[m.id]=m}}   // before kick-off the reserve side follows every change to your XI; at kick-off it locks
+  const st=mstate(m);let body;if(MFRm!==m.id){MFR=null;MFRm=m.id}BDG=mine||st.phase==='FT'?badgeMap(m,st):null;
   if(!mine&&MT==='lu'&&m.kind!=='T'){const rs=m.res(),W=CW(),pt=(t,id)=>oppPitchHTML({h:id,a:0,res:()=>({})},false,false,t||Core.aiTeamW(id,W));body=luRatingsPanel(m,false,true)+'<div>'+pt(rs.A,m.h)+'</div><div>'+pt(rs.B,m.a)+'</div>'}
   else if(mine&&MT==='lu'){const pre=st.phase==='pre',ws=Core.weekStart(m.kick)<=NOW();
    if(trn){const e=m._e;body=luRatingsPanel(m,false,true)+pitchHTML(e.lu,i=>snapCard(e.team,i),'tcard',null,null,false,nm(0))+(m._sp?pitchHTML(m._lu2,i=>m._sp[i],'tcard',null,null,true,'Reserves'):oppPitchHTML(m,false,true,m._B))}
@@ -1883,13 +1884,15 @@ function viewPacks(){const bd=dKey(NOW()),X=xpNow();
  return h+'</div>'}
 // ---- training: every day without a game there is a 9am match, your XI v your spare cards (best unpicked XI). Counts for nothing. Only today's can be opened. ----
 const TRN={};
+const trnSig=kick=>{const e=luEntryAt(kick)||S.luh[0];return e.ts+'|'+Object.values(S.inv).filter(c=>!(c.acq&&c.acq[0]>kick)).length};   // the reserve side is picked (Pick best XI on the cards you did not select) from the lineup in place at kick-off and the cards you owned then, so it is rebuilt whenever either changes
+
 function dayEvents(dk){return calEvents(CW()).filter(e=>dKey(e.ts)===dk)}
 const trainOK=t=>(!S.t0||t.kick>=S.t0)&&dKey(t.kick).slice(5)!=='12-25';   // training is at 8am local time every day except Christmas Day   // training games before you joined are not played
-function trainFor(dk){const id='T-'+dk;if(TRN[id])return TRN[id];
+function trainFor(dk){const id='T-'+dk;const old=TRN[id];if(old&&old._sig===trnSig(old.kick))return old;
  const kick=new Date(dk+'T08:00:00').getTime(),e=luEntryAt(kick)||S.luh[0],lu=e.lu,used=new Set([lu.gk,...lu.def,...lu.mid,...lu.att]),spare={};
- Object.values(S.inv).forEach(c=>{if(!used.has(c.iid))spare[c.iid]=c});
+ Object.values(S.inv).forEach(c=>{if(!used.has(c.iid)&&!(c.acq&&c.acq[0]>kick))spare[c.iid]=c});   // the bench is the cards you had at kick-off
  let B;if(Object.keys(spare).length>=11&&Object.values(spare).some(c=>IDS[c.iid].grp==='GK')){B=teamOf(autoXI(spare),spare)}else{const A0=Core.ratings(e.team);B=Core.aiTeam(9999,Math.max(8,Math.round((A0.attack+A0.defence)/2)))}
- const m={id,kind:'T',s:CW().s,h:0,a:-1,kick,_e:e,_B:B,_sp:Object.keys(spare).length>=11&&Object.values(spare).some(c=>IDS[c.iid].grp==='GK')?spare:null,res:()=>m._r||(m._r=Object.assign(Core.play(e.team,B,Core.hash(id),{noCards:1}),{noCards:1}))};if(m._sp)m._lu2=autoXI(spare);return TRN[id]=m}
+ const m={id,kind:'T',s:CW().s,h:0,a:-1,kick,_e:e,_B:B,_sp:Object.keys(spare).length>=11&&Object.values(spare).some(c=>IDS[c.iid].grp==='GK')?spare:null,res:()=>m._r||(m._r=Object.assign(Core.play(e.team,B,Core.hash(id),{noCards:1}),{noCards:1}))};if(m._sp)m._lu2=autoXI(spare);m._sig=trnSig(kick);return TRN[id]=m}
 // ---------- mentality boosts and lineup ----------
 const RSHORT=['R64','R32','R16','QF','SF','Final'];
 const cupRound=m=>ROUNDN[m.round+ROFF(m.nr)],cupRoundS=m=>RSHORT[m.round+ROFF(m.nr)];
@@ -2329,7 +2332,7 @@ function tdSummary0(){try{processPayments();const m=nextMatch(),r=recentResults(
 window.__TD={setTeam:n=>{n=String(n||'').trim().slice(0,22);if(!n)return false;S.name=n;save();try{render()}catch(x){}return true},setClub:n=>{n=String(n||'').trim().slice(0,22);if(!n||S.named)return false;S.name=n;S.named=true;S.askName=false;S.tut=1;save();const e=document.getElementById('namescr');if(e)e.remove();try{render()}catch(x){}return true},ecoEvent:(t,n,d,l,tot)=>{const r=ecoEvent(t,n,d,l,tot);save();return r},summary:tdSummary,
  xp:(kind,y,m)=>{try{processPayments()}catch(e){}const h=S.xph||{};if(kind==='month')return h[y+'-'+pad(m+1)]||0;let t=0;for(const k in h)if(k.slice(0,4)===String(y))t+=h[k];return t},ready:true};
 if(EMBED){window.__tdHidden=true;addEventListener('message',e=>{const d=e.data||{};if(d.td==='show'){window.__tdHidden=false;try{render()}catch(x){}}else if(d.td==='hide'){window.__tdHidden=true;WIT.last=null}})}
-if(!EMBED)window.__T={celebrate,celebCheck,ico,flipCard,seasonStats,packIcon,regionCard,logo,aiSeasonStats,dynPull,devAdvance,featured,trainFor,liveMine,witBeat,feedOf,mstate,WIT:()=>WIT,xpReport,stockN,earnPacks,ecoEvent,settleEco,open,packState,pruneLuh,userKicks,snap,gainTD,ensureMonth,placeCard,addCard,reveal,cardHTML,rewardIcon,rollReward,RWP,S:()=>S,ACT,NOW,render,Core,ctx,pBoost,MCACHE};
+if(!EMBED)window.__T={pushLineup,celebrate,celebCheck,ico,flipCard,seasonStats,packIcon,regionCard,logo,aiSeasonStats,dynPull,devAdvance,featured,trainFor,liveMine,witBeat,feedOf,mstate,WIT:()=>WIT,xpReport,stockN,earnPacks,ecoEvent,settleEco,open,packState,pruneLuh,userKicks,snap,gainTD,ensureMonth,placeCard,addCard,reveal,cardHTML,rewardIcon,rollReward,RWP,S:()=>S,ACT,NOW,render,Core,ctx,pBoost,MCACHE};
 // ---- How To Taida: screen tips, shown the first time each screen opens (demo-branded, separate from the game's look) ----
 const HTK=EMBED?'taida.ht.v1':'taidles.ht.v1';
 const htS=()=>{try{return JSON.parse(localStorage.getItem(HTK))||{}}catch(e){return{}}};
