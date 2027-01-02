@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#f3f7f4">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Taida</title>
+<title>Taida</title><script id="rst">try{var r=localStorage.getItem('taida.restore');if(r){var q=JSON.parse(r),o=q.ls;if(q.clear){var ks=[];for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(function(k){if(/^taid/.test(k))localStorage.removeItem(k)})}localStorage.removeItem('taida.restore');for(var k in o)if(/^taid/.test(k))localStorage.setItem(k,o[k]);try{indexedDB.deleteDatabase('taida')}catch(e){}}}catch(e){try{localStorage.removeItem('taida.restore')}catch(_){}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@700;800&family=Lora:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <!--
 Internal name: Taida (the all-encompassing daily app). The name is deliberately never shown in the UI.
@@ -457,7 +457,7 @@ html .wd.w-ht{background:linear-gradient(135deg,#171b3b,#0d1024)!important;color
 </style></head><body>
 <div id="app"><div class="top" id="top"></div><div id="main"></div></div>
 <div id="tdl" hidden><iframe id="tdf" title="Taidles" src="taidles.html"></iframe></div>
-<div id="toast"></div><div id="dlg"></div><input type="file" id="bkf" accept=".json,application/json" hidden>
+<div id="toast"></div><div id="dlg"></div><input type="file" id="bkf" hidden>
 <script>
 /* howto engine */
 /* How To Taida: demo-branded tutorial engine. Own colours, own type, separate from every Taida theme so you always know you are in a demo. */
@@ -691,13 +691,13 @@ function bk_(){A._bk()}
 function welcome(edit){
  if(!edit&&S.pn)return;if($('#wel'))return;
  const d=document.createElement('div');d.id='wel';d.setAttribute('role','dialog');
- d.innerHTML=`<div class="wlc"><div class="wll">${ic('check')}</div><h2>${edit?'Your name':'Welcome to Taida'}</h2><p>${edit?'This is the name Taida greets you with.':'Two quick things and you are set up.'}</p><label for="weln">What should we call you?</label><input id="weln" maxlength="24" autocomplete="given-name" value="${esc(S.pn||'')}" placeholder="Your name">${edit?'':`<label for="welc">Name your football club</label><input id="welc" maxlength="22" autocomplete="off" value="${esc(S.pc||'')}" placeholder="Club name">`}<div class="wlb">${edit?'<button class="g" id="welx" type="button">Cancel</button>':''}<button id="wels" type="button" disabled>${edit?'Save':'Let\u2019s go'}</button></div></div>`;
+ d.innerHTML=`<div class="wlc"><div class="wll">${ic('check')}</div><h2>${edit?'Your name':'Welcome to Taida'}</h2><p>${edit?'This is the name Taida greets you with.':'Two quick things and you are set up.'}</p><label for="weln">What should we call you?</label><input id="weln" maxlength="24" autocomplete="given-name" value="${esc(S.pn||'')}" placeholder="Your name">${edit?'':`<label for="welc">Name your football club</label><input id="welc" maxlength="22" autocomplete="off" value="${esc(S.pc||'')}" placeholder="Club name">`}<div class="wlb">${edit?'<button class="g" id="welx" type="button">Cancel</button>':''}<button id="wels" type="button" disabled>${edit?'Save':'Let\u2019s go'}</button></div>${edit?'':'<div class="wlb" style="margin-top:10px"><button class="g" id="welimp" type="button" style="flex:1">Import save</button></div>'}</div>`;
  document.body.appendChild(d);
  const n=d.querySelector('#weln'),c=d.querySelector('#welc'),b=d.querySelector('#wels');
  const ok=()=>{b.disabled=!(n.value.trim()&&(edit||c.value.trim()))};
  const go=()=>{ok();if(b.disabled)return;S.pn=n.value.trim().slice(0,24);if(!edit)S.pc=c.value.trim().slice(0,22);delete S._fresh;save();d.remove();tdClub();render()};
  [n,c].forEach(x=>x&&x.addEventListener('input',ok));[n,c].forEach(x=>x&&x.addEventListener('keydown',e=>{if(e.key==='Enter'){if(x===n&&c&&!c.value.trim())c.focus();else go()}}));
- b.onclick=go;const x=d.querySelector('#welx');if(x)x.onclick=()=>d.remove();ok();setTimeout(()=>n.focus(),80)}
+ b.onclick=go;const im=d.querySelector('#welimp');if(im)im.onclick=()=>$('#bkf').click();const x=d.querySelector('#welx');if(x)x.onclick=()=>d.remove();ok();setTimeout(()=>n.focus(),80)}
 (function(){const f=document.getElementById('tdf');if(f)f.addEventListener('load',()=>setTimeout(tdClub,300))})();
 
 /* ---------------- the science behind each screen ---------------- */
@@ -1404,7 +1404,7 @@ _rm:0,
 _rm:0,
 _rm:0,
 _rm:0,
-setg:()=>settingsOpen(),bk:()=>bk_(),_bk:()=>{const d=$('#dlg');d.innerHTML=`<div class="mod"><p>Backup and restore</p><p style="font-size:14px;color:var(--mut)">Export saves everything (habits, Mind Cast, Wellbeing Diary and your Taidles club) to a file. Import loads a saved file back in.</p><div class="acts"><button class="btn t" data-r="x">Export</button><button class="btn t" data-r="i">Import</button></div><div class="acts" style="margin-top:8px"><button class="btn e" data-r="0">Close</button></div></div>`;d.className='on';
+setg:()=>settingsOpen(),bk:()=>bk_(),_bk:()=>{const d=$('#dlg');d.innerHTML=`<div class="mod"><p>Backup and restore</p><p style="font-size:14px;color:var(--mut)">Export saves everything (habits, Mind Cast, Wellbeing Diary and your whole Taidles club) as one file. Import puts the app back exactly as it was when you exported, even on a new install.</p><div class="acts"><button class="btn t" data-r="x">Export</button><button class="btn t" data-r="i">Import</button></div><div class="acts" style="margin-top:8px"><button class="btn e" data-r="0">Close</button></div></div>`;d.className='on';
  d.onclick=e=>{const b=e.target.closest('[data-r]');if(b&&b.dataset.r==='x')return bkExport();if(b&&b.dataset.r==='i')return $('#bkf').click();if(b||e.target===d)d.className=''}},
 _rm:0,
 _rm:0,
@@ -1458,9 +1458,27 @@ document.addEventListener('input',ev=>{const t=ev.target;
  else if(t.id==='mtn'){ui.mn.t=t.value}
  else if(t.dataset.mw){const x=S.mc.find(y=>y.id===t.dataset.mw);if(x){x.what=t.value;save()}}
 });
-function bkExport(){const b=new Blob([JSON.stringify({...S,td:localStorage.getItem('taidles.v1')||null})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KeepKitchen-backup-'+td()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup saved to your downloads')}
+
+let bkBusy=0;
+function bkExport(){if(bkBusy)return;bkBusy=1;setTimeout(()=>{bkBusy=0},2000);
+ try{save()}catch(e){}
+ const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^taid/.test(k)&&k!=='taida.restore')ls[k]=localStorage.getItem(k)}}catch(e){}
+ try{const api=tdApi();if(api&&api.flush){const m=api.flush();if(m)ls['taidles.v1']=m;else{const v=localStorage.getItem('taidles.v1');if(v)ls['taidles.v1']=v}}}catch(e){}
+ const b=new Blob([JSON.stringify({app:'taida',fmt:2,saved:new Date().toISOString(),ls})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Taida-save-'+td()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Saved as one file in your downloads')}
+async function bkImport(f){
+ let d;try{d=JSON.parse(await f.text())}catch(e){return bkBad()}
+ let ls=null,clear=false;
+ if(d&&d.app==='taida'&&d.ls&&typeof d.ls==='object'){ls={};clear=true;for(const k in d.ls)if(typeof d.ls[k]==='string'&&/^taid/.test(k)&&k!=='taida.restore')ls[k]=d.ls[k]}
+ else if(isT(d)){ls={};const t2=d.td;delete d.td;ls['taida.v1']=JSON.stringify(d);if(typeof t2==='string')ls['taidles.v1']=t2}
+ if(!ls||!(ls['taida.v1']||ls['taidles.v1']))return bkBad();
+ for(const k of ['taida.v1','taidles.v1','taida.ht.v1'])if(ls[k]!==undefined){try{const j=JSON.parse(ls[k]);if(!j||typeof j!=='object')throw 0}catch(e){return bkBad()}}
+ if(ls['taida.v1']){const j=JSON.parse(ls['taida.v1']);if(!(Array.isArray(j.hb)||Array.isArray(j.mc)||(j.wd&&typeof j.wd==='object')))return bkBad()}
+ if(!$('#wel')){$('#dlg').className='';if(!await ask('Replace everything in the app with this save?','Restore'))return}
+ window.__wiped=1;S._fresh=1;
+ try{localStorage.setItem('taida.restore',JSON.stringify({clear,ls}))}catch(e){window.__wiped=0;delete S._fresh;return note('Could not restore','This device has no room left for the save.')}
+ location.reload()}
 document.addEventListener('change',async ev=>{if(ev.target.dataset&&ev.target.dataset.mt){const x=S.mc.find(y=>y.id===ev.target.dataset.mt);if(x){x.when=ev.target.value;save();render()}return}if(ev.target.id==='mtn'){ui.mn.t=ev.target.value;return}if(ev.target.id!=='bkf')return;const f=ev.target.files[0];ev.target.value='';if(!f)return;
- try{const d=JSON.parse(await f.text());if(!isT(d))throw 0;$('#dlg').className='';if(await ask('Replace everything in the app with this backup?','Restore')){S=fixS(d);delete S._fresh;V='dash';ch=null;save();if(d.td){try{localStorage.setItem('taidles.v1',d.td);$('#tdf').contentWindow.location.reload()}catch(e){}}render();toast('Backup restored')}}catch(e){bkBad()}});
+ await bkImport(f)});
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('resize',()=>{if(V==='dash')render()});
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.id==='wsc')ui.wsl=t.scrollLeft;if(t&&t.id==='wcal')ui.wcs=t.scrollTop},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();idbSet(S)}});

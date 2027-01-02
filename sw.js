@@ -1,6 +1,6 @@
 // Network-first: always loads the newest version when online, falls back to the saved copy offline.
 // Your data lives in the browser's own storage, so updating files never wipes it.
-const C='taida-v7';
+const C='taida-v8';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','taidles.html','manifest.json','icon-192.png','icon-512.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
