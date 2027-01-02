@@ -680,6 +680,40 @@ b.cs2{position:absolute;width:14px;height:14px;z-index:1;background:var(--c);cli
 /* season numeral above the region circle */
 .card .gp{flex-direction:column;align-items:center;gap:1px}.card .sno{font:900 11px/1 inherit;font-family:inherit;letter-spacing:.4px;color:#14161f;text-align:center;pointer-events:none;padding:0 1px}.card:is(.mp,.rwc,.tai,.rgp) .sno{color:#fff}
 .elu{margin-top:10px;background:#fff;color:#14161f;border-radius:14px;padding:11px;text-align:center;font-weight:900;font-size:15px}
+
+/* shimmer: one per card type (same on every variant), tinted with the type's core colour */
+.card.card.card:is(.mp,.rw,.rwc,.rwf,.rgp,.tai) .in::after{background:linear-gradient(var(--sa,115deg),transparent calc(50% - var(--sw,12%)),color-mix(in srgb,var(--k,#fff) 50%,transparent) calc(50% - var(--sw,12%)/2),color-mix(in srgb,var(--k,#fff) 72%,#fff) 50%,color-mix(in srgb,var(--k,#fff) 50%,transparent) calc(50% + var(--sw,12%)/2),transparent calc(50% + var(--sw,12%)));background-size:var(--ss,250% 100%);opacity:.5}
+.card.tai{--k:#2ccf8f}
+.card.mp-gold{--k:#e3a71c}.card.mp-silver{--k:#9fb0cc}.card.mp-bronze{--k:#c4763c}
+.card.rgp{--k:var(--c)}
+.card:is(.rw,.rwf,.rwc){--k:color-mix(in srgb,var(--rc1) 50%,var(--rc2))}
+.card.rd1:is(.rws,.rwfs){--sn:shine;--sa:112deg;--sw:11%;--sd:3.7s;--sl:0s;--ss:250% 100%}
+.card.rd1:is(.rwl,.rwfl){--sn:shineV;--sa:180deg;--sw:14%;--sd:3.4s;--sl:0.7s;--ss:100% 250%}
+.card.rd2:is(.rws,.rwfs){--sn:shineV;--sa:180deg;--sw:12%;--sd:4.2s;--sl:0.4s;--ss:100% 250%}
+.card.rd2:is(.rwl,.rwfl){--sn:shineR;--sa:106deg;--sw:11%;--sd:4.0s;--sl:0s;--ss:250% 100%}
+.card.rd3:is(.rws,.rwfs){--sn:shineR;--sa:100deg;--sw:14%;--sd:3.2s;--sl:0.8s;--ss:250% 100%}
+.card.rd3:is(.rwl,.rwfl){--sn:shineVR;--sa:180deg;--sw:12%;--sd:3.6s;--sl:1s;--ss:100% 250%}
+.card.rd4:is(.rws,.rwfs){--sn:shineVR;--sa:180deg;--sw:10%;--sd:4.6s;--sl:0.2s;--ss:100% 250%}
+.card.rd4:is(.rwl,.rwfl){--sn:shine;--sa:122deg;--sw:13%;--sd:3.1s;--sl:0.5s;--ss:250% 100%}
+.card.rd5:is(.rws,.rwfs){--sn:shine;--sa:128deg;--sw:16%;--sd:3.9s;--sl:1.1s;--ss:250% 100%}
+.card.rd5:is(.rwl,.rwfl){--sn:shineR;--sa:92deg;--sw:10%;--sd:4.4s;--sl:1.2s;--ss:250% 100%}
+.card.rd6:is(.rws,.rwfs){--sn:shineR;--sa:118deg;--sw:9%;--sd:2.8s;--sl:0.6s;--ss:250% 100%}
+.card.rd6:is(.rwl,.rwfl){--sn:shineV;--sa:180deg;--sw:16%;--sd:4.0s;--sl:0.2s;--ss:100% 250%}
+.card.rd7:is(.rws,.rwfs){--sn:shineV;--sa:180deg;--sw:15%;--sd:3.5s;--sl:1.4s;--ss:100% 250%}
+.card.rd7:is(.rwl,.rwfl){--sn:shine;--sa:108deg;--sw:9%;--sd:3.3s;--sl:0.9s;--ss:250% 100%}
+.card.rd8:is(.rws,.rwfs){--sn:shine;--sa:96deg;--sw:12%;--sd:4.8s;--sl:0.3s;--ss:250% 100%}
+.card.rd8:is(.rwl,.rwfl){--sn:shineVR;--sa:180deg;--sw:11%;--sd:2.9s;--sl:0s;--ss:100% 250%}
+.card.rd9:is(.rws,.rwfs){--sn:shineVR;--sa:180deg;--sw:13%;--sd:3.0s;--sl:0.9s;--ss:100% 250%}
+.card.rd9:is(.rwl,.rwfl){--sn:shine;--sa:140deg;--sw:14%;--sd:4.6s;--sl:0.6s;--ss:250% 100%}
+.card.rd10:is(.rws,.rwfs){--sn:shineR;--sa:134deg;--sw:10%;--sd:4.1s;--sl:1.6s;--ss:250% 100%}
+.card.rd10:is(.rwl,.rwfl){--sn:shineV;--sa:180deg;--sw:12%;--sd:3.8s;--sl:1.3s;--ss:100% 250%}
+.card.cupA.cwn{--sn:shineV;--sa:180deg;--sw:13%;--sd:3.6s;--sl:0.5s;--ss:100% 250%}
+.card.cupT.cwn{--sn:shineVR;--sa:180deg;--sw:10%;--sd:3.1s;--sl:0s;--ss:100% 250%}
+.card.cupS.cwn{--sn:shine;--sa:60deg;--sw:20%;--sd:2.6s;--sl:0.9s;--ss:250% 100%}
+.card.cupV.cwn{--sn:shineR;--sa:150deg;--sw:8%;--sd:5s;--sl:0.2s;--ss:250% 100%}
+.card.rwfl.xd:not(.tai){background:repeating-linear-gradient(135deg,var(--tone) 0 9px,var(--rc1) 9px 18px)!important;background-size:100% 100%!important;animation:none!important}
+.card.rwfl.xs:not(.tai){background:repeating-linear-gradient(135deg,var(--tone) 0 9px,var(--rc2) 9px 18px)!important;background-size:100% 100%!important;animation:none!important}
+#modal .gst,#modal .gstrip{isolation:isolate;position:relative;z-index:0}
 </style></head><body>
 <div id="app"></div><div id="modal"></div><div id="toast"></div>
 <script>
@@ -1410,7 +1444,7 @@ const lsGet=()=>{try{return localStorage.getItem(KEY)}catch(e){return MEM}},lsSe
 const teamOf=(lu,inv)=>({gk:Core.toPlayer(inv[lu.gk]),def:lu.def.map(i=>Core.toPlayer(inv[i])),mid:lu.mid.map(i=>Core.toPlayer(inv[i])),att:lu.att.map(i=>Core.toPlayer(inv[i]))});
 function autoXI(inv){const cs=Object.values(inv),gk=cs.filter(c=>IDS[c.iid].grp==='GK').sort((a,b)=>b.ovr-a.ovr),out=cs.filter(c=>IDS[c.iid].grp!=='GK'),used=new Set(),take=(n,k)=>{const l=out.filter(c=>!used.has(c.iid)).sort((a,b)=>b.st[k]-a.st[k]).slice(0,n);l.forEach(c=>used.add(c.iid));return l.map(c=>c.iid)};
  const att=take(2,0),def=take(4,2),mid=take(4,1);return{gk:gk[0].iid,def,mid,att}}
-function starter(ud,reg){const inv={},pk=Core.starterPack(Date.now()%100000+7,ud,reg);pk.forEach(c=>{c.acq=[Date.now(),'Starter pack'];inv[c.iid]=c});const lu=autoXI(inv);return{inv,lu,spl:pk.map(c=>c.iid),luh:[{ts:0,team:teamOf(lu,inv),lu:JSON.parse(JSON.stringify(lu))}]}}
+function starter(ud,reg){const inv={},pk=Core.starterPack(Date.now()%100000+7,ud,reg);pk.forEach(c=>{c.acq=[Date.now(),'Starter pack',1];inv[c.iid]=c});const lu=autoXI(inv);return{inv,lu,spl:pk.map(c=>c.iid),luh:[{ts:0,team:teamOf(lu,inv),lu:JSON.parse(JSON.stringify(lu))}]}}
 function init(){const sp=Core.spec0(0,1,'r'+Date.now(),Core.startDiv(Date.now())),st=starter(sp.ud);return{t0:Date.now(),name:'Sleepy Bean FC',xp:null,got:null,mh:[],inv:st.inv,lu:st.lu,luh:st.luh,spl:st.spl,sp:true,pickReg:true,unl:false,eco:{days:{},led:[],sd:'',streak:0},stock:{base:[],premium:[],pro:[],special:[]},rw:[],packs:{base:null,special:null},paid:{},off:0,tab:'today',lt:'table',vd:null,worlds:[sp],hist:[],sdone:0,run0:0,runs:[],sv:2}}
 // ---- compact saves: lineup history stores only the 11 cards' numbers (no names, no repeated ids), and is pruned to the records that matter ----
 const flat=lu=>[lu.gk,...lu.def,...lu.mid,...lu.att];
@@ -1621,7 +1655,7 @@ function rwDecorate(h,c,t,tn){const{k,d}=c.rw,cp=k==='c',P=cp?(c.rw.win?['#ffe27
  const lab=cp?CUPLAB[c.rw.cup]+(c.rw.win?' Winner':' Reward'):Core.divName(d);
  const keep=c.x||IDS[c.iid].cat==='dyn';   // Dynamo, Statico and identity cards keep their own frame and only gain the reward label and division badge
  const vars=`style="--rbg:${bg};--rc1:${P[0]};--rc2:${P[1]};--rc3:${P[2]};--c:`;
- return(cp?h.replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} rw rwc${c.rw.win?' cwn':''} cup${c.rw.cup}" data-d="${d}"`).replace('style="--c:',`style="--rbg:${bg};--rc1:${P[0]};--rc2:${P[1]};--rc3:${P[2]};--pat:${CUPPAT(c.rw.cup,CUPLOGO[c.rw.cup])};--patg:${CUPPAT(c.rw.cup,c.rw.win?'#2ccf8f33':'#2ccf8f24')};--c:`):keep?h.replace('class="card ',`class="card rwf rwf${k} rp${pres} `).replace('style="--c:',vars):h.replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} rw rw${k} rp${pres}${vr?' rwv':''}" data-d="${d}"`).replace('style="--c:',`style="--rbg:${bg};--rc1:${P[0]};--rc2:${P[1]};--rc3:${P[2]};--c:`))
+ return(cp?h.replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} rw rwc${c.rw.win?' cwn':''} cup${c.rw.cup}" data-d="${d}"`).replace('style="--c:',`style="--rbg:${bg};--rc1:${P[0]};--rc2:${P[1]};--rc3:${P[2]};--pat:${CUPPAT(c.rw.cup,CUPLOGO[c.rw.cup])};--patg:${CUPPAT(c.rw.cup,c.rw.win?'#2ccf8f33':'#2ccf8f24')};--c:`):keep?h.replace('class="card ',`class="card rwf rwf${k} rd${d} rp${pres} `).replace('style="--c:',vars):h.replace(/class="card ([^"]*)"/,(m,s)=>`class="card ${s} rw rw${k} rd${d} rp${pres}${vr?' rwv':''}" data-d="${d}"`).replace('style="--c:',`style="--rbg:${bg};--rc1:${P[0]};--rc2:${P[1]};--rc3:${P[2]};--c:`))
   .replace(/<div class="tier">[^<]*<\/div>/,`<div class="tier rwt"${lab.length>20?' style="font-size:8.5px"':lab.length>15?' style="font-size:9.5px"':''}>${lab}</div>`).replace('<div class="gp">','<div class="gp">')}
 // mentality meter: fills with a red-to-green gradient according to how much of their maximum boost the player got for this match
 function mntMeter(bo){const mx=bo?bo.max-(bo.hr||0):0,f=bo&&mx>0?(bo.kind==='full'||bo.kind==='dyn'?1:bo.kind==='none'?0:Math.max(0,Math.min(1,(bo.b-(bo.hr||0))/mx))):0;   // the bar is the mentality roll alone: full against a region the card is strong against, empty against one it is weak against, a random share otherwise. The +2/+3 home-region bonus never moves it
@@ -1678,7 +1712,7 @@ function flipCard(c,bo,lab,st0){const f=cardHTML(c,bo,lab),id=IDS[c.iid],m=f.mat
  sM=st0||seasonAgg(SEASON())[c.iid]||ZST(),sY=own?seasonStats(c.iid):sM,rk=id.cat==='dyn'?'tai':id.cat,rgc=c.rg&&!c.x,nc=rk==='tai'?CATS.tai.b:rgc?(c.rg==='vol'?'#1a1200':'#fff'):CATS[rk].a,dk=rk==='tai'||rgc,tg=rk==='tai'?['#2ccf8f','#06402d']:rgc?(c.rg==='vol'?['#1a1200','#ffe27a']:['#fff',CATS[c.rg].d]):[CATS[rk].a,rk==='vol'?'#14161f':'#fff'],yr=new Date(Core.seasonStart(W.s)).getFullYear(),mon=new Date(Core.seasonStart(W.s)).toLocaleDateString('en-GB',{month:'long'}),
  row=(ic,l,v)=>`<div class="ksr"><i class="ei ${ic}"></i><span>${l}</span><b>${v}</b></div>`,
  rows=s=>`<div class="kl">${row('app','Appearances',s.app)}${row('g','Goals',s.g)}${row('a','Assists',s.a)}${def?row('cs','Clean sheets',s.cs):''}<div class="ksr two"><i class="ei y"></i><span>Yellow</span><b>${s.y||0}</b><i class="ei r"></i><span>Red</span><b>${s.r||0}</b></div></div>`,
- back=`${m[0]}<div class="in kbk${own&&KVM?' m':''}${own?'':' one'}">${own?`<button class="ktg${dk?' dk':''}" data-a="kview" aria-label="Switch between the year and this month" style="--tg:${tg[0]};--tx:${tg[1]}"><i class="y">Y</i><i class="mo">M</i></button>`:''}<div class="kh">${own?`<span class="vy">${yr}</span><span class="vm">${mon}</span>`:mon}</div><div class="kn">${esc(id.name)}</div><div class="kr">${id.grp==='GK'?'Goalkeeper':id.role}</div>${own?`<div class="vy">${rows(sY)}</div><div class="vm">${rows(sM)}</div>`:rows(sM)}${own?`<div class="kmid"><b style="color:${nc}">${id.no}<small>/${rk==='tai'?12:50}</small></b></div>`:'<div class="kmid"></div>'}${(c.acq||(S.inv[c.iid]||{}).acq)?`<div class="kacq">Acquired ${new Date((c.acq||S.inv[c.iid].acq)[0]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}<br>${esc((c.acq||S.inv[c.iid].acq)[1])}</div>`:''}<div class="kt">Tap to flip back</div></div></div>`;
+ back=`${m[0]}<div class="in kbk${own&&KVM?' m':''}${own?'':' one'}">${own?`<button class="ktg${dk?' dk':''}" data-a="kview" aria-label="Switch between the year and this month" style="--tg:${tg[0]};--tx:${tg[1]}"><i class="y">Y</i><i class="mo">M</i></button>`:''}<div class="kh">${own?`<span class="vy">${yr}</span><span class="vm">${mon}</span>`:mon}</div><div class="kn">${esc(id.name)}</div><div class="kr">${id.grp==='GK'?'Goalkeeper':id.role}</div>${own?`<div class="vy">${rows(sY)}</div><div class="vm">${rows(sM)}</div>`:rows(sM)}${own?`<div class="kmid"><b style="color:${nc}">${id.no}<small>/${rk==='tai'?12:50}</small></b></div>`:'<div class="kmid"></div>'}${(c.acq||(S.inv[c.iid]||{}).acq)?`<div class="kacq">Acquired ${new Date((c.acq||S.inv[c.iid].acq)[0]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}<br>${esc((c.acq||S.inv[c.iid].acq)[1])}<br>Season ${(c.acq||S.inv[c.iid].acq)[2]||1}</div>`:''}<div class="kt">Tap to flip back</div></div></div>`;
  return`<div class="flp" data-a="flip"><div class="fin"><div class="ff">${f}</div><div class="fk">${back}</div></div></div>`}
 const mini=(c,lab,bm)=>`<div class="mini${lab?' xi':''}" data-a="view" data-i="${c.iid}">${cardHTML(c,bm&&c.st?pBoost(c,bm):null,lab)}</div>`;
 // ---------- collection & lineup ----------
@@ -1694,7 +1728,7 @@ function pruneLuh(force){if(!force&&S.luh.length<=12)return;const ks=userKicks()
  S.luh.forEach((e,i)=>{if(!keep.has(i))return;if(out.length&&sig(out[out.length-1])===sig(e))return;out.push(e)});
  S.luh=out;MCACHE_CLEAR();WC={}}
 let PENDING=null;
-function addCard(c,label){const old=S.inv[c.iid];let res;PENDING=null;if(label)c.acq=[NOW(),label];   // when and from what pack this version of the card arrived
+function addCard(c,label){const old=S.inv[c.iid];let res;PENDING=null;if(label)c.acq=[NOW(),label,Math.max(1,SEASON()-(S.run0||0)+1)];   // when and from what pack this version of the card arrived
  if(old&&old.rw&&!c.rw&&!c.mp)c.rw=Object.assign({},old.rw);else if(old&&old.mp&&!c.mp&&!c.rw)c.mp=old.mp;   // a season-end reward card keeps its reward theme when a stronger copy replaces it
  if(IDS[c.iid].cat==='dyn'){S.dgot=S.dgot||[];if(!S.dgot.includes(c.iid))S.dgot.push(c.iid)}
  if(!old){if(c.x==='s'){PENDING=c;res={kind:'choice',fresh:true}}else{S.inv[c.iid]=c;res={kind:'new'}}}
@@ -2303,7 +2337,7 @@ function galHtml(){const reg=GAL.r||myReg();GAL.r=reg;
  const K=[['','Regular'],['plus','Region Plus'],['dyn','Dynamo'],['minus','Region Minus'],['sta','Statico'],['tai','Taida All-Star']];
  const strip=(title,rw,mp,rk,o,KK)=>`<div class="gtt">${title}</div><div class="gst">${(KK||K).map(([k,l,o2])=>`<div class="gci"><div class="gcw" data-a="galcard" data-k="${k||'n'}" data-row="${rk}" data-t="${esc(title)}"${o2?` data-o="${o2}"`:''}>${galCard(reg,k,rw,mp,Object.assign({},o,o2?{ovr:+o2,keepTier:1}:{}))}</div><small>${l}</small></div>`).join('')}</div>`;
  let h='';
- h+=strip('Standard card',null,null,'std');h+=strip('Goalkeeper card',null,null,'gk',{gk:1});h+=strip('Rarity',null,null,'std',null,[['','Common',30],['','Rare',60],['','Epic',75],['','Legendary',87],['','Mythic',95]]);h+=strip('Region Star card',null,null,'rg',{rg:1,keepTier:1},[['','Region Star']]);
+ h+=strip('Standard card',null,null,'std');h+=strip('Region Star card',null,null,'rg',{rg:1,keepTier:1},[['','Region Star']]);
  h+=['gold','silver','bronze'].map(m=>strip(MPN[m],null,m,'mp:'+m)).join('');
  const rs=galCard(reg,'',null);
  h+=[1,2,3,4,5,6,7,8].map(d=>strip(dn(d)+' Season Reward',{k:'s',d},null,'s:'+d)).join('');
@@ -2531,7 +2565,7 @@ const ACT={
  view:d=>{const c0=S.inv[d.i],ms=myNextMatches(),bo=ms.length&&c0&&c0.st?pBoost(c0,ms[0]):null;modal(`<div class="big">${flipCard(c0,bo,S.lu.gk===d.i?'GK':S.lu.def.includes(d.i)?'DEF':S.lu.mid.includes(d.i)?'MID':S.lu.att.includes(d.i)?'ATT':undefined)}</div><button class="btn" data-a="close">Close</button>`)},
  allres:()=>allResultsModal(),
  spdone:()=>closeAllModals(),
- setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 2 Jan 20:10 · ranges, numerals</div>`),
+ setopen:()=>modal(`<div class="mh">Settings</div>${EMBED?`<div class="sub" style="margin:8px 0 6px">Your name</div><input class="inp" id="pnin" maxlength="24" value="${esc((()=>{try{return parent.taidaName()}catch(e){return''}})())}" placeholder="Your name" autocomplete="off">`:''}<div class="sub" style="margin:8px 0 6px">Club name</div><input class="inp" id="rnin" maxlength="22" value="${esc(S.name)}" placeholder="Club name" autocomplete="off"><button class="btn" data-a="rnsave" style="margin-top:12px">Save</button><button class="btn s ghost" data-a="spdone">Cancel</button><div class="sub" style="margin-top:14px;opacity:.5;text-align:center">Build 2 Jan 21:00 · shimmer by type</div>`),
  rnsave:()=>{const v=($('#rnin').value||'').trim().slice(0,22);if(!v)return;S.name=v;save();if(EMBED){try{const pn=$('#pnin');parent.taidaSet({pn:pn&&pn.value,pc:v})}catch(e){}}closeAllModals();render()},
  mphow:()=>modal(`<div class="mtitle">Monthly packs</div><div class="xhow"><p>Tick your habits through the month to earn one Taida pack. Days count two days after, like your other Taida XP.</p><p><b>All-Star</b>: all your habits and a diary entry, on 28 days.<br><b>Gold</b>: 75% of your habits, on 28 days.<br><b>Silver</b>: 50% of your habits, on 25 days.<br><b>Bronze</b>: 50% of your habits, on 21 days.</p><p>You only ever see the best pack you can still reach. Miss too many days for one and the next takes its place. If even Bronze is out of reach, there is no monthly pack for that month.</p><p>Habits marked N/A drop out of that day, but a day is always measured against at least 5 habits, so ticking 4 of 4 left counts as 80%. You need at least 5 habits set up for a day to count.</p><p>One monthly pack a month. The All-Star pack gives a Taida All-Star card.</p></div><button class="btn" data-a="close">Close</button>`), cardhow:d=>{const ro=!!d.ro,m=d.m?MCACHE[d.m]:null;let c,ms;if(ro&&m){const e=luEntryAt(m.kick),iid=d.g==='gk'?e.lu.gk:e.lu[d.g][d.i];c=snapCard(e.team,iid);ms=[m]}else{const iid=d.g==='gk'?S.lu.gk:S.lu[d.g][d.i];c=S.inv[iid];ms=myNextMatches()}
   const lab=SLOTS.find(s=>s[0]===d.g&&s[1]==+d.i)[2],bo=ms.length&&c.st?pBoost(c,ms[0]):null;modal(cardHowHtml(c,bo,lab,ms[0]))}, cflip:()=>{const f=document.querySelector('#modal .flp');if(!f)return;f.classList.toggle('on');const b=document.querySelector('#modal [data-a="cflip"]');if(b)b.textContent=f.classList.contains('on')?'Show front':'Flip card'}, pkodds:d=>{const k=d.k;if(k==='cr_A'||k==='cr_T'||k==='cr_S'||k==='cr_V'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(CUPRN[r.cup],cupBg(r.cup),packOdds('rw',r))}else if(k==='rwS'||k==='rwL'){const r=(S.rw||[]).find(x=>x.id===d.id);if(!r)return;oddsModal(r.k==='s'?'Season Reward':'League Reward',rewardBg(r),packOdds('rw',r))}else oddsModal(PACKS[k]?PACKS[k].n:(CATS[k.slice(3)].n+' pack'),pkBg(k),packOdds(k))}, cardgal:()=>galOpen(), galtab:d=>{GAL.t=d.t;galOpen()}, plodds:d=>plOdds(d.key), galcard:d=>galCardInfo(d), galreg:d=>{GAL.r=d.r;document.querySelectorAll('.grg').forEach(b=>b.classList.toggle('on',b.dataset.r===d.r));const e=document.getElementById('galbody');if(e)e.innerHTML=galHtml()}, xpreport:()=>xpReport(), xpday:d=>modal(xpDayHtml(d.k,d.n)), xpgo:d=>{try{parent.postMessage({td:'go',v:d.v},'*')}catch(e){}}, xphow:()=>modal(`<div class="xrow"><button class="xcl" data-a="close" aria-label="Close">✕</button></div>`+xpHowHtml()+`<button class="btn" data-a="close">Done</button>`),
